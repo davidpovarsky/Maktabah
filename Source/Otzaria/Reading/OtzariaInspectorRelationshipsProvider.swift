@@ -1,17 +1,20 @@
 import Foundation
 
 enum OtzariaInspectorDocumentMapper {
-    static func studySegment(bookID: Int, lineIndex: Int, heRef: String?, content: String) -> LibraryTextSegment {
+    static func studySegment(bookID: Int, lineIndex: Int, heRef: String?, content: String,
+                             credit: LibraryTextCredit? = nil) -> LibraryTextSegment {
         LibraryTextSegment(locator: lineLocator(bookID: bookID, lineIndex: lineIndex), heRef: heRef,
-                           primaryText: content.otsariaPlainText, translation: nil)
+                           primaryText: content.otsariaPlainText, translation: nil, sourceCredit: credit)
     }
 
     static func section(
         from unit: OtzariaReadingUnit,
         previousStartLineIndex: Int?,
-        nextStartLineIndex: Int?
+        nextStartLineIndex: Int?,
+        originalRows: Bool = false
     ) -> LibraryTextSection {
         let locator = lineLocator(bookID: unit.bookId, lineIndex: unit.startLineIndex)
+        let allBundled = !originalRows && !unit.lineAnchors.isEmpty && unit.lineAnchors.allSatisfy { $0.originalText != nil }
         return LibraryTextSection(
             locator: locator,
             displayRef: unit.title ?? unit.heRef ?? locator.persistenceKey,
@@ -20,13 +23,14 @@ enum OtzariaInspectorDocumentMapper {
                 LibraryTextSegment(
                     locator: lineLocator(bookID: unit.bookId, lineIndex: anchor.lineIndex),
                     heRef: anchor.heRef,
-                    primaryText: anchor.text,
-                    translation: nil
+                    primaryText: originalRows ? (anchor.originalText ?? anchor.text) : anchor.text,
+                    translation: nil,
+                    sourceCredit: originalRows || anchor.originalText == nil ? nil : MishnahEditionPolicy.bundledCredit
                 )
             },
             previous: previousStartLineIndex.map { lineLocator(bookID: unit.bookId, lineIndex: $0) },
             next: nextStartLineIndex.map { lineLocator(bookID: unit.bookId, lineIndex: $0) },
-            versions: [TextVersionMetadata(
+            versions: allBundled ? [MishnahEditionPolicy.bundledMetadata].compactMap { $0 } : [TextVersionMetadata(
                 title: "Otzaria local library",
                 language: "he",
                 actualLanguage: "he",
@@ -112,7 +116,7 @@ struct OtzariaInspectorRelationshipsProvider: LibraryStudyRelationshipsProviding
             let generation = bridge.generationSnapshot()
             let result = try bridge.fetchStudyText(bookID: bookID, lineIndices: indexes).map { row in
                 OtzariaInspectorDocumentMapper.studySegment(bookID: bookID, lineIndex: row.lineIndex,
-                    heRef: row.heRef, content: row.content)
+                    heRef: row.heRef, content: row.content, credit: row.credit)
             }
             try Task.checkCancellation()
             guard bridge.generationSnapshot() == generation else { throw LibraryBackendError.staleRequest }
@@ -148,7 +152,7 @@ struct OtzariaInspectorRelationshipsProvider: LibraryStudyRelationshipsProviding
                 for row in try bridge.fetchStudyText(bookID: bookID, lineIndices: Array(lines)) {
                     segments[TextLocator(backend: .otzaria, workKey: "book:\(bookID)", position: .legacyLine(row.lineIndex))] =
                         OtzariaInspectorDocumentMapper.studySegment(bookID: bookID, lineIndex: row.lineIndex,
-                            heRef: row.heRef, content: row.content)
+                            heRef: row.heRef, content: row.content, credit: row.credit)
                 }
             }
             try Task.checkCancellation()
@@ -278,6 +282,7 @@ struct OtzariaInspectorRelationshipsProvider: LibraryStudyRelationshipsProviding
             bookTitle: source.bookTitle,
             heRef: source.heRef
         )
+        let edition = MishnahEditionPolicy.otzariaLine(title: source.bookTitle, heRef: source.heRef, original: source.content)
         return LibraryRelatedSource(
             locator: TextLocator(
                 backend: .otzaria,
@@ -290,11 +295,11 @@ struct OtzariaInspectorRelationshipsProvider: LibraryStudyRelationshipsProviding
             type: classification.displayType,
             collectiveTitle: resolved.collectiveTitle,
             heCollectiveTitle: resolved.hebrewCollectiveTitle,
-            primaryText: source.text,
+            primaryText: edition?.text ?? source.text,
             translation: nil,
-            versionTitle: nil,
-            heVersionTitle: nil,
-            license: nil,
+            versionTitle: edition?.credit.title,
+            heVersionTitle: edition?.credit.heTitle,
+            license: edition?.credit.rawLicense,
             anchorRefs: [source.heRef].compactMap { $0 }
         )
     }

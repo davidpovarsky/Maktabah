@@ -9,6 +9,7 @@ import UIKit
 enum UnifiedBookInfoSegment: Int, CaseIterable, Identifiable {
     case details = 0
     case description = 1
+    case credits = 2
 
     var id: Int { rawValue }
 
@@ -16,6 +17,7 @@ enum UnifiedBookInfoSegment: Int, CaseIterable, Identifiable {
         switch self {
         case .details: String(localized: "Details")
         case .description: String(localized: "Description")
+        case .credits: String(localized: "Source and Licence")
         }
     }
 }
@@ -23,6 +25,8 @@ enum UnifiedBookInfoSegment: Int, CaseIterable, Identifiable {
 /// Card view for book metadata presentation in native popover
 struct iOSBookInfoCardView: View {
     let book: BooksData
+    /// The reader showing the book: the credits are then those of the page itself.
+    var reader: ReaderViewModel?
 
     @Environment(\.dismiss) private var dismiss
 
@@ -46,6 +50,8 @@ struct iOSBookInfoCardView: View {
                 return meta.factualFields.map { "\($0.label): \($0.value)" }.joined(separator: "\n\n")
             case .description:
                 return meta.description ?? ""
+            case .credits:
+                return ""
             }
         }
         switch selectedSegment {
@@ -146,7 +152,9 @@ struct iOSBookInfoCardView: View {
             }
 
             // Content: fills remaining height
-            if currentText.isEmpty {
+            if isUnified, unifiedSegment == .credits {
+                BookCreditsView(book: book, reader: reader)
+            } else if currentText.isEmpty {
                 VStack {
                     Spacer()
                     Group {
@@ -281,6 +289,139 @@ private struct AnchoredReadOnlyTextView: UIViewRepresentable {
         if uiView.text != text {
             uiView.text = text
             uiView.setContentOffset(.zero, animated: false)
+        }
+    }
+}
+
+/// Where a book's text comes from and under which licence it is given. With a
+/// reader these are the editions on the page; without one, the book's editions.
+struct BookCreditsView: View {
+    let book: BooksData
+    var reader: ReaderViewModel?
+
+    private enum Phase { case loading, loaded([LibraryTextCredit]), failed }
+    @State private var phase = Phase.loading
+    @State private var attempt = 0
+
+    private var loadKey: [String] {
+        ["\(book.id)", reader?.currentLocator?.persistenceKey ?? "", "\(reader?.hasCurrentBackendContent ?? false)", "\(attempt)"]
+    }
+
+    var body: some View {
+        Group {
+            switch phase {
+            case .loading:
+                ProgressView()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            case .failed:
+                VStack(spacing: 12) {
+                    Text("The source and licence could not be loaded.")
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                    Button("Try Again", icon: .retry) { attempt += 1 }
+                }
+                .font(.subheadline)
+                .padding()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            case .loaded(let credits):
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 12) {
+                        ForEach(credits, id: \.self) { BookCreditCard(credit: $0) }
+                    }
+                    .padding(16)
+                }
+            }
+        }
+        .accessibilityIdentifier("book-credits")
+        .task(id: loadKey) { await load() }
+    }
+
+    private func load() async {
+        phase = .loading
+        let coordinator = BackendCoordinator.shared
+        do {
+            var credits: [LibraryTextCredit] = []
+            if let reader { credits = try await coordinator.credits(on: reader) }
+            if credits.isEmpty {
+                credits = try await coordinator.credits(for: book.backendLocator?.workKey ?? "book:\(book.id)")
+            }
+            guard !Task.isCancelled else { return }
+            phase = .loaded(credits)
+        } catch {
+            guard !Task.isCancelled else { return }
+            phase = .failed
+        }
+    }
+}
+
+private struct BookCreditCard: View {
+    let credit: LibraryTextCredit
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(credit.role == .translation ? String(localized: "Translation") : String(localized: "Text"))
+                .font(.caption.weight(.medium))
+                .foregroundStyle(.secondary)
+            Text(credit.editionName)
+                .font(.headline)
+            if let publisher = credit.publisher, publisher != credit.editionName {
+                Text(publisher).font(.subheadline)
+            }
+            Text(credit.licenseText)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            // Side by side when there is room, one under the other in large text.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 20) { links }
+                VStack(alignment: .leading, spacing: 8) { links }
+            }
+            .font(.subheadline)
+        }
+        .textSelection(.enabled)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(Color.appCellBackground, in: .rect(cornerRadius: 14))
+        .accessibilityElement(children: .contain)
+    }
+
+    @ViewBuilder private var links: some View {
+        if let url = credit.sourceURL, Self.isWeb(url) {
+            Link("Open the Source", destination: url)
+        }
+        if let url = credit.licenseURL {
+            Link("Licence Terms", destination: url)
+        }
+    }
+
+    /// The address comes from the library's data: only web pages are opened.
+    private static func isWeb(_ url: URL) -> Bool {
+        ["http", "https"].contains(url.scheme?.lowercased() ?? "") && url.host() != nil
+    }
+}
+
+extension LibraryTextCredit {
+    /// The edition in the interface's language, or a plain statement that it is not known.
+    var editionName: String {
+        let names = LibraryPresentationPolicy.prefersHebrew() ? [heTitle, title] : [title, heTitle]
+        return names.compactMap { $0 }.first ?? String(localized: "Edition not known")
+    }
+
+    /// What the licence allows, in words. A label we do not recognise is shown as
+    /// its publisher wrote it; nothing is guessed.
+    var licenseText: String {
+        let name = [license.rawValue, licenseVersion].compactMap { $0 }.joined(separator: " ")
+        switch license {
+        case .publicDomain: return String(localized: "Public domain")
+        case .cc0: return String(localized: "\(name): free for any use")
+        case .ccBY: return String(localized: "\(name): free to use with credit")
+        case .ccBYSA: return String(localized: "\(name): free to use with credit, under the same licence")
+        case .ccBYND: return String(localized: "\(name): free to share with credit, unchanged")
+        case .ccBYNC, .ccBYNCSA, .ccBYNCND: return String(localized: "\(name): not for commercial use")
+        case .copyright: return String(localized: "All rights reserved")
+        case .unknown:
+            let label = rawLicense?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            return label.isEmpty || label.lowercased() == "unknown"
+                ? String(localized: "Licence not known") : String(localized: "Licence: \(label)")
         }
     }
 }

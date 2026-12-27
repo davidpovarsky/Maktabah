@@ -34,7 +34,7 @@ struct LibraryCatalogStore {
 }
 
 struct AnnotationManager {}
-struct BooksData: Codable { let id: Int; let book: String }
+struct BooksData: Codable { let id: Int; let book: String; var backendLocator: TextLocator? = nil }
 struct Rowi: Codable { let id: Int }
 struct TarjamahResult: Codable {
     struct Item: Codable { let id: Int; let bk: Int }
@@ -76,6 +76,22 @@ struct CommentaryEditReader {
     let backendRenderModel: LibraryReaderRenderModel?
     let currentContentId: Int
     let contentText: String
+    var selectedTextVersion: LibraryTextVersionSelection? = nil
     let selectsInFullText = true
     func loadAnnotations() {}
 }
+
+// The embedded fixture must never reach the network or a real download.
+struct SefariaEmbeddedDownloadAdapter {
+    static let shared = Self()
+    func installedWorkKeys() async -> Set<String> { [] }
+}
+#if SEFARIA_COMMENTARY_TESTS
+struct SefariaBackend {
+    static let shared = Self()
+    var remote: Self { self }
+    func section(at locator: TextLocator) async throws -> LibraryTextSection {
+        fatalError("Unexpected network read for \(locator)")
+    }
+}
+#endif

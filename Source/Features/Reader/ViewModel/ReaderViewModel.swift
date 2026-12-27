@@ -43,7 +43,8 @@ class ReaderViewModel: ViewModelBase {
     /// macOS Annotations Support.
     var currentAnnotations: [Annotation] {
         guard let bkId = currentBook?.id else { return .init() }
-        if let section = backendSection, section.isCommentaryPage || section.isCommentaryGroup {
+        if let section = backendSection, section.isCommentaryPage || section.isCommentaryGroup ||
+            CrossBackendAnnotationResolver.usesSegmentMatching(section.locator, backendRenderModel?.renderedSegments ?? []) {
             guard let model = backendRenderModel, let content = contentPayload.content,
                   content.backendLocator == section.locator, model.text.utf8.elementsEqual(contentText.utf8) else { return [] }
             return CrossBackendAnnotationResolver.annotations(forBookID: bkId,
@@ -56,6 +57,7 @@ class ReaderViewModel: ViewModelBase {
     }
     #else
     var currentAnnotations: [Annotation] = []
+    var unplacedAnnotations: [Annotation] = []
     #endif
 
     var state: ViewModelState = .idle

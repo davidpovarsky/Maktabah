@@ -142,16 +142,18 @@ extension ReaderViewModel {
     func loadAnnotations() {
         #if os(iOS)
         guard let book = currentBook else { return }
-        let anns = CrossBackendAnnotationResolver.annotations(
+        let resolution = CrossBackendAnnotationResolver.resolution(
             forBookID: book.id,
             contentID: currentContentId,
             text: contentText,
             locator: annotationLocator(for: book),
+            renderedSegments: CrossBackendAnnotationResolver.renderedSegments(for: self),
             renderModel: backendRenderModel,
             repository: annotationStore.repository
         )
 
-        currentAnnotations = LibraryStudyAnnotationActions.mergedReaderAnnotations(anns, reader: self)
+        unplacedAnnotations = resolution.unplaced
+        currentAnnotations = LibraryStudyAnnotationActions.mergedReaderAnnotations(resolution.placed, reader: self)
         #endif
     }
 
@@ -174,6 +176,20 @@ extension ReaderViewModel {
         )
     }
 
+    private func markLocator(at offset: Int, in book: BooksData) -> TextLocator? {
+        if let model = backendRenderModel {
+            return model.renderedSegment(at: offset)?.locator ?? annotationLocator(for: book)
+        }
+        #if os(iOS)
+        let lines = CrossBackendAnnotationResolver.renderedSegments(for: self)
+        if CrossBackendAnnotationResolver.usesSegmentMatching(nil, lines),
+           let line = lines.first(where: { $0.contains(characterIndex: offset) }) {
+            return line.locator
+        }
+        #endif
+        return annotationLocator(for: book)
+    }
+
     func addAnnotation(
         in range: NSRange,
         mode: AnnotationMode,
@@ -181,8 +197,7 @@ extension ReaderViewModel {
         color: PlatformColor
     ) throws {
         guard let book = currentBook else { throw AnnotationCreationError.missingBook }
-        let locator = backendRenderModel?.renderedSegment(at: range.location)?.locator
-            ?? annotationLocator(for: book)
+        let locator = markLocator(at: range.location, in: book)
         if let locator {
             LegacyIdentityRegistry.shared.register(title: book.book, for: locator)
         }
@@ -211,8 +226,7 @@ extension ReaderViewModel {
         color: PlatformColor
     ) throws -> Annotation {
         guard let book = currentBook else { throw AnnotationCreationError.missingBook }
-        let locator = backendRenderModel?.renderedSegment(at: range.location)?.locator
-            ?? annotationLocator(for: book)
+        let locator = markLocator(at: range.location, in: book)
         if let locator {
             LegacyIdentityRegistry.shared.register(title: book.book, for: locator)
         }
@@ -263,17 +277,21 @@ extension ReaderViewModel {
             return
         }
         #endif
+        guard let id = annotation.id, let stored = try annotationStore.repository.loadAnnotationById(id),
+              stored.bkId == currentBook?.id else { throw LibraryBackendError.staleRequest }
+        let value: Annotation
         if let model = backendRenderModel, let unit = backendSection?.locator,
            model.commentaryPage == unit || model.cachedGroup == unit {
-            guard let id = annotation.id, let original = try annotationStore.repository.loadAnnotationById(id),
-                  original.bkId == currentBook?.id,
-                  let edit = CrossBackendAnnotationResolver.commentaryEdit(annotation, original: original)
+            guard let edit = CrossBackendAnnotationResolver.commentaryEdit(annotation, original: stored)
             else { throw LibraryBackendError.staleRequest }
-            try annotationStore.updateAnnotation(edit)
+            value = edit
         } else {
             try validateAnnotationTarget(annotation)
-            try annotationStore.updateAnnotation(annotation)
+            guard stored.backendLocator == annotation.backendLocator, stored.contentId == annotation.contentId,
+                  stored.context.utf8.elementsEqual(annotation.context.utf8) else { throw LibraryBackendError.staleRequest }
+            value = CrossBackendAnnotationResolver.preservingCoordinates(of: stored, in: annotation)
         }
+        try annotationStore.updateAnnotation(value)
         loadAnnotations()
         ReaderAnnotationRefreshCoordinator.shared.notifyAnnotationMutated()
     }

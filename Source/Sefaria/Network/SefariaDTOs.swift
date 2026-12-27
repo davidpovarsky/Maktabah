@@ -145,7 +145,7 @@ enum SefariaExactPayload {
 }
 
 struct SefariaTextsV3DTO: Codable, Sendable {
-    let versions: [SefariaVersion]
+    var versions: [SefariaVersion]
     let ref: String
     let heRef: String?
     let sectionRef: String
@@ -492,9 +492,10 @@ enum SefariaRelationshipMapper {
         knownTitles: Set<String>
     ) -> LibraryRelatedSource? {
         guard let reference = (row.sourceRef ?? row.ref)?.nonEmpty else { return nil }
+        let inferred = SefariaRef.inferredWorkKey(from: reference)
         let workKey = row.indexTitle?.nonEmpty
             ?? SefariaRef.workKey(from: reference, knownTitles: Array(knownTitles))
-            ?? reference
+            ?? (DefaultEditionPolicy.contains(inferred) ? inferred : reference)
         return LibraryRelatedSource(
             locator: TextLocator(backend: .sefaria, workKey: workKey, position: .canonicalRef(reference)),
             displayRef: reference,

@@ -17,10 +17,13 @@ trap 'rm -rf "$scratch"' EXIT
     echo 'private var replacementL: String { " ﴿" }; private var replacementR: String { "﴾ " }'
     sed -n '/^    func cleanedText() -> String {/,/^    }/p' Source/Core/TextProcessing/String+TextCleaning.swift
     echo '}'
+    sed -n '/^struct LibraryStudyAnnotationScope:/,/^}/p' Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift
     echo 'extension CommentaryEditReader {'
+    sed -n '/^    func searchTextVersion(/,/^    }/p' Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift
     sed -n '/^    func updateAnnotation(_ annotation: Annotation) throws {/,/^}/p' Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift
 } > "$scratch/ReaderMethods.swift"
-swiftc -swift-version 6 -j 6 \
+unzip -p Source/LibraryBackend/DefaultEditions.bundledata DefaultEditions.json > "$scratch/DefaultEditions.json"
+swiftc -D SEFARIA_COMMENTARY_TESTS -swift-version 6 -j 6 \
     Source/LibraryBackend/{LibraryBackendModels,LibraryBackendProtocols,LibraryPresentationPolicy+Display}.swift \
     Source/ChavrusaText/Localization/{ChavrusaTextLocalizationResolver,TalmudHebrewAddressFormatter}.swift \
     Source/ChavrusaText/Navigation/{ReaderDestinationResolver,ReaderBackendPagingCoordinator}.swift \

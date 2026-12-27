@@ -264,7 +264,7 @@ final class AnnotationStore: Sendable {
         // The Mac popover can bypass the reader and submit a display copy.
         let owner = annotation.backendLocator ?? LegacyIdentityRegistry.shared.locator(for: annotation.contentId)
         var annotation = annotation
-        if owner?.commentaryPageCandidate != nil {
+        if owner?.commentaryPageCandidate != nil || CrossBackendAnnotationResolver.usesSegmentMatching(owner, []) {
             guard let id = annotation.id, let original = try repository.loadAnnotationById(id),
                   let edit = CrossBackendAnnotationResolver.commentaryEdit(annotation, original: original)
             else { throw LibraryBackendError.staleRequest }

@@ -304,7 +304,224 @@ enum CommentaryTests {
               "tag, edit and sync events require projection into the current display")
     }
 
+    static func mixedPageCredits() throws {
+        let work = "Bartenura on Mishnah Berakhot"
+        let ref = work + " 1"
+        guard let rule = DefaultEditionPolicy.choices(for: place(work, "1:1")).first(where: { $0.role == .source })
+        else { throw LibraryBackendError.invalidResponse("Missing source rule for " + ref) }
+        // The first group passes. The short second group keeps its source and a different translation.
+        let versions: [[String: Any]] = [
+            ["versionTitle": rule.selection.title, "language": "he", "license": rule.license,
+             "text": [Array(repeating: "חדש", count: rule.expectedCount), ["חסר"]]],
+            ["versionTitle": "Current", "language": "he", "license": "Copyright", "text": [["א"], ["ב"]]],
+            ["versionTitle": "First", "language": "en", "license": "CC0", "text": [["one"], []]],
+            ["versionTitle": "Second", "language": "en", "license": "CC-BY", "text": [[], ["two"]]]
+        ]
+        let data = try JSONSerialization.data(withJSONObject: versions)
+        let page = SefariaSection(ref: ref, heRef: nil, sectionRef: ref, indexTitle: work, next: nil, prev: nil,
+            versions: try JSONDecoder().decode([SefariaVersion].self, from: data), linksBySegment: [],
+            origin: .remote).asLibrarySection()
+        let model = LibraryReaderRenderModel(section: page, preferredMode: .both)
+        let sources = [rule.selection.title, "Current"]
+        let translations = ["First", "Second"]
+        check(page.segments.count == rule.expectedCount + 1 && page.segments.last?.primaryText == "ב"
+              && page.segments.dropLast().allSatisfy { $0.sourceCredit?.title == rule.selection.title }
+              && page.segments.last?.sourceCredit?.rawLicense == "Copyright",
+              "every source segment credits its verified or retained edition")
+        check(page.credits(mode: .source).compactMap(\.title) == sources
+              && page.credits(mode: .translation).compactMap(\.title) == translations
+              && page.credits(mode: .both).map(\.title) == (sources + translations).map(Optional.some)
+              && page.credits(mode: .both).map(\.rawLicense) == [rule.license, "Copyright", "CC0", "CC-BY"],
+              "two groups name both sources and both translations once with their own licences")
+        for index in 0...1 {
+            let locator = place(work, "1:\(index + 1):1")
+            let row = model.renderedSegment(for: locator)?.segment
+            let correction = page.displayedTextVersion(for: locator, in: model)
+            check(row?.sourceCredit?.title == sources[index] && row?.translationCredit?.title == translations[index]
+                  && correction?.title == sources[index] && correction?.credit == row?.sourceCredit,
+                  "correction uses the displayed source for group \(index + 1)")
+        }
+        var missing = page.segments
+        missing[0].translationCredit = nil
+        let incomplete = LibraryTextSection(locator: page.locator, displayRef: ref, heRef: nil, segments: missing,
+            previous: nil, next: nil, versions: page.versions, links: [], origin: .diskCache)
+        check(incomplete.credits(mode: .translation).map(\.title) == [nil, "Second"],
+              "an absent segment credit cannot borrow another translation from the page")
+    }
+
+    static func editionChecks() async throws {
+        try mixedPageCredits()
+        let malbim = "Malbim on Jonah"
+        let bartenura = "Bartenura on Mishnah Berakhot"
+        let ibnEzra = "Ibn Ezra on Leviticus"
+        func page(_ work: String, counts: [Int], selected: LibraryTextVersionSelection? = nil,
+                  license: String? = nil) throws -> LibraryTextSection {
+            let locator = place(work, "1")
+            guard let rule = DefaultEditionPolicy.pageChoices(for: locator).first else {
+                throw LibraryBackendError.invalidResponse("Missing bundled rule for " + work)
+            }
+            let language = rule.selection.language
+            let current = counts.map { _ in [language == "he" ? "ישן" : "present"] }
+            let listed = counts.map { Array(repeating: language == "he" ? "חדש" : "listed", count: $0) }
+            let versions: [[String: Any]] = [
+                ["versionTitle": rule.selection.title, "language": language, "license": license ?? rule.license, "text": listed],
+                ["versionTitle": "Current", "language": language, "license": "Copyright", "text": current]
+            ]
+            let data = try JSONSerialization.data(withJSONObject: versions)
+            return SefariaSection(ref: work + " 1", heRef: nil, sectionRef: work + " 1", indexTitle: work,
+                next: work + " 2:1", prev: nil, versions: try JSONDecoder().decode([SefariaVersion].self, from: data),
+                linksBySegment: [], origin: .remote).asLibrarySection(selected: selected)
+        }
+
+        let counts = [10, 5, 4, 8, 3]
+        let all = try page(bartenura, counts: counts)
+        check(all.segments.count == 30 && all.segments.allSatisfy { $0.primaryText == "חדש" }
+            && DefaultEditionPolicy.isPreferred(all) && all.next == place(bartenura, "2"),
+            "five Bartenura groups pass independently and turn by chapter")
+        let partial = try page(bartenura, counts: [10, 4, 4, 8, 3])
+        check(!DefaultEditionPolicy.isPreferred(partial) && partial.segments.count == 26
+            && partial.segments[10].primaryText == "ישן" && partial.segments[11].locator == place(bartenura, "1:3:1")
+            && partial.credits(mode: .source).map(\.title) == ["On Your Way", "Current"],
+            "a short group keeps only its own present source and credit")
+        let changed = try page(bartenura, counts: counts, license: "Copyright")
+        check(!DefaultEditionPolicy.isPreferred(changed) && changed.segments.allSatisfy { $0.primaryText == "ישן" },
+              "licence drift fails every affected group")
+        let chosen = try page(bartenura, counts: counts, selected: .init(title: "Current", language: "he"))
+        check(chosen.segments.count == 5 && chosen.credits(mode: .source).map(\.title) == ["Current"],
+              "the selected edition owns every group")
+        let english = try page(ibnEzra, counts: [1, 2, 4])
+        check(english.segments.compactMap(\.translation) == ["listed", "listed", "listed", "present"]
+            && english.segments.last?.translationCredit?.rawLicense == "Copyright",
+            "Ibn Ezra uses each verse's translation count")
+        let jonah = try page(malbim, counts: Array(repeating: 1, count: 15))
+        let model = LibraryReaderRenderModel(section: jonah, preferredMode: .translation)
+        check(jonah.segments.compactMap(\.translation) == ["listed"] + Array(repeating: "present", count: 14)
+            && jonah.credits(mode: .translation).map(\.title) == ["Sefaria Community Translation", "Current"]
+            && DefaultEditionPolicy.isPreferred(jonah), "one audited and fourteen unchanged Malbim groups credit both translations once")
+        let search = LibraryTextVersionIntent(searchBackend: .sefaria, title: "Current", language: "en", workKey: malbim)
+        let hit = try await open(place(malbim, "1:1:1"), from: [jonah])
+        let groupHit = try await open(place(malbim, "1:1"), from: [jonah])
+        check(search == .providerDefault && hit.focus?.segment.translation == "listed"
+              && hit.reads == [jonah.locator] && groupHit.reads == hit.reads,
+              "a listed hit keeps its address even when the indexed words are absent")
+        let mixed = try v3(malbim, "1", #"[["א",""],["ב"]]"#, translation: #"[["one","two"],["three"]]"#)
+        let focus = LibraryReaderRenderModel(section: mixed, preferredMode: .source, focus: place(malbim, "1:1:2"))
+        check(mixed.credits(mode: .source).map(\.title) == ["Source"]
+            && mixed.credits(mode: .source, rendered: focus).map(\.title) == ["Source", "English"],
+            "only visible translations appear in the focused page credits")
+        let sparse = #"""
+        [{"versionTitle":"Current","language":"en","text":[["old","gap","more"]]},
+         {"versionTitle":"Sefaria Community Translation","language":"en","license":"CC0","text":[[null,"listed"]]}]
+        """#
+        let versions = try JSONDecoder().decode([SefariaVersion].self, from: Data(sparse.utf8))
+        let holes = SefariaSection(ref: malbim + " 1", heRef: nil, sectionRef: malbim + " 1", indexTitle: malbim,
+            next: nil, prev: nil, versions: versions, linksBySegment: [], origin: .remote).asLibrarySection()
+        check(holes.segments.map(\.locator) == [place(malbim, "1:1:2")] && holes.segments.first?.translation == "listed",
+            "verified translation holes stay empty at their original addresses")
+        let range = NSRange(location: 100, length: 7)
+        func mark(_ id: Int64, _ ref: String, _ quote: String) -> Annotation {
+            Annotation(id: id, bkId: -7, contentId: -8, range: range, rangeDiacritics: range,
+                colorHex: "#ffff00", type: .highlight, note: "saved", createdAt: 1, context: quote,
+                page: 1, part: 1, backendLocator: place(malbim, ref))
+        }
+        let stored = mark(1, "1:2:1", "present")
+        let wrong = mark(2, "1:1:1", "present")
+        let marks = CrossBackendAnnotationResolver.resolution(forBookID: -7, contentID: -9, text: model.text,
+            locator: jonah.locator, renderedSegments: model.renderedSegments, renderModel: model,
+            repository: .init(rows: [stored, wrong, mark(3, "1:1", "listed"), mark(4, "2:1:1", "listed")]))
+        check(marks.placed.map(\.id) == [1] && marks.unplaced.map(\.id) == [2, 3]
+            && CrossBackendAnnotationResolver.scrollTarget(wrong, model: model, pageID: -9) == nil,
+            "count withheld group notes on this page without following their words to another verse")
+        let group = try v3(malbim, "1:1", #"["א"]"#, translation: #"["listed"]"#)
+        for unit in [jonah, group] {
+            let rendered = LibraryReaderRenderModel(section: unit, preferredMode: .translation)
+            let chapter = mark(7, unit.isCommentaryPage ? "1" : "1:1", unit.isCommentaryPage ? "\u{202B}" : " ")
+            let repository = AnnotationRepository(rows: [chapter, wrong])
+            for text in [rendered.text, "stale"] {
+                let result = CrossBackendAnnotationResolver.resolution(forBookID: -7, contentID: -8, text: text,
+                    locator: unit.locator, renderedSegments: rendered.renderedSegments, renderModel: rendered, repository: repository)
+                check(result.placed.isEmpty && result.unplaced == [wrong],
+                    "only the unmatched quote counts on \(unit.displayRef) with \(text == rendered.text ? "current" : "stale") text")
+            }
+            let saved = try repository.getAnnotations(bkId: -7, contentId: -8)
+            check(saved == [chapter, wrong], "both notes retain saved text and coordinates on \(unit.displayRef)")
+        }
+        guard var edit = marks.placed.first else { throw LibraryBackendError.invalidLocator }
+        edit.note = "edited"
+        let store = CommentaryEditStore(stored)
+        var reader = CommentaryEditReader(annotationStore: store, currentBook: .init(id: -7, book: malbim, backendLocator: jonah.locator),
+            backendSection: jonah, backendRenderModel: model, currentContentId: -9, contentText: model.text)
+        try reader.updateAnnotation(edit)
+        check(store.sent?.range == range && store.sent?.rangeDiacritics == range && store.sent?.context == stored.context
+              && store.sent?.note == "edited", "editing a listed group on a joined page retains both stored ranges")
+        let target = place(malbim, "1:1:1")
+        check(reader.searchTextVersion(for: target, title: "Hit", language: "en") == .providerDefault,
+              "in-tab search without a choice keeps the audited default")
+        reader.selectedTextVersion = .init(title: "Reader", language: "en")
+        check(reader.searchTextVersion(for: target, title: "Hit", language: "en").resolved(preserving: reader.selectedTextVersion)
+              == reader.selectedTextVersion, "a search in the same tab keeps the explicit edition")
+        check(reader.searchTextVersion(for: place(ibnEzra, "1:1:1"), title: "Hit", language: "en") == .providerDefault
+            && reader.searchTextVersion(for: place(malbim, "1:1:1", .sefariaEmbedded), title: "Hit", language: "en") == .providerDefault,
+              "a different work or backend does not inherit a tab edition")
+
+        let partialTranslation = try v3(malbim, "1", #"[["א"],["ב"]]"#, translation: #"[["one"],[]]"#)
+        let translated = LibraryReaderRenderModel(section: partialTranslation, preferredMode: .translation)
+        check(translated.mode == .translation && translated.text.contains("ב")
+            && partialTranslation.displayedTextVersion(for: place(malbim, "1:2:1"), in: translated)?.title == "Source"
+            && partialTranslation.displayedTextVersion(for: target, in: translated) == nil,
+              "translation mode reports the source only where the source is drawn")
+
+        let folio = try v3("Berakhot", "2a", #"["שלום"]"#)
+        let rendered = LibraryReaderRenderModel(section: folio, preferredMode: .source)
+        var empty = mark(5, "1:1:1", "")
+        empty.backendLocator = place("Berakhot", "2a:1")
+        var punctuation = mark(6, "1:1:1", "׃")
+        punctuation.backendLocator = empty.backendLocator
+        let unresolved = CrossBackendAnnotationResolver.resolution(forBookID: -7, contentID: -8, text: rendered.text,
+            locator: folio.locator, renderedSegments: rendered.renderedSegments, renderModel: rendered,
+            repository: .init(rows: [empty, punctuation]))
+        check(unresolved.placed.isEmpty, "a listed segment without words cannot use saved offsets")
+        check(unresolved.unplaced.isEmpty, "empty and punctuation-only contexts do not count as unmatched quotes")
+
+        let mishnah = try v3("Mishnah Berakhot", "1", #"["שלום"]"#)
+        let lines = LibraryReaderRenderModel(section: mishnah, preferredMode: .source)
+        empty.backendLocator = place("Mishnah Berakhot", "1:1")
+        punctuation.backendLocator = empty.backendLocator
+        let anchored = CrossBackendAnnotationResolver.resolveSegments([empty, punctuation], in: lines.text,
+            renderedSegments: lines.renderedSegments)
+        check(anchored.placed.isEmpty && anchored.unplaced.isEmpty,
+              "unquoted Mishnah notes are neither drawn nor counted")
+    }
+
+    static func interruptedReads() async throws {
+        let work = "Rashi on Genesis"
+        let page = try v3(work, "1", #"[["other"]]"#)
+        let group = try v3(work, "1:2", #"["other"]"#)
+        let hit = place(work, "1:2:2")
+        let destination = ReaderDestinationResolver.resolve(locator: hit).destination
+        for target in [group.locator, hit] {
+            for stale in [true, false] {
+                do {
+                    _ = try await ReaderDestinationResolver.loadSection(for: destination) { locator in
+                        if locator == target {
+                            if stale { throw LibraryBackendError.staleRequest }
+                            throw CancellationError()
+                        }
+                        return locator == page.locator ? page : group
+                    }
+                    check(false, "swallowed \(stale ? "stale request" : "cancellation") at \(target.position)")
+                } catch LibraryBackendError.staleRequest {
+                    check(stale, "stale request propagates at \(target.position)")
+                } catch is CancellationError {
+                    check(!stale, "cancellation propagates at \(target.position)")
+                }
+            }
+        }
+    }
+
     static func main() async throws {
+        try await interruptedReads()
+        try await editionChecks()
         try await structureChecks()
         try await publicationChecks()
         let work = "Rashi on Berakhot"

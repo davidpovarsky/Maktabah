@@ -103,6 +103,8 @@ final class SefariaOfflineCommentaryTests: XCTestCase {
         let page = TextLocator(backend: .sefaria, workKey: "Rashi on Berakhot", position: .canonicalRef("Rashi on Berakhot 15b"))
         let original = try await store.section(at: page)
         XCTAssertEqual(original.origin, .remote)
+        let key = Data(page.position.description.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_")
+        XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("section-b-" + key).path))
         // A recursive prefetch used to keep asking for the next group after this read.
         try await Task.sleep(for: .milliseconds(300))
         await store.clearTransientState()
@@ -270,6 +272,9 @@ private final class CommentaryPageProtocol: URLProtocol {
             client?.urlProtocol(self, didFailWithError: URLError(.badURL))
             return
         }
+        let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        XCTAssertEqual(query.filter { $0.name == "version" }.compactMap(\.value), ["source", "translation"])
+        XCTAssertTrue(query.contains(.init(name: "fill_in_missing_segments", value: "1")))
         let json = url.path.hasSuffix("17a") ? #"""
         {"indexTitle":"Rashi on Berakhot","ref":"Rashi on Berakhot 17a","sectionRef":"Rashi on Berakhot 17a",
          "next":"Rashi on Berakhot 17b:1","versions":[{"versionTitle":"Source","language":"he","text":[[],[]]}]}
@@ -302,6 +307,210 @@ private final class CommentaryCountingProtocol: URLProtocol {
         }
         let body = url.path.contains("/versions/") ?
             #"[{"versionTitle":"Source","language":"he","languageFamilyName":"hebrew","isSource":true}]"# : Self.body
+        let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil)!
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: Data(body.utf8))
+        client?.urlProtocolDidFinishLoading(self)
+    }
+}
+
+extension SefariaOfflineCommentaryTests {
+    @MainActor
+    func testListedPageTransportCacheAndGroupFallback() async throws {
+        let work = "Malbim on Jonah"
+        func place(_ address: String) -> TextLocator {
+            .init(backend: .sefaria, workKey: work, position: .canonicalRef(work + " " + address))
+        }
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [EditionPageProtocol.self]
+        let session = URLSession(configuration: config)
+        defer { session.invalidateAndCancel() }
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let destination = ReaderDestinationResolver.resolve(locator: place("1:1:1")).destination
+        for scenario in ["normal", "missing", "failed", "cached", "same", "retrygroup", "invalidcache", "supplement", "family"] {
+            let cache = SefariaDiskCache(directory: root.appendingPathComponent(scenario))
+            let base = try XCTUnwrap(URL(string: "https://\(scenario).invalid"))
+            let remote = SefariaRemoteStore(configuration: .init(apiBaseURL: base, readonlyBaseURL: base, requestTimeout: 5),
+                client: SefariaHTTPClient(session: session), cache: cache)
+            let group = place("1:1")
+            let legacy = Data(group.position.description.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_")
+            let stale = try JSONDecoder().decode(SefariaTextsV3DTO.self, from: Data(EditionPageProtocol.group.utf8))
+            try await cache.encode(stale, as: "section-b-" + legacy)
+            if scenario == "cached" || scenario == "invalidcache" {
+                _ = try await remote.section(at: group)
+                if scenario == "invalidcache" {
+                    let names = try FileManager.default.contentsOfDirectory(atPath: root.appendingPathComponent(scenario).path)
+                    let name = try XCTUnwrap(names.first { $0.hasPrefix("default-pair-") })
+                    let damaged = EditionPageProtocol.group.replacingOccurrences(of: "CC0", with: "Copyright")
+                    let dto = try JSONDecoder().decode(SefariaTextsV3DTO.self, from: Data(damaged.utf8))
+                    try await cache.encode(dto, as: name)
+                }
+            }
+            EditionPageProtocol.requests.withLock { $0 = [] }
+            func read() async throws -> LibraryTextSection {
+                try await ReaderDestinationResolver.loadSection(for: destination) { try await remote.section(at: $0) }
+            }
+            let first = try await read()
+            let requests = EditionPageProtocol.requests.withLock { $0 }
+            if scenario == "cached" {
+                XCTAssertTrue(requests.isEmpty)
+                XCTAssertEqual(first.locator, group)
+                XCTAssertEqual(first.origin, .diskCache)
+                continue
+            }
+            let url = try XCTUnwrap(requests.first)
+            let query = try XCTUnwrap(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems)
+            XCTAssertEqual(query.filter { $0.name == "version" }.compactMap(\.value),
+                           ["source", "translation", "english|Sefaria Community Translation"])
+            XCTAssertTrue(query.contains(.init(name: "fill_in_missing_segments", value: "0")))
+            if scenario == "retrygroup" {
+                XCTAssertEqual(requests.count, 1 + SefariaRef.CommentaryRead.extraRequestLimit)
+                XCTAssertEqual(first.locator, group)
+                XCTAssertEqual(first.segments.first?.translation, "present")
+                continue
+            }
+            if scenario == "failed" {
+                XCTAssertEqual(requests.map(\.lastPathComponent), [work + " 1", work + " 1:1"])
+                XCTAssertEqual(first.locator, group)
+                XCTAssertEqual(first.origin, .remote)
+                XCTAssertEqual(first.segments.first?.translation, "listed")
+                continue
+            }
+            XCTAssertTrue(first.isCommentaryPage)
+            let second = try await read()
+            if scenario == "supplement" || scenario == "family" {
+                if scenario == "supplement" {
+                    XCTAssertEqual(first.segments.map(\.translation), ["listed", nil])
+                    XCTAssertEqual(first.segments.last?.primaryText, "ב")
+                }
+                XCTAssertFalse(DefaultEditionPolicy.isPreferred(first), scenario)
+                XCTAssertEqual(second.origin, .remote, scenario)
+                XCTAssertEqual(EditionPageProtocol.requests.withLock { $0.count }, 2 * requests.count, scenario)
+            } else if scenario == "missing" {
+                XCTAssertEqual(requests.count, 1 + SefariaRemoteStore.missingEditionRequestLimit)
+                XCTAssertEqual(second.origin, .remote)
+                XCTAssertEqual(second.credits(mode: .translation).map(\.title), ["Current"])
+                XCTAssertEqual(EditionPageProtocol.requests.withLock { $0.count }, 2 * requests.count)
+            } else {
+                XCTAssertEqual(EditionPageProtocol.requests.withLock { $0.count }, 1)
+                XCTAssertEqual(second.origin, .diskCache)
+                XCTAssertEqual(second.segments, first.segments)
+                XCTAssertEqual(second.segments.first?.translation, "listed")
+                XCTAssertEqual(second.credits(mode: .translation).count, scenario == "same" ? 1 : 2)
+            }
+        }
+    }
+
+    @MainActor
+    func testDownloadedCommentaryUsesTheSamePerGroupCredits() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let paths = SefariaOfflinePaths(root: root)
+        let work = "Malbim on Jonah"
+        let directory = paths.expandedBooks.appendingPathComponent(SefariaOfflinePaths.safeComponent(work))
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        func write(_ file: String, _ json: String) throws {
+            try Data(json.utf8).write(to: directory.appendingPathComponent(file))
+        }
+        let translations = #"{"versionTitle":"Current","language":"en","license":"Copyright"},{"versionTitle":"Sefaria Community Translation","language":"en","license":"CC0"}"#
+        let first = #"{"versionTitle":"First source","language":"he","license":"CC-BY"}"#
+        let second = #"{"versionTitle":"Second source","language":"he","license":"Public Domain"}"#
+        try write(work + "_index.json", """
+        {"title":"Malbim on Jonah","versions":[\(first),\(second),\(translations)]}
+        """)
+        try write(work + " 1.metadata.json", """
+        {"ref":"Malbim on Jonah 1","sections":{
+         "Malbim on Jonah 1:1":{"ref":"Malbim on Jonah 1:1","indexTitle":"Malbim on Jonah","versions":[\(first),\(translations)]},
+         "Malbim on Jonah 1:2":{"ref":"Malbim on Jonah 1:2","indexTitle":"Malbim on Jonah","versions":[\(second),\(translations)]}}}
+        """)
+        try write(work + " 1.3222ae4c.he.json", #"{"sections":{"Malbim on Jonah 1:1":["א"]}}"#)
+        try write(work + " 1.3ee761fd.he.json", #"{"sections":{"Malbim on Jonah 1:2":["ב"]}}"#)
+        for (hash, text) in [("222a267c", "present"), ("12c701b0", "listed")] {
+            try write(work + " 1." + hash + ".en.json", """
+            {"sections":{"Malbim on Jonah 1:1":["\(text)"],"Malbim on Jonah 1:2":["\(text)"]}}
+            """)
+        }
+        let offline = SefariaOfflineStore(paths: paths)
+        let locator = TextLocator(backend: .sefaria, workKey: work, position: .canonicalRef(work + " 1"))
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [CommentaryPageProtocol.self]
+        let session = URLSession(configuration: config)
+        defer { session.invalidateAndCancel() }
+        let remote = SefariaRemoteStore(client: .init(session: session), cache: .init(directory: root))
+        let hybrid = SefariaHybridStore(offline: offline, remote: remote, navigation: remote)
+        let page = try await hybrid.section(at: locator)
+        XCTAssertEqual(page.origin, .offline)
+        XCTAssertTrue(DefaultEditionPolicy.isPreferred(page))
+        XCTAssertEqual(page.segments.compactMap(\.translation), ["listed", "present"])
+        XCTAssertEqual(page.credits(mode: .translation).map(\.license), [.cc0, .copyright])
+        XCTAssertEqual(page.segments.map { $0.sourceCredit?.title }, ["First source", "Second source"])
+        XCTAssertEqual(page.segments.map { $0.translationCredit?.title }, ["Sefaria Community Translation", "Current"])
+        XCTAssertEqual(page.credits(mode: .both).map(\.license), [.ccBY, .publicDomain, .cc0, .copyright])
+        let model = LibraryReaderRenderModel(section: page, preferredMode: .both)
+        XCTAssertEqual(page.segments.map { page.displayedTextVersion(for: $0.locator, in: model)?.title },
+                       ["First source", "Second source"])
+        let selected = try await hybrid.section(at: locator, version: .init(title: "Current", language: "en"))
+        XCTAssertEqual(selected.segments.compactMap(\.translation), ["present", "present"])
+        XCTAssertEqual(selected.credits(mode: .translation).map(\.title), ["Current"])
+
+        // An incomplete download still has a whole page. Only the focused group is cached remotely.
+        try write(work + " 1.12c701b0.en.json", #"{"sections":{"Malbim on Jonah 1:1":["wrong","count"]}}"#)
+        let groupConfig = URLSessionConfiguration.ephemeral
+        groupConfig.protocolClasses = [EditionPageProtocol.self]
+        let groupSession = URLSession(configuration: groupConfig)
+        defer { groupSession.invalidateAndCancel() }
+        let cached = SefariaRemoteStore(client: .init(session: groupSession), cache: .init(directory: root))
+        let hit = page.segments[0].locator
+        _ = try await cached.section(at: XCTUnwrap(hit.commentaryGroup))
+        let store = SefariaHybridStore(offline: .init(paths: paths), remote: cached, navigation: cached)
+        let destination = ReaderDestinationResolver.resolve(locator: hit).destination
+        let reopened = try await ReaderDestinationResolver.loadSection(for: destination) { try await store.section(at: $0) }
+        XCTAssertEqual(reopened.locator, locator)
+        XCTAssertEqual(reopened.segments.map(\.locator), page.segments.map(\.locator))
+        XCTAssertEqual(reopened.origin, .offline)
+    }
+}
+
+private final class EditionPageProtocol: URLProtocol {
+    static let requests = Mutex<[URL]>([])
+    static let group = #"""
+    {"indexTitle":"Malbim on Jonah","ref":"Malbim on Jonah 1:1","sectionRef":"Malbim on Jonah 1:1",
+     "versions":[{"versionTitle":"Sefaria Community Translation","language":"en","license":"CC0","text":["listed"]}]}
+    """#
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func stopLoading() {}
+    override func startLoading() {
+        guard let url = request.url else { return }
+        Self.requests.withLock { $0.append(url) }
+        let body: String
+        if url.lastPathComponent.hasSuffix("1:1") {
+            body = url.host == "retrygroup.invalid" ? Self.group
+                .replacingOccurrences(of: "Sefaria Community Translation", with: "Current")
+                .replacingOccurrences(of: "listed", with: "present") : Self.group
+        } else if url.host == "failed.invalid" || url.host == "retrygroup.invalid" {
+            client?.urlProtocol(self, didFailWithError: URLError(.timedOut))
+            return
+        } else {
+            let current = #"{"versionTitle":"Current","language":"en","license":"Copyright","text":[["present"],["old"]]}"#
+            let named = #"{"versionTitle":"Sefaria Community Translation","language":"en","license":"CC0","text":[["listed"],["other"]]}"#
+            let rows: String
+            switch url.host {
+            case "supplement.invalid":
+                let selectors = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
+                rows = selectors?.contains(.init(name: "version", value: "translation")) == true
+                    ? #"{"versionTitle":"Hebrew","language":"he","text":[["א"],["ב"]]}"# : named
+            case "family.invalid":
+                rows = named.replacingOccurrences(of: #""language":"en""#, with: #""language":"en","languageFamilyName":"french""#)
+            case "missing.invalid": rows = current
+            case "same.invalid": rows = named
+            default: rows = current + "," + named
+            }
+            body = """
+            {"indexTitle":"Malbim on Jonah","ref":"Malbim on Jonah 1","sectionRef":"Malbim on Jonah 1","versions":[\(rows)]}
+            """
+        }
         let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil)!
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: Data(body.utf8))

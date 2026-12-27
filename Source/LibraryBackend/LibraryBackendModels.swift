@@ -358,6 +358,14 @@ struct TextVersionMetadata: Codable, Hashable, Sendable {
     let license: String?
     let notes: String?
     let isPrimary: Bool
+    var heTitle: String? = nil
+    var isSource: Bool? = nil
+
+    var credit: LibraryTextCredit {
+        LibraryTextCredit(title: title, heTitle: heTitle, language: actualLanguage ?? language,
+            role: (isSource ?? (isPrimary || language == "he")) ? .source : .translation,
+            publisher: "Sefaria", sourceURL: sourceURL, rawLicense: license, notes: notes)
+    }
 }
 
 struct LibraryTextSegment: Codable, Hashable, Identifiable, Sendable {
@@ -365,6 +373,9 @@ struct LibraryTextSegment: Codable, Hashable, Identifiable, Sendable {
     let heRef: String?
     let primaryText: String
     let translation: String?
+    // Otzaria can mix the original lines and the bundled edition in a single unit.
+    var sourceCredit: LibraryTextCredit? = nil
+    var translationCredit: LibraryTextCredit? = nil
     var id: String { locator.persistenceKey }
 
     /// Backend-neutral name used by the reader. `primaryText` remains encoded for
@@ -565,10 +576,11 @@ struct LibraryReaderRenderModel: Codable, Hashable, Sendable {
         if modes.isEmpty { modes = [.source] }
 
         let resolvedMode = modes.contains(preferredMode) ? preferredMode : (hasSource ? .source : .translation)
-        let sourceVersion = section.versions.first(where: { $0.isPrimary })
+        let sourceVersion = section.versions.first(where: { $0.isSource == true })
+            ?? section.versions.first(where: { $0.isPrimary })
             ?? section.versions.first(where: { LibraryTextDirection.inferred(from: $0.actualLanguage ?? $0.language) == .rightToLeft })
             ?? section.versions.first
-        let translationVersion = section.versions.first(where: { version in
+        let translationVersion = section.versions.first(where: { $0.isSource == false }) ?? section.versions.first(where: { version in
             guard let sourceVersion else { return true }
             return version.title != sourceVersion.title || version.language != sourceVersion.language
         })
@@ -893,6 +905,8 @@ struct LibraryTextSection: Codable, Hashable, Sendable {
     // response happens to look like a page of comments.
     var commentaryStructure: Bool? = nil
     var fallbackPassage: TextLocator? = nil
+    // Display credits alone cannot prove language family or selector provenance.
+    var defaultEditionAuditPassed: Bool? = nil
 
     var isCommentaryGroup: Bool {
         guard locator.commentaryGroup == locator, commentaryStructure != false else { return false }
@@ -1125,5 +1139,188 @@ enum LibraryBackendError: LocalizedError, Equatable, Sendable {
                 "Not enough free space (requires %lld bytes; %lld available).", comment: ""
             ), required, available)
         }
+    }
+}
+
+/// A missing title means the edition is unknown, even when the project is known.
+struct LibraryTextCredit: Codable, Hashable, Sendable {
+    enum Role: String, Codable, Sendable { case source, translation }
+    enum License: String, Codable, Sendable {
+        case publicDomain = "Public Domain"
+        case cc0 = "CC0"
+        case ccBY = "CC BY"
+        case ccBYSA = "CC BY-SA"
+        case ccBYND = "CC BY-ND"
+        case ccBYNC = "CC BY-NC"
+        case ccBYNCSA = "CC BY-NC-SA"
+        case ccBYNCND = "CC BY-NC-ND"
+        case copyright = "Copyright"
+        case unknown = "Unknown"
+    }
+
+    let title: String?
+    let heTitle: String?
+    let language: String?
+    let role: Role
+    let publisher: String?
+    let sourceURL: URL?
+    let rawLicense: String?
+    let notes: String?
+    let licenseEvidenceURL: URL?
+
+    init(
+        title: String? = nil, heTitle: String? = nil, language: String? = nil,
+        role: Role, publisher: String? = nil, sourceURL: URL? = nil,
+        rawLicense: String? = nil, notes: String? = nil, licenseEvidenceURL: URL? = nil
+    ) {
+        self.title = Self.nonempty(title) == nil ? nil : title
+        self.heTitle = Self.nonempty(heTitle)
+        self.language = Self.nonempty(language)
+        self.role = role
+        self.publisher = Self.nonempty(publisher)
+        self.sourceURL = sourceURL
+        self.rawLicense = rawLicense
+        self.notes = notes
+        self.licenseEvidenceURL = licenseEvidenceURL
+    }
+
+    private static func nonempty(_ value: String?) -> String? {
+        guard let text = value?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !text.isEmpty, text.lowercased() != "unknown" else { return nil }
+        return text
+    }
+
+    var license: License { parsedLicense.0 }
+    var licenseVersion: String? { parsedLicense.1 }
+
+    private var parsedLicense: (License, String?) {
+        guard let label = Self.nonempty(rawLicense)?.uppercased() else { return (.unknown, nil) }
+        switch label {
+        case "PD", "PUBLIC DOMAIN": return (.publicDomain, nil)
+        case "COPYRIGHT", "ALL RIGHTS RESERVED", "כל הזכויות שמורות לתא שמע",
+             "כל הזכויות שמורות למכון בית אהרן וישראל": return (.copyright, nil)
+        default: break
+        }
+
+        // Require a whole label. Prefix matching could silently drop NC, ND or a custom restriction.
+        var parts = label.split { $0 == "-" || $0.isWhitespace }
+        var version: String?
+        if parts.last == "INTERNATIONAL" || parts.last == "UNIVERSAL" { parts.removeLast() }
+        if let last = parts.last, ["1.0", "2.0", "2.5", "3.0", "4.0"].contains(last) {
+            version = String(parts.removeLast())
+        }
+        let family: License
+        switch parts.joined(separator: "-") {
+        case "CC0", "CC-0": family = .cc0
+        case "CC-BY": family = .ccBY
+        case "CC-BY-SA": family = .ccBYSA
+        case "CC-BY-ND": family = .ccBYND
+        case "CC-BY-NC": family = .ccBYNC
+        case "CC-BY-NC-SA": family = .ccBYNCSA
+        case "CC-BY-NC-ND": family = .ccBYNCND
+        default: return (.unknown, nil)
+        }
+        return (family, version)
+    }
+
+    var licenseURL: URL? {
+        let (family, version) = parsedLicense
+        guard let version else { return nil }
+        if family == .cc0 {
+            return version == "1.0" ? URL(string: "https://creativecommons.org/publicdomain/zero/1.0/") : nil
+        }
+        guard family.rawValue.hasPrefix("CC "), version != "1.0" else { return nil }
+        let code = family.rawValue.dropFirst(3).lowercased()
+        return URL(string: "https://creativecommons.org/licenses/\(code)/\(version)/")
+    }
+
+    /// Exact source.name aliases only. Otzaria's metadata does not identify a Sefaria edition.
+    static func otzaria(sourceName: String?) -> Self {
+        let project = nonempty(sourceName)
+        let terms = "https://github.com/Otzaria/otzaria-library/blob/962105f5db6ec6e5d96c5eb2cb3654f8fd7916c3/README.md"
+        func source(_ site: String, _ label: String? = nil, evidence: String? = nil) -> Self {
+            Self(role: .source, publisher: project, sourceURL: URL(string: site),
+                 rawLicense: label, licenseEvidenceURL: evidence.flatMap { URL(string: $0) })
+        }
+        switch project?.lowercased() {
+        case "sefaria", "sefariatootzaria", "ספריא":
+            return source("https://www.sefaria.org/")
+        case "dicta", "dictatootzaria", "דיקטה":
+            return source("https://library.dicta.org.il/", "CC BY-SA 4.0",
+                          evidence: "https://github.com/Dicta-Israel-Center-for-Text-Analysis/Dicta-Library-Download")
+        case "wikisource", "wikisourcetootzaria", "ויקיטקסט":
+            return source("https://he.wikisource.org/", "CC BY-SA 4.0",
+                          evidence: "https://he.wikisource.org/wiki/ויקיטקסט:זכויות_יוצרים")
+        case "toratemet", "toratemettootzaria", "torat emet", "תורת אמת":
+            return source("https://www.toratemetfreeware.com/online/", "CC BY-NC-SA 2.5", evidence: terms)
+        case "tashma", "tashmatootzaria", "תא שמע":
+            return source("https://tashma.co.il/", "כל הזכויות שמורות לתא שמע", evidence: terms)
+        case "beit-aharon-veyisrael", "beitaharonveyisraeltootzaria":
+            return source("https://machon.co.il/", "כל הזכויות שמורות למכון בית אהרן וישראל", evidence: terms)
+        case "pninim", "pninimtootzaria", "פנינים":
+            return source("https://pninim.org/", "GNU FDL v1.3", evidence: terms)
+        case "national-library", "national-librarytootzaria", "הספרייה הלאומית":
+            return source("https://www.nli.org.il/", "CC BY-NC-SA 4.0", evidence: terms)
+        case "wiki_jewish_books", "wikijewishbookstootzaria", "אוצר הספרים היהודי השיתופי":
+            return source("https://wiki.jewishbooks.org.il/", evidence: terms)
+        case "ben-yehuda", "ben-yehudatootzaria", "ben yehuda", "בן יהודה", "בן־יהודה":
+            return source("https://benyehuda.org/", evidence: "https://benyehuda.org/page/about")
+        case "morebooks", "otzaria", "אוצריא":
+            // The project's terms changed and the source field gives no release date.
+            return Self(role: .source, publisher: "Otzaria", sourceURL: URL(string: "https://otzaria.org/"),
+                        licenseEvidenceURL: URL(string: terms))
+        default:
+            return Self(role: .source, publisher: project)
+        }
+    }
+}
+
+struct LibraryDisplayedTextVersion: Hashable, Sendable {
+    let title: String
+    let language: String
+    let credit: LibraryTextCredit
+}
+
+extension LibraryTextSection {
+    func credits(mode: LibraryReaderTextMode, otzaria: LibraryTextCredit? = nil,
+                 rendered: LibraryReaderRenderModel? = nil) -> [LibraryTextCredit] {
+        var result: [LibraryTextCredit] = []
+        // A focused comment or a group missing one language may draw the other column.
+        let model = rendered ?? (isCommentaryPage || isCommentaryGroup
+            ? LibraryReaderRenderModel(section: self, preferredMode: mode) : nil)
+        let mode = model?.mode ?? mode
+        let rows = model?.renderedSegments.map(\.segment) ?? segments
+        let source = otzaria ?? soleCredit(for: .source) ?? LibraryTextCredit(role: .source)
+        let translation = soleCredit(for: .translation) ?? LibraryTextCredit(role: .translation)
+        for segment in rows where !segment.primaryText.readerPlainText.isEmpty {
+            if mode == .translation && (model == nil || segment.translation?.readerPlainText.isEmpty == false) { continue }
+            let credit = segment.sourceCredit ?? source
+            if !result.contains(credit) { result.append(credit) }
+        }
+        for segment in rows where segment.translation?.readerPlainText.isEmpty == false {
+            if mode == .source && (model == nil || !segment.primaryText.readerPlainText.isEmpty) { continue }
+            let credit = segment.translationCredit ?? translation
+            if !result.contains(credit) { result.append(credit) }
+        }
+        return result
+    }
+
+    // A page can identify a missing segment credit only when that role has one edition.
+    private func soleCredit(for role: LibraryTextCredit.Role) -> LibraryTextCredit? {
+        // The historic "Otzaria local library" placeholder is not an edition.
+        guard role != .source || locator.backend != .otzaria else { return nil }
+        let matches = versions.filter { $0.credit.role == role }
+        return matches.count == 1 ? matches.first?.credit : nil
+    }
+
+    func displayedTextVersion(for line: TextLocator, in model: LibraryReaderRenderModel) -> LibraryDisplayedTextVersion? {
+        guard line.backend == locator.backend, line.workKey == locator.workKey,
+              let segment = model.renderedSegments.first(where: { $0.locator == line })?.segment,
+              // A rendered row without a translation shows its source even in translation mode.
+              model.mode != .translation || segment.translation?.readerPlainText.isEmpty != false,
+              !segment.primaryText.readerPlainText.isEmpty, segments.contains(segment),
+              let credit = segment.sourceCredit ?? soleCredit(for: .source), let title = credit.title,
+              let language = credit.language else { return nil }
+        return .init(title: String(title.prefix(200)), language: language, credit: credit)
     }
 }

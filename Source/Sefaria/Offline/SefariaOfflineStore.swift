@@ -15,6 +15,17 @@ actor SefariaOfflineStore: LibraryTextProviding {
     }
 
     func section(at locator: TextLocator) async throws -> LibraryTextSection {
+        do { return try section(at: locator, selected: nil) }
+        catch LibraryBackendError.unavailableOffline {
+            try Task.checkCancellation()
+            guard locator.backend == .sefaria, let local = MishnahEditionPolicy.bundledSection(at: locator) else {
+                throw LibraryBackendError.unavailableOffline
+            }
+            return local
+        }
+    }
+
+    func section(at locator: TextLocator, selected: LibraryTextVersionSelection?) throws -> LibraryTextSection {
         guard locator.backend == .sefaria, case .canonicalRef(let requestedRef) = locator.position else {
             throw LibraryBackendError.invalidLocator
         }
@@ -29,16 +40,27 @@ actor SefariaOfflineStore: LibraryTextProviding {
         // reuse the original per-group mapping so saved segment IDs stay intact.
         var documents: [URL: SefariaJSONValue] = [:]
         func read(_ metadata: SefariaOfflineMetadataDTO) throws -> LibraryTextSection {
+            if DefaultEditionPolicy.contains(locator.workKey),
+               !metadata.indexTitle.isEmpty, metadata.indexTitle != locator.workKey {
+                throw LibraryBackendError.invalidLocator
+            }
             let versions = loadVersions(metadata, index: index, from: bookDirectory, documents: &documents)
             guard !versions.isEmpty else {
                 throw LibraryBackendError.corruptData("no readable version for \(metadata.sectionRef)")
             }
-            return SefariaSection(
+            if let selected, !versions.contains(where: { $0.versionTitle == selected.title && $0.language == selected.language }) {
+                throw LibraryBackendError.unavailableOffline
+            }
+            let page = SefariaSection(
                 ref: metadata.ref, heRef: metadata.heRef, sectionRef: metadata.sectionRef,
-                indexTitle: metadata.indexTitle, next: metadata.next, prev: metadata.prev,
+                indexTitle: metadata.indexTitle.isEmpty ? locator.workKey : metadata.indexTitle, next: metadata.next, prev: metadata.prev,
                 versions: versions, linksBySegment: metadata.links ?? [], origin: .offline,
                 commentarySchema: schema ?? (metadata.containerRef != nil ? true : nil)
-            ).asLibrarySection()
+            ).asLibrarySection(selected: selected)
+            if DefaultEditionPolicy.contains(locator.workKey), !page.segments.contains(where: {
+                !$0.primaryText.readerPlainText.isEmpty || $0.translation?.readerPlainText.isEmpty == false
+            }) { throw LibraryBackendError.unavailableOffline }
+            return page
         }
         if let metadata = SefariaOfflineMetadataResolver.metadata(for: requestedRef, in: all) {
             return try read(metadata)
@@ -46,7 +68,7 @@ actor SefariaOfflineStore: LibraryTextProviding {
         let groups = commentaryGroups(for: locator, in: all, index: index)
         // A partial edition can omit a group. Keep the other original addresses
         // and use the metadata boundaries even when a boundary text is absent.
-        let sections = groups.compactMap { try? read($0) }
+        let sections = try selected == nil ? groups.compactMap { try? read($0) } : groups.map(read)
         guard let first = sections.first,
               sections.allSatisfy({ $0.segments.allSatisfy { SefariaRef.addressDepth(of: $0.locator.position.description) == 3 } })
         else { throw LibraryBackendError.unavailableOffline }
@@ -64,7 +86,9 @@ actor SefariaOfflineStore: LibraryTextProviding {
         return LibraryTextSection(locator: locator, displayRef: requestedRef, heRef: heRef,
             segments: sections.flatMap(\.segments), previous: groups.first?.prev.flatMap(neighbor),
             next: groups.last?.next.flatMap(neighbor), versions: versions, links: sections.flatMap(\.links), origin: .offline,
-            commentaryStructure: true)
+            commentaryStructure: true,
+            defaultEditionAuditPassed: DefaultEditionPolicy.contains(locator.workKey)
+                ? sections.allSatisfy { $0.defaultEditionAuditPassed == true } : nil)
     }
 
     private func commentarySchema(_ index: SefariaOfflineIndexDTO?) -> Bool? {
@@ -265,7 +289,9 @@ actor SefariaOfflineStore: LibraryTextProviding {
                 license: metadataVersion?.license, versionNotes: metadataVersion?.versionNotes,
                 priority: metadataVersion?.priority, isPrimary: metadataVersion?.isPrimary ?? result.isEmpty,
                 isSource: metadataVersion?.isSource ?? (pointer.language == "he"),
-                direction: metadataVersion?.direction ?? (pointer.language == "he" ? "rtl" : "ltr"), text: text))
+                direction: metadataVersion?.direction ?? (pointer.language == "he" ? "rtl" : "ltr"), text: text,
+                languageFamilyName: metadataVersion?.languageFamilyName,
+                versionTitleInHebrew: metadataVersion?.versionTitleInHebrew))
         }
         return result
     }

@@ -98,7 +98,15 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     }
 
     func section(at locator: TextLocator) async throws -> LibraryTextSection {
-        try await section(at: locator, redirectDepth: 0)
+        do {
+            return try await section(at: locator, redirectDepth: 0)
+        } catch LibraryBackendError.unavailableOffline {
+            try Task.checkCancellation()
+            guard let local = MishnahEditionPolicy.bundledSection(at: locator) else {
+                throw LibraryBackendError.unavailableOffline
+            }
+            return local
+        }
     }
 
     private func section(at locator: TextLocator, redirectDepth: Int) async throws -> LibraryTextSection {
@@ -115,9 +123,15 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                 categories: [], description: nil)
             return try await section(at: firstReadingUnit(for: work), redirectDepth: redirectDepth)
         }
-        // "b": saved with the source's bold; copies without it are fetched again.
-        let cacheName = "section-b-\(Data(ref.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_"))"
-        if let cached: SefariaTextsV3DTO = await cache.decode(cacheName) {
+        let changed = DefaultEditionPolicy.contains(locator.workKey)
+        let choices = DefaultEditionPolicy.choices(for: locator)
+        if let section = choices.first?.sectionRef, section != ref, section != locator.workKey {
+            return try await self.section(at: .init(backend: .sefaria, workKey: locator.workKey,
+                position: .canonicalRef(section)), redirectDepth: redirectDepth + 1)
+        }
+        let groups = DefaultEditionPolicy.pageChoices(for: locator)
+        let request = try await defaultCache(for: locator, choices: groups.isEmpty ? choices : groups)
+        if let cached = request.dto {
             rememberSectionReferences(cached)
             if cached.sectionRef != ref {
                 guard SefariaRef.probingPage != locator else { throw LibraryBackendError.invalidLocator }
@@ -125,24 +139,155 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             }
             return map(cached, origin: .diskCache).asLibrarySection()
         }
+
         if let cached = await cachedCommentaryGroup(for: locator, version: nil) { return cached }
-        let url = try configuration.apiURL(pathPrefix: "/api/v3/texts/", pathComponent: ref, queryItems: [
-            URLQueryItem(name: "version", value: "source"),
-            URLQueryItem(name: "version", value: "translation"),
-            URLQueryItem(name: "fill_in_missing_segments", value: "1"),
-            // Same characters as "text_only", with the source's own bold kept:
-            // it marks the words a commentary opens with.
-            URLQueryItem(name: "return_format", value: "strip_only_footnotes")
-        ])
-        let dto = try await client.get(SefariaTextsV3DTO.self, url: url, timeoutInterval: 20,
-            maxAttempts: SefariaRef.probingPage == locator ? 1 : nil)
-        try? await cache.encode(dto, as: cacheName)
-        rememberSectionReferences(dto)
-        if dto.sectionRef != ref {
-            guard SefariaRef.probingPage != locator else { throw LibraryBackendError.invalidLocator }
-            return try await section(at: TextLocator(backend: .sefaria, workKey: locator.workKey, position: .canonicalRef(dto.sectionRef)), redirectDepth: redirectDepth + 1)
+        let probing = SefariaRef.probingPage == locator
+        if !groups.isEmpty {
+            return try await commentaryPage(locator, choices: groups, cacheName: request.name)
         }
-        return map(dto, origin: .remote).asLibrarySection()
+        let cacheName = request.name
+        // A successful v3 response can omit one edition or contain only padding.
+        // Retry only the missing roles with the provider's own default, never fill holes.
+        var requested = choices
+        while true {
+            let url = try configuration.apiURL(pathPrefix: "/api/v3/texts/", pathComponent: ref,
+                queryItems: Self.defaultQuery(choices: requested, changed: changed))
+            let dto: SefariaTextsV3DTO
+            do {
+                let read = changed ? SefariaRef.commentaryRead : nil
+                try await read?.reserveDefaultRequest()
+                dto = try await client.get(SefariaTextsV3DTO.self, url: url, timeoutInterval: 20,
+                    maxAttempts: probing || read != nil ? 1 : nil)
+            } catch LibraryBackendError.httpStatus(let status) where !probing && !requested.isEmpty && [400, 404].contains(status) {
+                requested = []
+                continue
+            }
+            try Task.checkCancellation()
+            if changed {
+                guard dto.indexTitle == locator.workKey, SefariaRef.canonicalInput(dto.ref) == SefariaRef.canonicalInput(ref)
+                else { throw LibraryBackendError.invalidLocator }
+            }
+            if dto.sectionRef != ref {
+                guard !probing else { throw LibraryBackendError.invalidLocator }
+                if !changed {
+                    try? await cache.encode(dto, as: cacheName)
+                    rememberSectionReferences(dto)
+                }
+                return try await section(at: .init(backend: .sefaria, workKey: locator.workKey,
+                    position: .canonicalRef(dto.sectionRef)), redirectDepth: redirectDepth + 1)
+            }
+            let verified = verifiedChoices(requested, in: dto)
+            if !probing && verified.count < requested.count {
+                requested = verified
+                continue
+            }
+            let result = map(dto, origin: .remote).asLibrarySection()
+            if changed && !result.segments.contains(where: {
+                !$0.primaryText.readerPlainText.isEmpty || $0.translation?.readerPlainText.isEmpty == false
+            }) { throw LibraryBackendError.invalidResponse("No readable edition for this section") }
+            if verified.count == choices.count {
+                try? await cache.encode(dto, as: cacheName)
+            }
+            rememberSectionReferences(dto)
+            return result
+        }
+    }
+
+    // The offline group shortcut must validate the same witness as a direct read.
+    private func defaultCache(for locator: TextLocator, choices: [DefaultEditionPolicy.Entry]) async throws
+        -> (name: String, dto: SefariaTextsV3DTO?) {
+        let ref = locator.position.description
+        guard DefaultEditionPolicy.contains(locator.workKey) else {
+            let name = "section-b-\(Data(ref.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_"))"
+            return (name, await cache.decode(name))
+        }
+        // Keep PR 169's keys for existing groups. A page also binds every count to its group.
+        let page = locator.commentaryPageCandidate == locator
+        var fields = [locator.workKey, ref]
+        // Earlier page entries lost which versions came from a named-only retry.
+        if page { fields += ["page-v2", "source", "translation"] }
+        for choice in choices {
+            if page { fields.append(choice.sectionRef) }
+            fields += [choice.role.rawValue, choice.selection.language, choice.selection.title,
+                       choice.languageFamilyName, choice.license, String(choice.expectedCount)]
+        }
+        let key = try JSONEncoder().encode(fields)
+        let name = "default-pair-" + SHA256.hash(data: key).map { String(format: "%02x", $0) }.joined()
+        guard let dto: SefariaTextsV3DTO = await cache.decode(name),
+              dto.indexTitle == locator.workKey, dto.ref == ref, dto.sectionRef == ref else { return (name, nil) }
+        let valid = page
+            ? DefaultEditionPolicy.isPreferred(dto.section(origin: .diskCache).asLibrarySection())
+            : verifiedChoices(choices, in: dto).count == choices.count
+        return (name, valid ? dto : nil)
+    }
+
+    // One supplementary read at most, independent of the number of groups on this page.
+    static let missingEditionRequestLimit = 1
+
+    private func commentaryPage(_ locator: TextLocator, choices: [DefaultEditionPolicy.Entry],
+                                cacheName: String) async throws -> LibraryTextSection {
+        let ref = locator.position.description
+        let url = try configuration.apiURL(pathPrefix: "/api/v3/texts/", pathComponent: ref,
+            queryItems: Self.defaultQuery(choices: choices, changed: true, page: true))
+        func fetch(_ url: URL, attempts: Int) async throws -> SefariaTextsV3DTO {
+            try await SefariaRef.commentaryRead?.reserveDefaultRequest()
+            let dto = try await client.get(SefariaTextsV3DTO.self, url: url, timeoutInterval: 20, maxAttempts: attempts)
+            try Task.checkCancellation()
+            guard dto.indexTitle == locator.workKey, dto.ref == ref, dto.sectionRef == ref else {
+                throw LibraryBackendError.invalidLocator
+            }
+            return dto
+        }
+        var dto = try await fetch(url, attempts: 1)
+        let missing = choices.filter { choice in
+            !dto.versions.contains { choice.identifies($0) && $0.text != nil }
+        }
+        if !missing.isEmpty {
+            // Request the missing selectors together. Never merge partial text from two responses.
+            let extraURL = try configuration.apiURL(pathPrefix: "/api/v3/texts/", pathComponent: ref,
+                queryItems: Self.defaultQuery(choices: missing, changed: true))
+            if let extra = try? await fetch(extraURL, attempts: Self.missingEditionRequestLimit) {
+                let recovered = extra.versions.filter { version in
+                    version.text?.isCommentaryRows == true && missing.contains { $0.identifies(version) }
+                }
+                dto.versions.removeAll { version in version.text == nil && missing.contains { $0.identifies(version) } }
+                for var version in recovered {
+                    version.namedOnly = true
+                    dto.versions.append(version)
+                }
+            }
+            try Task.checkCancellation()
+        }
+        let result = dto.section(origin: .remote).asLibrarySection()
+        guard result.isCommentaryPage, !result.segments.isEmpty else { throw LibraryBackendError.invalidLocator }
+        if DefaultEditionPolicy.isPreferred(result) { try? await cache.encode(dto, as: cacheName) }
+        rememberSectionReferences(dto)
+        return result
+    }
+
+    static func defaultQuery(choices: [DefaultEditionPolicy.Entry], changed: Bool, page: Bool = false) -> [URLQueryItem] {
+        var items: [URLQueryItem] = []
+        for role in [LibraryTextCredit.Role.source, .translation] {
+            var selectors = [String]()
+            for entry in choices where entry.role == role {
+                let selector = entry.languageFamilyName + "|" + entry.selection.title
+                if !selectors.contains(selector) { selectors.append(selector) }
+            }
+            if page || selectors.isEmpty { items.append(URLQueryItem(name: "version", value: role.rawValue)) }
+            items += selectors.map { URLQueryItem(name: "version", value: $0) }
+        }
+        items.append(URLQueryItem(name: "fill_in_missing_segments", value: changed ? "0" : "1"))
+        items.append(URLQueryItem(name: "return_format", value: "strip_only_footnotes"))
+        return items
+    }
+
+    private func verifiedChoices(_ choices: [DefaultEditionPolicy.Entry], in dto: SefariaTextsV3DTO)
+        -> [DefaultEditionPolicy.Entry] {
+        choices.filter { choice in
+            if choice.selection == MishnahEditionPolicy.edition,
+               MishnahEditionPolicy.metadata(for: dto.indexTitle) != nil { return true }
+            return dto.versions.filter { choice.matches($0) }.count == 1
+        }
     }
 
     /// Fetches exactly the selected search edition. Its cache is separate from
@@ -150,7 +295,11 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     func section(
         at locator: TextLocator, version: LibraryTextVersionSelection
     ) async throws -> LibraryTextSection {
-        try await section(at: locator, version: version, redirectDepth: 0)
+        if version == MishnahEditionPolicy.preferred(for: locator.workKey),
+           MishnahEditionPolicy.bundledSection(at: locator) != nil {
+            return try await section(at: locator)
+        }
+        return try await section(at: locator, version: version, redirectDepth: 0)
     }
 
     private func section(
@@ -177,7 +326,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                 return try await section(at: TextLocator(backend: .sefaria, workKey: locator.workKey,
                     position: .canonicalRef(cached.sectionRef)), version: version, redirectDepth: redirectDepth + 1)
             }
-            return map(cached, origin: .diskCache).asLibrarySection()
+            return map(cached, origin: .diskCache).asLibrarySection(selected: version)
         }
         if let cached = await cachedCommentaryGroup(for: locator, version: version) { return cached }
         let versionsURL = try configuration.apiURL(
@@ -206,7 +355,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             return try await section(at: TextLocator(backend: .sefaria, workKey: locator.workKey,
                 position: .canonicalRef(dto.sectionRef)), version: version, redirectDepth: redirectDepth + 1)
         }
-        return map(dto, origin: .remote).asLibrarySection()
+        return map(dto, origin: .remote).asLibrarySection(selected: version)
     }
 
     // Only the exact group and edition may satisfy a hit without networking.
@@ -214,19 +363,19 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         guard SefariaRef.probingPage == locator, let read = SefariaRef.commentaryRead,
               let group = read.focus.commentaryGroup, group != read.focus else { return nil }
         let ref = group.position.description
-        let key: String
+        let dto: SefariaTextsV3DTO
         if let version {
-            guard let name = try? SefariaSelectedVersionRequest.cacheName(ref: ref, version: version) else { return nil }
-            key = name
+            guard let name = try? SefariaSelectedVersionRequest.cacheName(ref: ref, version: version),
+                  let cached: SefariaTextsV3DTO = await cache.decode(name),
+                  (try? SefariaSelectedVersionRequest.validate(cached, locator: group, version: version)) != nil else { return nil }
+            dto = cached
         } else {
-            key = "section-b-\(Data(ref.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_"))"
+            guard let cached = try? await defaultCache(for: group, choices: DefaultEditionPolicy.choices(for: group)).dto
+            else { return nil }
+            dto = cached
         }
-        guard let dto: SefariaTextsV3DTO = await cache.decode(key), dto.sectionRef == ref else { return nil }
-        if let version {
-            do { try SefariaSelectedVersionRequest.validate(dto, locator: group, version: version) }
-            catch { return nil }
-        }
-        let section = map(dto, origin: .diskCache).asLibrarySection()
+        guard dto.sectionRef == ref else { return nil }
+        let section = map(dto, origin: .diskCache).asLibrarySection(selected: version)
         return read.cachedHit(section) ? section : nil
     }
 
@@ -270,6 +419,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     /// text itself took 0.3; opening a book must not wait for it.
     func firstReadingUnit(for work: LibraryWork) async throws -> TextLocator {
         guard LibraryReadingUnitPolicy.isWorkRoot(work.locator) else { return work.locator }
+        if let local = MishnahEditionPolicy.bundledSection(at: work.locator) { return local.locator }
         let workKey = work.locator.workKey
         let index: SefariaWorkContents
         if let kept = await keptContents(for: workKey) { index = kept }
@@ -901,7 +1051,10 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
     private func mapSearchHits(_ rawHits: [SefariaSearchResponseDTO.Hit], wordCount: Int = 1) -> [LibrarySearchHit] {
         rawHits.compactMap { hit -> LibrarySearchHit? in
+            let inferred = SefariaRef.inferredWorkKey(from: hit.source.ref)
+            let auditedWork = DefaultEditionPolicy.contains(inferred) ? inferred : nil
             guard let work = SefariaRef.workKey(from: hit.source.ref, among: knownTitles)
+                ?? auditedWork
                 ?? hit.source.indexTitle
                 ?? hit.source.path?.split(separator: "/").last.map(String.init)
                 ?? hit.source.title else { return nil }
@@ -932,7 +1085,15 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
     func versions(for workKey: String) async throws -> [TextVersionMetadata] {
         let url = try configuration.apiURL(pathPrefix: "/api/texts/versions/", pathComponent: workKey)
-        return try await client.get([SefariaVersion].self, url: url).map(\.metadata)
+        let name = "versions-" + SHA256.hash(data: Data(workKey.utf8)).map { String(format: "%02x", $0) }.joined()
+        do {
+            let values = try await client.get([SefariaVersion].self, url: url).map(\.metadata)
+            try? await cache.encode(values, as: name)
+            return values
+        } catch LibraryBackendError.unavailableOffline {
+            if let values: [TextVersionMetadata] = await cache.decode(name) { return values }
+            throw LibraryBackendError.unavailableOffline
+        }
     }
 
     func related(to locator: TextLocator) async throws -> [TextLocator] {
@@ -961,7 +1122,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         for row in matchingRows {
             if let source = SefariaRelationshipMapper.source(row, knownTitles: knownTitles),
                seen.insert(source.id).inserted {
-                results.append(source)
+                results.append(DefaultEditionPolicy.preview(source))
             }
         }
         return results

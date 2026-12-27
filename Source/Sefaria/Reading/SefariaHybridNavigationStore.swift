@@ -20,6 +20,9 @@ actor SefariaHybridNavigationStore: LibraryNavigationProviding, LibraryWorkMetad
     }
 
     func normalizedLocator(for input: String) async throws -> TextLocator {
+        let ref = SefariaRef.canonicalInput(input)
+        let locator = TextLocator(backend: .sefaria, workKey: SefariaRef.inferredWorkKey(from: ref), position: .canonicalRef(ref))
+        if MishnahEditionPolicy.bundledSection(at: locator) != nil { return locator }
         do { return try await remote.normalizedLocator(for: input) }
         catch { return try await local.normalizedLocator(for: input) }
     }
@@ -33,7 +36,9 @@ actor SefariaHybridNavigationStore: LibraryNavigationProviding, LibraryWorkMetad
     }
 
     func firstReadingUnit(for work: LibraryWork) async throws -> TextLocator {
-        try await localFirst(work: work) { provider in try await provider.firstReadingUnit(for: work) }
+        if LibraryReadingUnitPolicy.isWorkRoot(work.locator),
+           let local = MishnahEditionPolicy.bundledSection(at: work.locator) { return local.locator }
+        return try await localFirst(work: work) { provider in try await provider.firstReadingUnit(for: work) }
     }
 
     func navigationStructures(for work: LibraryWork) async throws -> [LibraryNavigationStructure] {

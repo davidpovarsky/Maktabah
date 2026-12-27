@@ -180,16 +180,27 @@ enum ReaderDestinationResolver: Sendable {
         }
         let depth = SefariaRef.addressDepth(of: start)
         let candidate = focus.commentaryPageCandidate == section
-        func readPage() async throws -> LibraryTextSection {
-            try await SefariaRef.$probingPage.withValue(section) { try await load(section) }
+        // Only content failures permit publishing a fallback for this request.
+        func attempt(_ target: TextLocator, probe: Bool = false) async throws -> LibraryTextSection? {
+            do {
+                if probe { return try await SefariaRef.$probingPage.withValue(target) { try await load(target) } }
+                return try await load(target)
+            } catch LibraryBackendError.staleRequest { throw LibraryBackendError.staleRequest }
+            catch is CancellationError { throw CancellationError() }
+            catch {
+                try Task.checkCancellation()
+                return nil
+            }
         }
         // At depth two a passage can be a Meiri line. Keep the original
         // passage-first order unless that answer proves it is a comment group.
-        if depth == 2, section.workKey.contains(" on ") {
-            if let group = try? await load(passage) {
+        // Audited child refs establish the group level without an extra passage request.
+        let auditedPage = candidate && depth == 2 && !DefaultEditionPolicy.pageChoices(for: section).isEmpty
+        if depth == 2, section.workKey.contains(" on "), !auditedPage {
+            if let group = try await attempt(passage) {
                 guard candidate, group.locator == passage, group.commentaryStructure == true else { return group }
                 try Task.checkCancellation()
-                if let page = try? await readPage(), page.locator == section, page.isCommentaryPage,
+                if let page = try await attempt(section, probe: true), page.locator == section, page.isCommentaryPage,
                    holdsPassage(page) { return page }
                 try Task.checkCancellation()
                 return group
@@ -199,18 +210,14 @@ enum ReaderDestinationResolver: Sendable {
         }
         try Task.checkCancellation()
         let loaded: LibraryTextSection
-        if candidate, depth == 3, let group = focus.commentaryGroup {
+        if candidate, depth == 3 || auditedPage, let group = focus.commentaryGroup {
             // Fall through to the original exact-passage retry for an incomplete group.
-            let page: LibraryTextSection?
-            do { page = try await readPage() }
-            catch LibraryBackendError.staleRequest { throw LibraryBackendError.staleRequest }
-            catch is CancellationError { throw CancellationError() }
-            catch { page = nil }
+            let page = try await attempt(section, probe: true)
             try Task.checkCancellation()
             if let page, page.locator == group, holdsPassage(page) { return page }
             if let page, page.locator == section, page.isCommentaryPage {
                 if holdsPassage(page) { return page }
-                guard let parent = try? await load(group), parent.locator == group else {
+                guard let parent = try await attempt(group), parent.locator == group else {
                     try Task.checkCancellation()
                     return page
                 }
@@ -223,7 +230,7 @@ enum ReaderDestinationResolver: Sendable {
         }
         guard !holdsPassage(loaded) else { return loaded }
         try Task.checkCancellation()
-        if let exact = try? await load(passage), holdsPassage(exact) { return exact }
+        if let exact = try await attempt(passage), holdsPassage(exact) { return exact }
         try Task.checkCancellation()
         // The original reader still published the parent after an unsuccessful
         // exact retry. Bind that exception only to this missing passage.
