@@ -14,15 +14,24 @@ certificates() {
     done
 }
 prepare_volumes() {
-    local project db nats files key volume
+    local project db nats files key volume owner label
+    label=org.itorah.meetings.installation
+    if ! read -r owner < data/installation-id || [[ ! $owner =~ ^[0-9a-f]{32}$ ]]; then
+        echo "Restore a backup with this release before starting." >&2
+        exit 1
+    fi
     read -r project db nats files <<< "$1"
     test -n "$files"
     extra=()
     for key in db nats room-files; do
         case "$key" in db) volume=$db ;; nats) volume=$nats ;; room-files) volume=$files ;; esac
         if ! docker volume inspect "$volume" >/dev/null 2>&1; then
-            docker volume create --label "com.docker.compose.project=$project" \
+            docker volume create --label "$label=$owner" --label "com.docker.compose.project=$project" \
                 --label "com.docker.compose.volume=$key" "$volume" >/dev/null
+        fi
+        if [[ $(docker volume inspect --format "{{index .Labels \"$label\"}}" "$volume") != "$owner" ]]; then
+            echo "Volume $volume belongs to an old or different installation. Keep it. After backup and down, restore with a fresh COMPOSE_PROJECT_NAME in .env." >&2
+            exit 1
         fi
         extra+=(-v "$volume:/volumes/$key")
     done

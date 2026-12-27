@@ -27,6 +27,8 @@ class Restart(unittest.TestCase):
             for name in ("meetings", "compose.yaml"):
                 (root / name).write_bytes((MEETINGS / "deploy/site" / name).read_bytes())
             (root / "meetings").chmod(0o700)
+            (root / "data").mkdir()
+            (root / "data/installation-id").write_text("a"*32+"\n")
             (root / "certs").mkdir()
             for name in ("fullchain.pem", "privkey.pem"):
                 (root / "certs" / name).write_text("fixture")
@@ -35,7 +37,7 @@ class Restart(unittest.TestCase):
             docker.write_text("""#!/bin/sh
 echo "$1 $2" >> calls
 if [ "$1" = run ] || [ "$2" = exec ]; then cat >/dev/null; fi
-case "$*" in *check-network) echo "project db nats room-files" ;; esac
+case "$*" in *check-network) echo "project db nats room-files" ;; "volume inspect"*) cat data/installation-id ;; esac
 """)
             docker.chmod(0o700)
             result = subprocess.run(["./meetings", "restart"], cwd=root, capture_output=True,

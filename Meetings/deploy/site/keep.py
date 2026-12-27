@@ -11,6 +11,7 @@ import sys
 import tarfile
 import tempfile
 import time
+import uuid
 from contextlib import closing
 from pathlib import Path
 
@@ -75,6 +76,9 @@ def migrate_turn_tls(turn):
 
 
 def secure_config(root):
+    # Public volume label, deliberately excluded from backups: restored state
+    # does not include room sessions, their content or the quota ledger.
+    (root / "data/installation-id").write_text(uuid.uuid4().hex + "\n")
     config = root / "config"
     for path in (config, config / "broker", root / "data"):
         os.chown(path, 0, 0)

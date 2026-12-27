@@ -101,3 +101,23 @@ class SiteSecurity(unittest.TestCase):
         self.assertEqual(settings["maxSiteBytes"],2*1024**3)
         self.assertEqual(settings["minFreeBytes"],4*1024**3)
         self.assertIn("converter.py",(SITE/"release.sh").read_text())
+
+    def test_restart_refuses_a_volume_belonging_to_a_previous_installation(self):
+        shutil.copy(SITE / "meetings",self.root)
+        (self.root/"certs").mkdir()
+        for name in ("privkey.pem", "fullchain.pem"):
+            (self.root/"certs"/name).write_text("fixture")
+        docker = self.root / "docker"
+        docker.write_text("""#!/bin/sh
+echo "$1 $2" >>calls
+case "$*" in
+  *check-network) cat >/dev/null; echo "project db nats room-files" ;;
+  "volume inspect"*) echo old-installation ;;
+esac
+""")
+        docker.chmod(0o700)
+        result = subprocess.run(["./meetings","restart"],cwd=self.root,capture_output=True,
+                                env={**os.environ,"PATH":str(self.root)+":"+os.environ["PATH"]})
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn(b"COMPOSE_PROJECT_NAME",result.stderr)
+        self.assertNotIn("compose stop",(self.root/"calls").read_text())
