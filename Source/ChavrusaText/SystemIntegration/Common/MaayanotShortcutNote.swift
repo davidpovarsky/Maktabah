@@ -45,7 +45,7 @@ enum MaayanotShortcutNote {
         })
     }
 
-    static func offers(_ action: AppActionRequest.Action) -> Bool {
+    nonisolated static func offers(_ action: AppActionRequest.Action) -> Bool {
         #if DEBUG || targetEnvironment(simulator)
         // To see the hidden buttons in a simulator: `-maayanot.shortcutActions.preview YES`.
         if UserDefaults.standard.bool(forKey: "maayanot.shortcutActions.preview") { return true }
