@@ -9,6 +9,15 @@ import HanlinExternalBridge
 import HanlinExternalBridgeUI
 import HanlinPlatformContracts
 
+
+extension ITorahEnrolledHost: @retroactive HanlinBridgeCredentialProvider {
+    func bind(_ context: HanlinHostContext) {
+        let ns = context.namespace
+        bind(app: ns.app, account: ns.account, workspace: ns.workspace, space: ns.space,
+             scene: context.sceneID, generation: context.generation)
+    }
+}
+
 // The cov01 target projection only requests a grant. The gateway verifies enrollment.
 enum OtzariaHanlinDeviceGrant {
     static func accepts(bundleID: String, namespace: String) -> Bool {
@@ -76,7 +85,6 @@ final class OtzariaHanlinExternalDeployment {
         id = account.subject
         gatewayURL = gateway
         scope = .init(account: account.username)
-        device = try .init(deviceID: deviceID, deviceName: UIDevice.current.name, appName: "מעיינות")
         let currentToken: @MainActor @Sendable () throws -> String = {
             let store = ITorahAccountStore.shared
             store.reloadFromSharedKeychain()
@@ -87,8 +95,9 @@ final class OtzariaHanlinExternalDeployment {
             }
             return active.sessionToken
         }
-        let provider = HanlinAccountBridgeCredentials(service: "maayanot", appID: bundleID,
-            deviceID: deviceID, sessionToken: { try await currentToken() })
+        let provider = try ITorahEnrolledHost(service: "maayanot", appID: bundleID,
+            profile: account.subject, sessionToken: currentToken)
+        device = try .init(deviceID: provider.deviceID, deviceName: UIDevice.current.name, appName: "מעיינות")
         credentials = provider
         validateOriginalAccount = { _ = try currentToken() }
         // The SDK renews short device leases and checks the account on every request.

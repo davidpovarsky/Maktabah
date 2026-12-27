@@ -45,7 +45,7 @@ class BridgeProjectionTests(unittest.TestCase):
         project = bridge.ROOT / 'Maktabah.xcodeproj'
         lock = json.loads((project / 'project.xcworkspace/xcshareddata/swiftpm/Package.resolved').read_bytes())
         account, = [pin for pin in lock['pins'] if pin['identity'] == 'itorahaccountkit']
-        revision = '93b94d5e8bfc8f7f72095384255ea3820eef64f6'
+        revision = '920a9883c9b71efe6d5afc109edfbb921946eb99'
         self.assertEqual(account['state'], {'revision': revision})
         source = (project / 'project.pbxproj').read_text()
         requirement = source.split(f'repositoryURL = "{account["location"]}";')[1].split('};')[0]

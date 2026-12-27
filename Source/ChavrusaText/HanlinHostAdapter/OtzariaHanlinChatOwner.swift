@@ -1,5 +1,6 @@
 #if os(iOS)
 import Foundation
+import iTorahAccountKit
 import Observation
 import SwiftUI
 import UIKit
@@ -266,7 +267,7 @@ final class OtzariaHanlinChatOwner {
     func configureExternalDeployment(_ supplied: OtzariaHanlinExternalDeployment?) async {
         let deployment = supplied ?? OtzariaHanlinExternalDeployment.currentAccount()
         if supplied == nil, let current = externalDeployment, let deployment,
-           current.credentials is HanlinAccountBridgeCredentials,
+           current.credentials is ITorahEnrolledHost,
            current.id == deployment.id, current.device.deviceID == deployment.device.deviceID,
            current.scope == deployment.scope, configurationInFlight == nil { return }
         if externalDeployment === deployment, configurationInFlight == nil { return }
