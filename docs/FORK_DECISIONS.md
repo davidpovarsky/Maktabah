@@ -1253,3 +1253,6 @@ first compiled and run in the second integration build. Until then they are unpr
 
 ### 2026-12-27 · Legacy core updates
 Use the same backend gate for core version checks and alert callbacks as for book updates. A saved bundle preference or an earlier alert cannot authorize version SQL or deletion. Keep initial setup separate.
+
+### 2026-12-27 · Archive replacement
+Share the archive transaction with the attached search index. Deleting index rows on copy failure cannot restore the previous index. Build it after staging so no write transaction spans a progress callback.

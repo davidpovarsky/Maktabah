@@ -485,7 +485,6 @@ final class ArchiveSQLiteEngine: Sendable {
         private let archiveWritePath: String
         private let ftsWritePath: String
         private var archiveDbPtr: OpaquePointer?
-        private var isUnified = false
 
         init(
             engine: ArchiveSQLiteEngine,
@@ -494,8 +493,7 @@ final class ArchiveSQLiteEngine: Sendable {
             ftsDbPath: String,
             archiveWritePath: String,
             ftsWritePath: String,
-            archiveDb: OpaquePointer,
-            isUnified: Bool
+            archiveDb: OpaquePointer
         ) {
             self.engine = engine
             self.bookId = bookId
@@ -504,7 +502,6 @@ final class ArchiveSQLiteEngine: Sendable {
             self.archiveWritePath = archiveWritePath
             self.ftsWritePath = ftsWritePath
             archiveDbPtr = archiveDb
-            self.isUnified = isUnified
         }
 
         func copyTablesAndCommit(compressedSourceURL: URL) throws {
@@ -515,7 +512,9 @@ final class ArchiveSQLiteEngine: Sendable {
             let bookTable = "b\(bookId)"
             let tocTable = "t\(bookId)"
 
-            do {
+            // Roll back the existing index with the book if either copy fails.
+            try ArchiveDatabaseTools.withTransaction(db: archiveDb) {
+                try engine.buildFtsIndex(archiveDb: archiveDb, sourceSchema: "fts_source_db", bookTable: bookTable, bookId: bookId)
                 try archiveDb.safeAttachDatabase(
                     path: MaayanotBookUpdateSafety.existingDatabaseURI(path: compressedSourceURL.path, readOnly: true),
                     schema: "source_db"
@@ -525,9 +524,6 @@ final class ArchiveSQLiteEngine: Sendable {
                     bookTable: bookTable,
                     tocTable: tocTable
                 )
-            } catch {
-                engine.cleanupFtsCompensation(archiveDb: archiveDb, bookId: bookId, isUnified: isUnified)
-                throw error
             }
 
             // Consumes the connection on both success and failure.
@@ -603,14 +599,6 @@ final class ArchiveSQLiteEngine: Sendable {
             throw BookArchiveIntegrateError.sourceTableMissing(bookTable)
         }
 
-        let isUnified = try buildFtsIndex(
-            archiveDb: archiveDb,
-            sourceSchema: "fts_source_db",
-            bookTable: bookTable,
-            bookId: bookId
-        )
-        try? exec(archiveDb, "DETACH DATABASE fts_source_db;")
-
         handoffSucceeded = true
         return ArchiveWriteSession(
             engine: self,
@@ -619,8 +607,7 @@ final class ArchiveSQLiteEngine: Sendable {
             ftsDbPath: ftsDbPath,
             archiveWritePath: archiveWritePath,
             ftsWritePath: ftsWritePath,
-            archiveDb: archiveDb,
-            isUnified: isUnified
+            archiveDb: archiveDb
         )
     }
 
@@ -629,7 +616,7 @@ final class ArchiveSQLiteEngine: Sendable {
         sourceSchema: String,
         bookTable: String,
         bookId: Int
-    ) throws -> Bool {
+    ) throws {
         let hasUnified = ArchiveDatabaseTools.hasUnifiedFTS(db: archiveDb)
         let hasLegacyFts = ArchiveDatabaseTools.tableExists(db: archiveDb, schemaName: "fts_db", tableName: "\(bookTable)_fts")
         let isUnified = hasUnified || !hasLegacyFts
@@ -651,16 +638,6 @@ final class ArchiveSQLiteEngine: Sendable {
                 sourceSchema: sourceSchema,
                 sourceTable: bookTable
             )
-        }
-        return isUnified
-    }
-
-    private func cleanupFtsCompensation(archiveDb: OpaquePointer, bookId: Int, isUnified: Bool) {
-        if isUnified {
-            try? exec(archiveDb, "DELETE FROM fts_db.archive_fts WHERE rowid IN (SELECT rowid FROM fts_db.archive_index WHERE book_id = \(bookId));")
-            try? exec(archiveDb, "DELETE FROM fts_db.archive_index WHERE book_id = \(bookId);")
-        } else {
-            try? exec(archiveDb, "DROP TABLE IF EXISTS fts_db.b\(bookId)_fts;")
         }
     }
 

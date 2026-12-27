@@ -102,3 +102,9 @@ Open, all older than this fix and accepted for this version (found by reading th
 - A stale bundle choice let the original core checker read version SQL and mark a foreign library current. Applying an old alert could purge both files before download failed.
 - Keep the downstream preflight and revalidation in upstream `CoreUpdateAlert.swift` and `CoreDatabaseDownloader.swift` after merges. Those methods own the version lookup, purge and saved tag. None of the three registered sources owns this updater.
 - `AdapterMain.swift` checks both files and the marker for each source. Restored the portable fixture extractor after removal of the old CSV parser.
+
+## Book and search index rollback (2026-12-27)
+
+- A failed replacement could leave the previous book without its index. Deleting new FTS rows also deleted the old search data.
+- In upstream `ArchiveSQLiteEngine.swift`, build the attached index in the existing SQLite transaction with both table copies. Only this session owns the connection and knows when both inputs are ready. Keep the checkpoint and recovery-file handling after commit.
+- After a merge run `Tests/HQ/updates/storage/run-linux.sh`. A blocked TOC copy must preserve both files byte for byte and allow retry. This covers the attached databases, not separately committed catalog writes.
