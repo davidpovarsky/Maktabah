@@ -1101,16 +1101,34 @@ enum EmbeddedHebrewReference {
         let text = input.trimmingCharacters(in: .whitespacesAndNewlines)
         guard text.unicodeScalars.contains(where: { (0x05D0...0x05EA).contains($0.value) }) else { return nil }
         // The longest Hebrew title that the input starts with.
-        var best: (title: String, key: String)?
+        var best: (title: String, work: LibraryWork)?
+        var ambiguous = false
         for work in works {
             guard let he = work.heTitle?.trimmingCharacters(in: .whitespaces), !he.isEmpty,
-                  text.hasPrefix(he + " "), he.count > (best?.title.count ?? 0) else { continue }
-            best = (he, work.locator.workKey)
+                  text.hasPrefix(he + " ") else { continue }
+            if he == best?.title {
+                if work.locator.workKey != best?.work.locator.workKey { ambiguous = true }
+            } else if he.count > (best?.title.count ?? 0) {
+                best = (he, work)
+                ambiguous = false
+            }
         }
-        guard let best else { return nil }
-        let rest = text.dropFirst(best.title.count).trimmingCharacters(in: .whitespaces)
+        guard let best, !ambiguous else { return nil }
+        var rest = text.dropFirst(best.title.count).trimmingCharacters(in: .whitespaces)
+        // Only a tractate's separate amud label means a side. Elsewhere ע״ב is 72.
+        if best.work.categories.contains("Talmud") {
+            if rest.hasPrefix("דף ") { rest = String(rest.dropFirst(3)).trimmingCharacters(in: .whitespaces) }
+            let words = rest.split(whereSeparator: \.isWhitespace)
+            if words.count == 2 {
+                switch words[1] {
+                case "ע״א", "ע\"א": rest = words[0] + "."
+                case "ע״ב", "ע\"ב": rest = words[0] + ":"
+                default: break
+                }
+            }
+        }
         guard let address = address(rest) else { return nil }
-        return best.key + " " + address
+        return best.work.locator.workKey + " " + address
     }
 
     /// "כג:ד" -> "23:4", "כג ד" -> "23:4", "ב." -> "2a", "ב:" -> "2b".
@@ -1130,7 +1148,7 @@ enum EmbeddedHebrewReference {
             } else if "׳״'\"".contains(character) {
                 continue
             } else if character == "." || (character == ":" && index == characters.count - 1) {
-                guard flush(), parts.count == 1 else { return nil }
+                guard flush(), parts.count == 1, amud == nil else { return nil }
                 amud = character == "." ? "a" : "b"
             } else if character == ":" || character == " " || character == "," {
                 guard flush() else { return nil }
@@ -1139,7 +1157,7 @@ enum EmbeddedHebrewReference {
             }
         }
         guard flush(), !parts.isEmpty, parts.count <= 3 else { return nil }
-        if let amud { return parts[0] + amud }
+        if let amud { parts[0] += amud }
         return parts.joined(separator: ":")
     }
 

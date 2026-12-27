@@ -210,6 +210,43 @@ final class PassageLookupGuardTests: XCTestCase {
         XCTAssertNil(EmbeddedHebrewReference.address("23:4"))
     }
 
+    func testEmbeddedDafAndSegmentKeepTheirAddress() {
+        let work = LibraryWork(locator: .init(backend: .sefariaEmbedded, workKey: "Berakhot", position: .canonicalRef("Berakhot")),
+                               title: "Berakhot", heTitle: "ברכות", categories: ["Talmud"], description: nil)
+        for page in ["2a", "12b", "15a", "16b", "101a"] {
+            let title = TalmudHebrewAddressFormatter.format(address: page)
+            XCTAssertEqual(EmbeddedHebrewReference.english("ברכות " + title, works: [work]), "Berakhot " + page)
+        }
+        XCTAssertEqual(EmbeddedHebrewReference.english("ברכות דף י״ב ע\"ב", works: [work]), "Berakhot 12b")
+        XCTAssertEqual(EmbeddedHebrewReference.address("ב. ג"), "2a:3")
+        XCTAssertNil(EmbeddedHebrewReference.address("ב.:"))
+        XCTAssertEqual(EmbeddedHebrewReference.address("א:ע״ב"), "1:72")
+    }
+
+    func testOnlyAnUnambiguousHebrewTitleCanSelectAWork() {
+        func book(_ key: String, _ title: String) -> LibraryWork {
+            .init(locator: .init(backend: .sefariaEmbedded, workKey: key, position: .canonicalRef(key)),
+                  title: key, heTitle: title, categories: [], description: nil)
+        }
+        let first = book("One", "ספר"), second = book("Two", "ספר")
+        let longer = book("Three", "ספר אחר")
+        for works in [[first, second, longer], [longer, second, first]] {
+            XCTAssertNil(EmbeddedHebrewReference.english("ספר א", works: works))
+            XCTAssertEqual(EmbeddedHebrewReference.english("ספר אחר ב:ג", works: works), "Three 2:3")
+        }
+        XCTAssertEqual(EmbeddedHebrewReference.english("ספר א", works: [first, first]), "One 1")
+    }
+
+    func testChapterAndSectionNumbersKeepTheirMeaningOutsideTalmud() {
+        for (key, title) in [("Mishnah Berakhot", "משנה ברכות"), ("Mishneh Torah, Repentance", "משנה תורה, הלכות תשובה"),
+                             ("Shulchan Arukh, Orach Chayim", "שולחן ערוך, אורח חיים")] {
+            let work = LibraryWork(locator: .init(backend: .sefariaEmbedded, workKey: key, position: .canonicalRef(key)),
+                                   title: key, heTitle: title, categories: [], description: nil)
+            XCTAssertEqual(EmbeddedHebrewReference.english(title + " ב׳:ג׳", works: [work]), key + " 2:3")
+            XCTAssertEqual(EmbeddedHebrewReference.english(title + " א ע״ב", works: [work]), key + " 1:72")
+        }
+    }
+
     func testHebrewTitleAndAddressReadLocally() {
         let exodus = LibraryWork(locator: TextLocator(backend: .sefariaEmbedded, workKey: "Exodus", position: .canonicalRef("Exodus")),
                                  title: "Exodus", heTitle: "שמות", categories: ["Tanakh"], description: nil)

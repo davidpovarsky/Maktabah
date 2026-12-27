@@ -1250,3 +1250,7 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaayanotShortcutNote`; `AppActionRequest` in iTorahShortcutsKit.
 - **Commit:** the one that adds this entry (`claude/note-button-20261227`).
 - **Test:** `MaayanotShortcutNoteTests`. The side window itself is unproven until tried on a real iPad.
+
+### Embedded reference identity (2026-12-27)
+- Round-trip the app’s daf labels in Talmud works only. Global substitution would turn a numbered section into a side.
+- Require a unique key for the longest Hebrew title. Catalogue order cannot identify the intended book. Keep the existing source validation after conversion.
