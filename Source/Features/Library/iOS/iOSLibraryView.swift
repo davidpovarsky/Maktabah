@@ -8,7 +8,7 @@ struct iOSLibraryView: View {
     @Environment(iOSNavigationManager.self) private var navigationManager: iOSNavigationManager
     @Environment(\.maayanotNativeRoutingSession) private var nativeSession
     @Environment(\.readerSidebarCatalogToolbarHidden) private var sidebarHidesToolbar
-    @Environment(\.otzariaHanlinChatOwner) private var studyChatOwner
+    @State private var showsPDFBooks = false
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
@@ -54,6 +54,7 @@ struct iOSLibraryView: View {
                     }
                 }
             }
+            .sheet(isPresented: $showsPDFBooks) { MaayanotPDFLibraryView() }
             .sheet(isPresented: $viewModel.showingUpdateSheet) {
                 if MaayanotBookUpdateSafety.isMaayanotActive { UpdateView() }
             }
@@ -191,11 +192,9 @@ struct iOSLibraryView: View {
 
         CustomToolbarSpacer(placement: .topBarTrailing)
 
-        // Without any of these the menu would open empty.
-        if viewModel.managesOfflineWorks || viewModel.canImportBooks || studyChatOwner != nil {
-            ToolbarItem(placement: .topBarTrailing) {
-                optionsMenu(viewModel: viewModel)
-            }
+        // Never empty: the PDF books are in it with every library.
+        ToolbarItem(placement: .topBarTrailing) {
+            optionsMenu(viewModel: viewModel)
         }
     }
 
@@ -234,7 +233,7 @@ struct iOSLibraryView: View {
 
     private func optionsMenu(viewModel: LibraryViewModel) -> some View {
         Menu {
-            LibraryOptionsMenuItems(viewModel: viewModel)
+            LibraryOptionsMenuItems(viewModel: viewModel, openPDFBooks: { showsPDFBooks = true })
         } label: {
             Image(systemName: "ellipsis")
         }
@@ -250,8 +249,16 @@ private struct LibraryOptionsMenuItems: View {
     let viewModel: LibraryViewModel
     /// The sheets belong to the list, so the shelves switch to it first.
     var showList: () -> Void = {}
+    /// Nil on the shelves, which show the PDF books themselves.
+    var openPDFBooks: (() -> Void)?
+    @Environment(\.locale) private var locale
 
     var body: some View {
+        if let openPDFBooks {
+            Button(StudyWorkspaceText(locale: locale).pdfBooks, icon: .pdfBook, action: openPDFBooks)
+                .accessibilityIdentifier("library-pdf-books")
+        }
+
         if viewModel.managesOfflineWorks {
             Button {
                 viewModel.enterSelectionMode()

@@ -18,6 +18,7 @@ import SwiftUI
 enum MaayanotIcon: String, CaseIterable, Sendable {
     // Library and books
     case library, libraryFilled, book, bookFilled, bookLinked, openBook, continueReading, folder
+    case pdfBook, pdfLocked
     // Reading and study
     case contents, studyPanel, studyPanelOpen
     case sidebarOnLeft, sidebarOnRight
@@ -65,6 +66,8 @@ enum MaayanotIcon: String, CaseIterable, Sendable {
         case .openBook: (.system("book"), "פתיחת ספר")
         case .continueReading: (.system("book.pages"), "המשך קריאה")
         case .folder: (.system("folder"), "קטגוריה בספרייה")
+        case .pdfBook: (.system("text.document"), "ספר PDF")
+        case .pdfLocked: (.system("lock.document"), "ספר PDF שמוגן בסיסמה")
 
         // MARK: קריאה ולימוד
         case .contents: (.system("list.bullet"), "תוכן עניינים")

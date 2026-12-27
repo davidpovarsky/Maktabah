@@ -62,6 +62,12 @@ first compiled and run in the second integration build. Until then they are unpr
     exactly"). The spec is kept outside this repository.
   - Commits: 1b755d39b2, cfd073b1f9, 024ffb104c, 22794bd24c.
   - Test: no test for the design itself. See also "No zoom on iPhone" and "The found line stays in place".
+- **PDF books of the reader's own.**
+  - What: A "ספרי PDF" shelf on the iPad library's home, the same books from the library list's menu, and a
+    reader for them. The reader's highlights and notes in a PDF stay with that book and are not in the Notes screen.
+  - Why: Owner approved on 2026-12-27. The original has no PDF. General search in PDFs and switching between a PDF
+    and the text edition were not part of the approval.
+  - Where: `Source/ChavrusaText/PDFBooks`, `Vendor/TorahPDFKit`, `MaayanotLibraryHomeView`, `iOSLibraryView`.
 - **Link details shown inside the study panel.**
   - Commit: 219ca2c48d.
   - Why: reason not recorded.

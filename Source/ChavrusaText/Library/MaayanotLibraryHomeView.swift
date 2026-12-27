@@ -31,6 +31,7 @@ struct MaayanotLibraryHomeView: View {
                     .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("library-recent-shelf")
                 }
+                MaayanotPDFShelf()
                 ForEach(shelves) { MaayanotShelfRow(shelf: $0, zoom: zoom, open: open) }
                 if library.hasMoreAuthors {
                     // Authors arrive a page at a time; the list has a "load more" row.
