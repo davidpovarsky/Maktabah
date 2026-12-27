@@ -135,6 +135,26 @@ import SQLite3
         let unchanged = try [main, special, metadata].map { try Data(contentsOf: $0) }
         precondition(unsafe.isEmpty && unchanged == corrupt, "Accepted invalid versions: \(unsafe)")
         print("PASS malformed and absent versions, invalid archive and missing Auth fail closed")
+        create(main, "UPDATE '0bok' SET bver=NULL")
+        let unknown = try writer.fetchAllBookVersions()
+        let eligible = try writer.bookNeedsUpdate(id: 7, newVersion: 2)
+        precondition(unknown[7] == .some(nil) && eligible)
+        create(main, "INSERT INTO '0bok' VALUES(7,2)")
+        create(special, "CREATE TABLE Auth(authid, oVer); INSERT INTO Auth VALUES(1,1),(1,2)")
+        create(metadata, """
+            INSERT INTO main_update VALUES(7,'other',1,'','',1,1,'',3,'b');
+            INSERT INTO Auth VALUES(1,'other','','','',8);
+            """)
+        let duplicates = try [main, special, metadata].map { try Data(contentsOf: $0) }
+        var ambiguous = [String]()
+        if (try? writer.fetchAllBookVersions()) != nil { ambiguous.append("list") }
+        if (try? writer.bookNeedsUpdate(id: 7, newVersion: 2)) != nil { ambiguous.append("book") }
+        if (try? writer.authorNeedsUpdate(authId: 1, newVersion: 2)) != nil { ambiguous.append("author") }
+        if (try? writer.readBookMetadata(from: metadata, fallbackBookId: 7)) != nil { ambiguous.append("downloaded book") }
+        if (try? writer.fetchAuthorRow(from: metadata, authId: 1, expectedVersion: 7)) != nil { ambiguous.append("downloaded author") }
+        let afterDuplicates = try [main, special, metadata].map { try Data(contentsOf: $0) }
+        precondition(ambiguous.isEmpty && duplicates == afterDuplicates, "Accepted duplicate IDs: \(ambiguous)")
+        print("PASS duplicate installed and downloaded revisions are rejected without changing files")
         let content = "(id, nass, page, part)"
         var accepted = [String]()
         for (name, sql) in [

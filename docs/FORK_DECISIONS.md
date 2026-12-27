@@ -1271,3 +1271,6 @@ Check the active source before publishing a delayed bundle batch. A check during
 
 ### 2026-12-27 · Automatic check preference
 Save the preference regardless of source. Only the owning library can supply a legacy version or a completed-check timestamp. Guarding the entire setter would discard the preference.
+
+### 2026-12-27 · Duplicate revision rows
+Require a single match for each installed or downloaded update ID. Picking the first or last row can disagree with the batch list and authorize the wrong revision.

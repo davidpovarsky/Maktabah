@@ -160,6 +160,8 @@ final class CatalogSQLiteWriter: Sendable {
                 // Reject corrupt IDs and versions instead of treating them as installed matches.
                 let id = try Int(MaayanotBookUpdateSafety.catalogNumber(stmt, 0))
                 let ver: Int64? = sqlite3_column_type(stmt, 1) == SQLITE_NULL ? nil : try MaayanotBookUpdateSafety.catalogNumber(stmt, 1)
+                // The list and individual lookup must agree even when the first revision is NULL.
+                guard map[id] == nil else { throw MaayanotBookUpdateSafety.Failure.incompatibleSchema }
                 map[id] = .some(ver)
                 rc = sqlite3_step(stmt)
             }
@@ -177,7 +179,7 @@ final class CatalogSQLiteWriter: Sendable {
                 throw MaayanotBookUpdateSafety.Failure.incompatibleSchema
             }
 
-            let sql = "SELECT `\(versionColumn)` FROM `0bok` WHERE `bkid` = ? LIMIT 1;"
+            let sql = "SELECT `\(versionColumn)` FROM `0bok` WHERE `bkid` = ?;"
             let current = try MaayanotBookUpdateSafety.installedVersion(db: db, sql: sql, id: id)
             return current != newVersion
         }
@@ -205,13 +207,13 @@ final class CatalogSQLiteWriter: Sendable {
             let sql = """
             SELECT bkid, bk, cat, betaka, inf, authno, archive, TafseerNam, bVer, link, PdfCs
             FROM main_update
-            WHERE bkid = ? LIMIT 1;
+            WHERE bkid = ?;
             """
             if sqlite3_prepare_v2(db, sql, -1, &stmt, nil) != SQLITE_OK {
                 let fallbackSql = """
                 SELECT bkid, bk, cat, betaka, inf, authno, archive, TafseerNam, bVer, link
                 FROM main_update
-                WHERE bkid = ? LIMIT 1;
+                WHERE bkid = ?;
                 """
                 guard sqlite3_prepare_v2(db, fallbackSql, -1, &stmt, nil) == SQLITE_OK else {
                     return nil
@@ -224,7 +226,9 @@ final class CatalogSQLiteWriter: Sendable {
 
             // Check the downloaded values before the offline parser applies its archive fallback.
             if fallbackBookId > 0 { try MaayanotBookUpdateSafety.validateDownloadedMetadata(stmt) }
-            return parseBookMetadata(stmt: stmt)
+            let metadata = parseBookMetadata(stmt: stmt)
+            if fallbackBookId > 0 { try MaayanotBookUpdateSafety.requireLastCatalogRow(stmt) }
+            return metadata
         }
     }
 
@@ -347,7 +351,7 @@ final class CatalogSQLiteWriter: Sendable {
     func authorNeedsUpdate(authId: Int, newVersion: Int64) throws -> Bool {
         guard let specialPath = configProvider.specialDatabasePath else { throw MaayanotBookUpdateSafety.Failure.missingFile }
         return try withReadOnlyDatabase(at: specialPath) { db in
-            let sql = "SELECT oVer FROM Auth WHERE authid = ? LIMIT 1;"
+            let sql = "SELECT oVer FROM Auth WHERE authid = ?;"
             guard let current = try MaayanotBookUpdateSafety.installedVersion(db: db, sql: sql, id: authId) else { return true }
             return newVersion > current
         }
@@ -355,7 +359,7 @@ final class CatalogSQLiteWriter: Sendable {
 
     func fetchAuthorRow(from url: URL, authId: Int, expectedVersion: Int64) throws -> AuthorRowInput? {
         try withReadOnlyDatabase(at: url.path) { db in
-            let sql = "SELECT authid, auth, inf, Lng, HigriD, oVer FROM Auth WHERE authid = ? LIMIT 1;"
+            let sql = "SELECT authid, auth, inf, Lng, HigriD, oVer FROM Auth WHERE authid = ?;"
             var stmt: OpaquePointer?
             guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { return nil }
             defer { sqlite3_finalize(stmt) }
@@ -367,7 +371,7 @@ final class CatalogSQLiteWriter: Sendable {
                 throw MaayanotBookUpdateSafety.Failure.incompatibleSchema
             }
 
-            return AuthorRowInput(
+            let author = AuthorRowInput(
                 authId: Int(sqlite3_column_int64(stmt, 0)),
                 auth: stmt?.columnString(1) ?? "",
                 inf: stmt?.columnString(2) ?? "",
@@ -375,6 +379,8 @@ final class CatalogSQLiteWriter: Sendable {
                 higriD: stmt?.columnString(4) ?? "",
                 oVer: Int(sqlite3_column_int64(stmt, 5))
             )
+            try MaayanotBookUpdateSafety.requireLastCatalogRow(row)
+            return author
         }
     }
 

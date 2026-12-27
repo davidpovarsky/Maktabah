@@ -134,3 +134,7 @@ Open, all older than this fix and accepted for this version (found by reading th
 ## Turning off automatic core checks (2026-12-27)
 
 - Disabling checks could read and cache a foreign library's version. Upstream `SettingsViewModel.swift` now checks ownership after saving the preference, before its direct version lookup bypasses the checker. Keep disabling effective and re-enabling able to refresh. Covered by `AdapterMain.swift` on all registered sources.
+
+## Conflicting catalog revisions (2026-12-27)
+
+- Duplicate IDs made the list use the last revision and individual checks use the first. Upstream `CatalogSQLiteWriter.swift` owns the queries and row map, so it now exposes duplicates to `MaayanotBookUpdateSafety` and rejects repeated keys. Keep installed and downloaded book and author revisions unambiguous. Preserve single unknown book versions and offline imports. Covered by `StorageChecks.swift`.

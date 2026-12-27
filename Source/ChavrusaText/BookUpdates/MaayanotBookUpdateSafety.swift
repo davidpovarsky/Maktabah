@@ -150,6 +150,11 @@ enum MaayanotBookUpdateSafety {
         _ = try catalogNumber(stmt, 8)
     }
 
+    /// A second row makes the revision ambiguous. A read error cannot prove uniqueness either.
+    static func requireLastCatalogRow(_ statement: OpaquePointer) throws {
+        guard sqlite3_step(statement) == SQLITE_DONE else { throw Failure.incompatibleSchema }
+    }
+
     /// Missing rows and unknown installed versions remain eligible. Read errors must stop the update.
     static func installedVersion(db: OpaquePointer, sql: String, id: Int) throws -> Int64? {
         var statement: OpaquePointer?
@@ -161,7 +166,9 @@ enum MaayanotBookUpdateSafety {
         switch sqlite3_step(statement) {
         case SQLITE_DONE: return nil
         case SQLITE_ROW:
-            return sqlite3_column_type(statement, 0) == SQLITE_NULL ? nil : try catalogNumber(statement, 0)
+            let version = sqlite3_column_type(statement, 0) == SQLITE_NULL ? nil : try catalogNumber(statement, 0)
+            try requireLastCatalogRow(statement)
+            return version
         default: throw Failure.incompatibleSchema
         }
     }
