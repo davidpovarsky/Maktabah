@@ -46,8 +46,8 @@ final class ShareFirstSearchTests: XCTestCase {
 
     /// Sefaria's own answer when nothing is found. It is "no results", not a missing library.
     func testNothingFoundIsNotAMissingLibrary() async throws {
-        func page(_ total: String) async throws -> ActionSearchPage {
-            let json = #"{"took":398,"timed_out":false,"hits":{"total":\#(total),"max_score":null,"hits":[]}}"#
+        func page(_ total: String, timedOut: Bool = false) async throws -> ActionSearchPage {
+            let json = #"{"took":398,"timed_out":\#(timedOut),"hits":{"total":\#(total),"max_score":null,"hits":[]}}"#
             let answer = try JSONDecoder().decode(SefariaSearchResponseDTO.self, from: Data(json.utf8))
             let found = try await slowStore().projectSearchResponse(answer, request: .init(query: "x", offset: 0, limit: 25))
             return try ActionLibraryProjection.searchPage(found, query: .init(backend: .sefaria, text: "x", searchMode: .phrase,
@@ -57,10 +57,13 @@ final class ShareFirstSearchTests: XCTestCase {
         XCTAssertTrue(plain.hits.isEmpty)
         let exact = try await page(#"{"value":0,"relation":"eq"}"#)
         XCTAssertTrue(exact.hits.isEmpty)
-        do {
-            _ = try await page(#"{"value":0,"relation":"gte"}"#)
-            XCTFail("a count that says \"at least\" does not prove that nothing was found")
-        } catch {}
+        // "At least none", a count without its meaning, and a search that was cut short prove nothing.
+        for (total, timedOut) in [(#"{"value":0,"relation":"gte"}"#, false), (#"{"value":0}"#, false), ("0", true)] {
+            do {
+                _ = try await page(total, timedOut: timedOut)
+                XCTFail("taken for \"nothing found\": \(total), timed out: \(timedOut)")
+            } catch {}
+        }
     }
 
     /// The names of the books in a share window's results were the system's blue on the app's page. The window itself
