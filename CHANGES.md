@@ -37,6 +37,7 @@
   - `AnnotationRepository.swift` opens the database for every writer. Keep the trigger install, local purge bypass and transactional import hooks. Preserve a newer clock even for identical fields.
   - `AnnotationStore.swift` owns cache updates and events. Route account changes through that same path once per transaction.
   - `Maktabah.xcodeproj/project.pbxproj` lists sources per target. Keep `AnnotationSyncQueue.swift` beside the repository in all five source phases, including extensions.
+    `Targets/targets.json` lists it too for the share and system-intents extensions; without it the generator removes the file from them.
 - **Tests** include the multi-device SQLite cases in `Tests/HQ/notes-sync`, the cloud-envelope controls and `NotesSyncStoreTests`.
 
 ## Annotation sync checks on Linux (2026-12-27)
