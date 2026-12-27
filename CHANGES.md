@@ -1,5 +1,10 @@
 # Maayanot changes
 
+## Embedded Sefaria after a library switch
+
+- **First request.** Delayed cleanup could cancel the first request in the library just chosen. Both switch paths now retire only the library being left. Embedded Sefaria cancels requests from that visit even if the reader switches back immediately. A failed switch must leave current requests alone. The two switch tests in `SefariaLifecycleTests` cover this.
+- **Runtime startup.** Installing the transport late could erase the listener and ready signals. The bridge now processes native calls in order and ignores callbacks from a replaced host. A new host must complete its own handshake within the existing deadline. `SefariaLifecycleTests` delays registration and sends stale callbacks after replacement.
+
 ## PR 161 · d5c52dbd..2a1bdb84
 
 ### Notes and test targets

@@ -35,6 +35,14 @@ fileprivate final class SefariaRPCSessionEpoch: @unchecked Sendable {
     private let lock = NSRecursiveLock()
     private var state = SefariaEmbeddedSurfaceRuntimeObservation()
     private var transitionDepth: UInt64 = 0
+    private var requestGroup = UUID()
+    func currentRequestGroup() -> UUID { lock.withLock { requestGroup } }
+    func retireRequestGroup() -> UUID {
+        lock.withLock {
+            defer { requestGroup = UUID() }
+            return requestGroup
+        }
+    }
     func read() -> UInt64 { surface().epoch }
     func surface() -> SefariaEmbeddedSurfaceRuntimeObservation {
         lock.lock(); defer { lock.unlock() }; return state
@@ -150,6 +158,24 @@ struct SefariaLateReplyDiagnosticEvidence: Codable, Sendable, Equatable {
     let disposition: String
 }
 
+// Native callbacks are synchronous. Actor jobs launched independently can arrive in a different order.
+final class SefariaHostQueue: @unchecked Sendable {
+    private let lock = NSLock()
+    private var tail: Task<Void, Never>?
+
+    @discardableResult
+    func enqueue(_ operation: @escaping @Sendable () async -> Void) -> Task<Void, Never> {
+        lock.withLock {
+            let next = Task { [previous = tail] in
+                await previous?.value
+                await operation()
+            }
+            tail = next
+            return next
+        }
+    }
+}
+
 actor SefariaJSRPCBridge {
     static let shared = SefariaJSRPCBridge()
 
@@ -158,6 +184,7 @@ actor SefariaJSRPCBridge {
         let generation: UInt64
         let timeoutTask: Task<Void, Never>
         let originalTextLease: SefariaOriginalTextReadLease?
+        let requestGroup: UUID
         let requestTransport: any SefariaJSTransport
         var dispatchTask: Task<Void, Never>?
     }
@@ -214,7 +241,35 @@ actor SefariaJSRPCBridge {
         return isReady && transport != nil && hasActiveListeners
     }
 
-    private init() {}
+    private nonisolated let hostQueue: SefariaHostQueue
+
+    init(hostQueue: SefariaHostQueue = SefariaHostQueue()) {
+        self.hostQueue = hostQueue
+    }
+
+    enum HostMessage: Sendable {
+        case attach, listeners(Bool), event(String), response(String), detach
+    }
+
+    @discardableResult
+    nonisolated func enqueue(_ message: HostMessage, from host: any SefariaJSTransport,
+                             transition: SefariaEmbeddedSurfaceRuntimeTransition? = nil) -> Task<Void, Never> {
+        hostQueue.enqueue {
+            defer { transition?.finish() }
+            await self.receive(message, from: host)
+        }
+    }
+
+    private func receive(_ message: HostMessage, from host: any SefariaJSTransport) {
+        switch message {
+        case .attach: setTransport(host)
+        case _ where transport !== host: return
+        case .listeners(let active): notifyListenersActive(active)
+        case .event(let json): handleIncomingEvent(jsonString: json)
+        case .response(let json): handleIncomingResponse(jsonString: json)
+        case .detach: clearTransportIfMatches(host)
+        }
+    }
 
     func setSessionEpoch(_ epoch: UInt64) {
         guard epoch != sessionEpoch else { return }
@@ -330,6 +385,7 @@ actor SefariaJSRPCBridge {
         timeoutMs: Int = 15000
     ) async throws -> SefariaRPCResponse {
         try Task.checkCancellation()
+        let requestGroup = epochAuthority.currentRequestGroup()
         // Invalidate read snapshots at both boundaries of a resource mutation.
         // Read-only action discovery never initiates one of these operations.
         let mutatesResources = ["downloads.install", "downloads.remove", "updates.download"].contains(method)
@@ -392,7 +448,7 @@ actor SefariaJSRPCBridge {
             identity: .init(requestID: requestID, generation: effectiveGeneration)) : nil
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
-                guard !Task.isCancelled else {
+                guard !Task.isCancelled, requestGroup == self.epochAuthority.currentRequestGroup() else {
                     continuation.resume(throwing: CancellationError())
                     return
                 }
@@ -400,6 +456,7 @@ actor SefariaJSRPCBridge {
                     requestID: requestID,
                     continuation: continuation,
                     generation: effectiveGeneration,
+                    requestGroup: requestGroup,
                     timeoutMs: timeoutMs,
                     method: method,
                     transport: transport,
@@ -410,6 +467,7 @@ actor SefariaJSRPCBridge {
                     do {
                         try Task.checkCancellation()
                         guard self.inFlightRequests[requestID] != nil,
+                              requestGroup == self.epochAuthority.currentRequestGroup(),
                               originalTextLease?.isActive != false,
                               self.sessionEpoch == effectiveGeneration else { return }
                         try await transport.sendToJS(jsonString: jsonString)
@@ -431,6 +489,7 @@ actor SefariaJSRPCBridge {
         requestID: String,
         continuation: CheckedContinuation<SefariaRPCResponse, any Error>,
         generation: UInt64,
+        requestGroup: UUID,
         timeoutMs: Int,
         method: String,
         transport: any SefariaJSTransport,
@@ -454,6 +513,7 @@ actor SefariaJSRPCBridge {
             generation: generation,
             timeoutTask: timeoutTask,
             originalTextLease: textLease,
+            requestGroup: requestGroup,
             requestTransport: transport,
             dispatchTask: nil
         )
@@ -485,6 +545,11 @@ actor SefariaJSRPCBridge {
         observeLateReplyResponse(response, wasInFlight: true)
         req.timeoutTask.cancel()
         revokeOriginalTextRead(req, cancelProvider: false)
+
+        guard req.requestGroup == epochAuthority.currentRequestGroup() else {
+            req.continuation.resume(throwing: SefariaRPCError(code: "CANCELLED", message: "Backend invalidated"))
+            return
+        }
 
         // Validate protocol version
         if response.protocolVersion != "1.0" {
@@ -535,16 +600,8 @@ actor SefariaJSRPCBridge {
         req.continuation.resume(throwing: CancellationError())
     }
 
-    /// Cancels all pending in-flight requests (e.g. during a backend switch or runtime reset).
     func cancelAll(reason: String = "Session invalidated") {
-        for (requestID, req) in inFlightRequests {
-            observeLateReplyCancellation(requestID: requestID, generation: req.generation, reason: reason)
-            req.timeoutTask.cancel()
-            req.dispatchTask?.cancel()
-            revokeOriginalTextRead(req, cancelProvider: true)
-            req.continuation.resume(throwing: SefariaRPCError(code: "CANCELLED", message: reason, retryable: false))
-        }
-        inFlightRequests.removeAll()
+        cancelRequests(in: nil, reason: reason)
     }
 
     private func revokeOriginalTextRead(_ request: InFlightRequest, cancelProvider: Bool) {
@@ -564,8 +621,18 @@ actor SefariaJSRPCBridge {
         }
     }
 
-    func cancelAllInFlight() {
-        cancelAll(reason: "Backend invalidated")
+    // A quick switch back may admit new RPCs before this actor processes the cancellation.
+    @discardableResult
+    nonisolated func retireRequests() -> Task<Void, Never> {
+        let retired = epochAuthority.retireRequestGroup()
+        return hostQueue.enqueue { await self.cancelRequests(in: retired, reason: "Backend invalidated") }
+    }
+
+    private func cancelRequests(in group: UUID?, reason: String) {
+        for (id, request) in inFlightRequests where group == nil || request.requestGroup == group {
+            observeLateReplyCancellation(requestID: id, generation: request.generation, reason: reason)
+            failInFlight(requestID: id, error: SefariaRPCError(code: "CANCELLED", message: reason, retryable: false))
+        }
     }
 
     // MARK: - Bounded real-transport diagnostic observation

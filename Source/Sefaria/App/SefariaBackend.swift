@@ -13,6 +13,8 @@ final class SefariaBackend {
     let relationships: SefariaHybridRelationshipsStore
     let catalog: SefariaHybridCatalogStore
 
+    private var cleanup: Task<Void, Never>?
+
     private init() {
         let client = SefariaHTTPClient()
         let paths = SefariaOfflinePaths()
@@ -56,13 +58,21 @@ final class SefariaBackend {
             offline: packages,
             offlineWorks: packages,
             usesNativeMaayanotDataPath: false,
-            invalidateTransientState: { [remote = self.remote, offline = self.offline,
-                hybrid = self.hybrid, packages = self.packages] in
-                await packages.cancelInstall()
-                await remote.clearTransientState()
-                await offline.clearTransientState()
-                await hybrid.clearTransientState()
+            willActivate: { [self] in cleanup?.cancel() },
+            invalidateTransientState: { [self] in
+                cleanup = Task {
+                    await whileRetired(self.packages) { $0.installOperation(matching: nil)?.task.cancel() }
+                    await whileRetired(self.remote) { $0.clearTransientState() }
+                    await whileRetired(self.offline) { $0.clearTransientState() }
+                    await whileRetired(self.hybrid) { $0.clearTransientState() }
+                }
             }
         ))
     }
+}
+
+// Check after the actor hop so a quick return cannot cancel a new install or search.
+private func whileRetired<Store: Actor>(_ store: isolated Store, _ clear: @Sendable (isolated Store) -> Void) {
+    guard !Task.isCancelled else { return }
+    clear(store)
 }
