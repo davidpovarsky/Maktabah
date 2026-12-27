@@ -12,6 +12,7 @@ export const sharingLicense=(license:unknown)=>typeof license==='string'?permitt
 const preferred:Record<string,string>={
   'Kitzur Shulchan Arukh':'On Your Way',
   'Mishneh Torah, Prayer and the Priestly Blessing':'Wikisource Mishneh Torah',
+  'Or HaChaim on Genesis':'On Your Way',
 };
 export function permittedEditions(versions:Edition[],bookID=''):Edition[]{
   const rank=(v:Edition)=>v.versionTitle===preferred[bookID]?Infinity:Number(v.priority)||0;
