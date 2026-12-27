@@ -38,3 +38,17 @@ and session stubs so the screens can compile while the engine is developed. The 
 builds MaayanotPDFLibrary and picks up Swift files in PDFBooks/UI automatically. Keep the package independent
 of the app, reuse one store under AppConfig.appSupportDir/PDFBooks after successful setup, retry failed setup
 and preserve one result per input URL in order. The stubs do not import, display or persist PDFs.
+
+## PDF engine (2026-12-27)
+
+The first package exposed only stubs. TorahPDFKit now imports content-addressed copies, stores reading places
+and annotations separately, and connects the reader to PDFKit. The shared text model repairs Hebrew order
+and maps search and selection back to verified UTF-16 ranges. Preserve the existing public API, native page
+order, copy permissions, cache limits, original PDF bytes and recoverable state. A stale quote stays listed
+and permits only a page jump. The package includes portable regression tests and Apple-only integration tests.
+
+Review caught lost pre-layout jumps, a refresh race after annotation edits, whitespace hits from maqaf-only
+queries and premature search termination on an unavailable page. Persist queued jumps, allow only published
+snapshots to supersede a refresh, trim after folding and keep later page indices intact.
+
+PDFTextModel must import CoreGraphics on Apple systems: CGRect is Codable and Hashable only there, and Linux does not show the error.

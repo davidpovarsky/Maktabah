@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(CoreGraphics)
+import CoreGraphics
+#endif
 
 public struct PDFOutlineItem: Identifiable, Hashable, Sendable {
     public let id: String
