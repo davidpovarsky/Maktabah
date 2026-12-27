@@ -1,0 +1,27 @@
+# Changes
+
+Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
+Search this file for an area before changing it. Major choices are in `docs/FORK_DECISIONS.md`.
+
+## 2026-12-27: Navon, a tapped source no longer ends in a false alert
+- **Was:** the verse opened and was marked, and then "the source is not available" appeared, for every Otzaria source.
+- **Changed:** `openNavonSource` asks the reader itself when the shared confirmation is in doubt (`native_effect_uncertain`).
+- **Why:** Otzaria loads the whole unit around a line, and the shared confirmation wants the loaded place to equal the asked one.
+- **Keep:** the shared confirmation stays strict, and the line itself must be on screen (`ActionReaderDestination.isShown`).
+- **Test:** `testAVerseShownInsideItsChapterCountsAsOpened`.
+
+## 2026-12-26: Navon, a source from another book opens in its own tab
+- **Was:** such a source was always refused (`current_reader_binding_unavailable`).
+- **Changed:** the current tab is used only for a source in the open book of the same library (`MaayanotNavonPlace.holds`).
+- **Keep:** the routing layer refuses another book in the current tab on purpose. A refusal is logged by its code, never with the link.
+- **Test:** `testOnlyASourceInTheOpenBookStaysInItsTab`.
+
+## 2026-12-25: Navon uses the accounts shared by all iTorah apps
+- **Changed:** accounts, keys and models come from the shared store (`MaayanotNavonSharedAccounts`).
+- **Keep:** keys stay in the shared keychain group only; private keys already saved are never deleted; no silent change of account.
+- **Test:** `MaayanotNavonSharedAccountsTests`.
+
+## 2026-12-25: Navon's window has one bar and shows a passage as a quotation
+- **Changed:** the chat's own bar holds the name, history and new chat; "Ask" hands over a quotation, not text.
+- **Keep:** the full screen is off by default until approved, and the name comes only from `MaayanotName.hanlin`.
+- **Test:** the quotation tests in `MaayanotNavonChatTests`.

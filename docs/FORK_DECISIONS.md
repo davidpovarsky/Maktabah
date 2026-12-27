@@ -1087,3 +1087,13 @@ first compiled and run in the second integration build. Until then they are unpr
 - **If undone:** a source from any book but the open one is always refused.
 - **Where:** `MaayanotNavonPlace.holds`, `MaktabahNativeRoutingComposition.openNavonSource`.
 - **Test:** `testOnlyASourceInTheOpenBookStaysInItsTab` checks the choice, not the opening on screen.
+
+### A verse shown inside its chapter counts as opened, for Navon only (2026-12-27)
+- **What:** when the shared confirmation answers `native_effect_uncertain`, `openNavonSource` accepts the source if the
+  reader's own text on screen shows the asked line of the asked book.
+- **Why:** this settles the open point of the entry above. Otzaria loads the unit around a line, the shared confirmation
+  wants the loaded place to equal the asked one, so a verse that was open and marked still ended in an alert.
+- **Rejected:** loosening the shared confirmation (every other route relies on it being exact); asking for the chapter with
+  the verse as focus (the reader binding refuses a destination it would have to change).
+- **Not changed:** an ordinary full link to a verse meets the same strict confirmation.
+- **Test:** `testAVerseShownInsideItsChapterCountsAsOpened`.
