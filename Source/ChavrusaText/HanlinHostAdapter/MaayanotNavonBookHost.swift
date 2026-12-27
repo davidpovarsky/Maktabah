@@ -5,6 +5,16 @@ import HanlinHostContracts
 import HanlinPlatformContracts
 import OtzariaActionCore
 
+extension ActionReaderDestination {
+    /// The reader shows the asked line inside a larger unit. `shown` comes from the reader's
+    /// own text on screen, which proves the line itself, so only the line has to agree.
+    func isShown(by shown: ActionReaderDestination) -> Bool {
+        focusLocator != nil && shown.focusLocator == focusLocator
+            && shown.sectionLocator.backend == sectionLocator.backend
+            && shown.sectionLocator.workKey == sectionLocator.workKey
+    }
+}
+
 /// A place in the library as a short link, so an answer can cite it and a tap can open it.
 /// The app's full navigation link is a long opaque token, which a model does not copy
 /// reliably. This one holds the same locator in the open, and is checked again when tapped.

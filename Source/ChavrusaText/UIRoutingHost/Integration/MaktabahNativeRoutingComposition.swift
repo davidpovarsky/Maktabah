@@ -1221,9 +1221,18 @@ extension MaktabahNativeRoutingComposition {
         let content = ActionReaderDestination(sectionLocator: try ActionAppIdentityBridge.actionRef(resolved.sectionLocator),
             focusLocator: try resolved.focusLocator.map(ActionAppIdentityBridge.actionRef),
             presentationMode: isOpenBook ? .sameTab : .newTab)
-        try NativeIntentOutcome.requireVisibleAcknowledgement(try await open(public: .init(
-            destination: UIDestinationID(rawValue: "native.reader")!, backend: place.backend,
-            content: content, presentation: isOpenBook ? .currentTab : .newTab), manager: manager, until: deadline()))
+        do {
+            try NativeIntentOutcome.requireVisibleAcknowledgement(try await open(public: .init(
+                destination: UIDestinationID(rawValue: "native.reader")!, backend: place.backend,
+                content: content, presentation: isOpenBook ? .currentTab : .newTab), manager: manager, until: deadline()))
+        } catch let error as UIRouteError where error.code == "native_effect_uncertain" {
+            // Otzaria loads the whole unit around the asked line, and the shared confirmation wants
+            // the loaded place to equal the asked one, so it doubts a verse that is on screen.
+            let sessions = scenes.values.filter { $0.managerID == ObjectIdentifier(manager) }.map(\.session)
+            guard sessions.count == 1, let session = sessions.first,
+                  let shown = try session.publicBindingPresentation().witnessedReader?.content,
+                  content.isShown(by: shown) else { throw error }
+        }
     }
 }
 

@@ -226,6 +226,19 @@ final class MaayanotNavonChatTests: XCTestCase {
         XCTAssertEqual(unavailable, 3)
     }
 
+    /// Otzaria shows a verse inside its chapter. Demanding the same section called every such source unavailable.
+    func testAVerseShownInsideItsChapterCountsAsOpened() {
+        func shown(_ section: Int64, _ line: Int64?, _ work: String = "book:1") -> ActionReaderDestination {
+            func place(_ line: Int64) -> ActionTextRef { .init(backend: .otzaria, workKey: work, position: .legacyLine(line)) }
+            return .init(sectionLocator: place(section), focusLocator: line.map(place), presentationMode: .sameTab)
+        }
+        XCTAssertTrue(shown(3, 3).isShown(by: shown(0, 3)))
+        XCTAssertFalse(shown(3, 3).isShown(by: shown(0, 1)), "Another verse")
+        XCTAssertFalse(shown(3, 3).isShown(by: shown(0, nil)), "The chapter alone")
+        XCTAssertFalse(shown(3, 3).isShown(by: shown(0, 3, "book:27")), "Another book")
+        XCTAssertFalse(shown(3, nil).isShown(by: shown(3, nil)), "Without a line nothing is proven")
+    }
+
     /// The routing layer refuses another book in the current tab, so such a source must ask for its own.
     func testOnlyASourceInTheOpenBookStaysInItsTab() throws {
         func source(_ backend: ActionBackendID, _ work: String) -> ActionTextRef {
