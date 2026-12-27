@@ -44,7 +44,7 @@ def backup():
 
 
 def restore(source):
-    if (ROOT / "config").exists() or DATABASE.exists():
+    if any(os.path.lexists(ROOT / name) for name in (".env", "config", "data")):
         sys.exit("Restore needs a folder without config and data. Nothing was changed.")
     os.umask(0o077)
     with tarfile.open(source) as archive:

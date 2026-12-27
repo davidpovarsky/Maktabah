@@ -67,6 +67,37 @@ class Backup(unittest.TestCase):
         self.assertNotIn(b"private words", database.read_bytes())
         self.assertNotIn("m_messages", keep.rows(database))
 
+    def test_setup_refuses_partial_installations_before_writing(self):
+        for name in (".env", "data/broker/files/existing"):
+            with self.subTest(name=name):
+                root = self.new / name.split("/")[0].strip(".")
+                existing = root / name
+                existing.parent.mkdir(parents=True)
+                existing.write_text("keep")
+                result = subprocess.run([sys.executable, str(MEETINGS / "deploy/site/configure.py"),
+                                         str(root), "meet.example.test", "turn.example.test", "127.77.0.1"],
+                                        capture_output=True, text=True)
+                self.assertIn("already configured", result.stderr)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(existing.read_text(), "keep")
+                self.assertFalse((root / "config").exists())
+
+    def test_restore_refuses_partial_installations_before_writing(self):
+        with self.at(self.old):
+            keep.backup()
+        copy, = (self.old / "backups").iterdir()
+        for name in (".env", "data/broker/files/existing"):
+            with self.subTest(name=name):
+                root = self.new / name.split("/")[0].strip(".")
+                existing = root / name
+                existing.parent.mkdir(parents=True)
+                existing.write_text("keep")
+                with self.at(root), mock.patch.object(os, "chown"):
+                    with self.assertRaises(SystemExit):
+                        keep.restore(copy)
+                self.assertEqual(existing.read_text(), "keep")
+                self.assertFalse((root / "config").exists())
+
     def test_only_the_newest_copies_are_kept(self):
         (self.old / "backups").mkdir()
         for day in range(10, 30):

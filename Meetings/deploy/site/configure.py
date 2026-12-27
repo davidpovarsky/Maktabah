@@ -109,7 +109,7 @@ def main(root, domain, turn_domain, public_ip):
     public_ip = str(ipaddress.IPv4Address(public_ip))
     root = Path(root)
     config = root / "config"
-    if config.exists():
+    if any(os.path.lexists(root / entry) for entry in (".env", "config", "data")):
         sys.exit("This installation is already configured. Nothing was changed.")
     keys = {"room": "pnm" + secrets.token_hex(6), "roomSecret": secrets.token_hex(24),
             "media": "LK" + secrets.token_hex(6), "mediaSecret": secrets.token_hex(24)}
