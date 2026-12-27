@@ -242,21 +242,27 @@ final class OtzariaSearchEngineBridge: @unchecked Sendable {
     }
 
     func bookCounts(_ request: OtzariaSearchRequest) throws -> OtzariaBookCounts {
-        try callJSON(operation: "bookCounts", payload: request, c_bookCounts)
+        try Task.checkCancellation()
+        let counts: OtzariaBookCounts = try callJSON(operation: "bookCounts", payload: request, c_bookCounts)
+        try Task.checkCancellation()
+        return counts
     }
 
     func facetCounts(_ request: OtzariaSearchRequest, prefix: String) throws -> OtzariaFacetCounts {
+        try Task.checkCancellation()
         let data = try encoder.encode(request)
         guard let json = String(data: data, encoding: .utf8) else {
             throw OtzariaSearchError.invalidEngineResponse("facetCounts: payload is not UTF-8")
         }
-        return try call(operation: "facetCounts") { handle in
+        let counts: OtzariaFacetCounts = try call(operation: "facetCounts") { handle in
             json.withCString { requestPointer in
                 prefix.withCString { prefixPointer in
                     c_facetCounts(handle, requestPointer, prefixPointer)
                 }
             }
         }
+        try Task.checkCancellation()
+        return counts
     }
 
     @discardableResult
@@ -540,6 +546,7 @@ final class OtzariaSearchEngineBridge: @unchecked Sendable {
     static func highlightPattern(for request: OtzariaSearchRequest) throws -> OtzariaHighlightPattern? {
         struct Payload: Encodable {
             let operation = "highlightPattern"
+            let anyOrder: Bool
             let input: String
             let distance: UInt32
             let customSpacing: [String: String]
@@ -547,6 +554,7 @@ final class OtzariaSearchEngineBridge: @unchecked Sendable {
             let searchOptions: [String: [String: Bool]]
         }
         return try helper(Payload(
+            anyOrder: request.usesAnyOrder,
             input: request.query,
             distance: UInt32(max(0, request.distance)),
             customSpacing: request.customSpacing,

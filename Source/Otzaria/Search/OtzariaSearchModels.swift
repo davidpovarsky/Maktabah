@@ -26,6 +26,15 @@ struct OtzariaSearchRequest: Codable, Sendable {
     var offset: Int
     var order: OtzariaSearchOrder
     var distance: Int
+    // Optional storage lets synthesized decoding accept requests from older builds.
+    private var requestedAnyOrder: Bool?
+    var anyOrder: Bool {
+        get { requestedAnyOrder ?? false }
+        set { requestedAnyOrder = newValue }
+    }
+    var usesAnyOrder: Bool {
+        anyOrder && mode == .advanced && scope == .wordDistance && wordMatchMode == .all && customSpacing.isEmpty
+    }
     var negativeQuery: String
     var negativeDistance: Int
     var scope: OtzariaSearchScope
@@ -51,6 +60,7 @@ struct OtzariaSearchRequest: Codable, Sendable {
         offset: Int = 0,
         order: OtzariaSearchOrder = .catalogue,
         distance: Int = 0,
+        anyOrder: Bool = false,
         negativeQuery: String = "",
         negativeDistance: Int = 0,
         scope: OtzariaSearchScope = .wordDistance,
@@ -75,6 +85,7 @@ struct OtzariaSearchRequest: Codable, Sendable {
         self.offset = offset
         self.order = order
         self.distance = distance
+        requestedAnyOrder = anyOrder
         self.negativeQuery = negativeQuery
         self.negativeDistance = negativeDistance
         self.scope = scope
@@ -99,6 +110,7 @@ struct OtzariaSearchRequest: Codable, Sendable {
         case negativeCustomSpacing, alternativeWords, negativeAlternativeWords
         case searchOptions, negativeSearchOptions, matchNikud, matchTaamim, grouping
         case mode, bookIds
+        case requestedAnyOrder = "anyOrder"
     }
 
     func encode(to encoder: Encoder) throws {
@@ -110,6 +122,7 @@ struct OtzariaSearchRequest: Codable, Sendable {
         try container.encode(offset, forKey: .offset)
         try container.encode(order.rawValue, forKey: .order)
         try container.encode(distance, forKey: .distance)
+        if anyOrder { try container.encode(true, forKey: .requestedAnyOrder) }
         try container.encode(negativeQuery, forKey: .negativeQuery)
         try container.encode(negativeDistance, forKey: .negativeDistance)
         try container.encode(scope, forKey: .scope)

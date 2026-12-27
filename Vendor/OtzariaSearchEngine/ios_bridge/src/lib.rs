@@ -7,14 +7,15 @@ mod exact_occurrences;
 
 use base64::{engine::general_purpose::STANDARD as BASE64, Engine as _};
 use libc::c_char;
+use search_engine::advanced::AdvancedQuery;
 use search_engine::api::search_engine::{
-    check_index_compatibility, compute_book_fingerprint, generate_highlight_pattern,
-    generate_literal_highlight_pattern, normalize_pdf_text_for_indexing,
-    normalize_text_for_indexing, sanitize_query, split_query_words, IndexCompatibility,
-    MergedSibling, PdfPageInput, ResultGrouping, ResultsOrder, SearchEngine, SearchPageResult,
-    SearchResult, SearchScope, SemanticBookInput, SemanticBookLineInput, SemanticConfigInput,
-    SemanticExecutedMode, SemanticGroupingMode, SemanticLexicalMode, SemanticResultSource,
-    SemanticRetrievalMode, SemanticSearchResponse, SemanticStatus, WordMatchMode,
+    check_index_compatibility, compute_book_fingerprint, generate_literal_highlight_pattern,
+    normalize_pdf_text_for_indexing, normalize_text_for_indexing, sanitize_query,
+    split_query_words, IndexCompatibility, MergedSibling, PdfPageInput, ResultGrouping,
+    ResultsOrder, SearchEngine, SearchPageResult, SearchResult, SearchScope, SemanticBookInput,
+    SemanticBookLineInput, SemanticConfigInput, SemanticExecutedMode, SemanticGroupingMode,
+    SemanticLexicalMode, SemanticResultSource, SemanticRetrievalMode, SemanticSearchResponse,
+    SemanticStatus, WordMatchMode,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -89,6 +90,8 @@ struct BridgeSearchRequest {
     scope: String,
     #[serde(default)]
     negative_scope: String,
+    #[serde(default)]
+    any_order: bool,
     #[serde(default)]
     custom_spacing: HashMap<String, String>,
     #[serde(default)]
@@ -173,6 +176,8 @@ struct HelperRequest {
     extra_facets: Option<Vec<String>>,
     #[serde(default)]
     distance: u32,
+    #[serde(default)]
+    any_order: bool,
     #[serde(default)]
     custom_spacing: HashMap<String, String>,
     #[serde(default)]
@@ -487,6 +492,31 @@ fn resolve_facets(mut facets: Vec<String>, book_ids: &[u64]) -> Vec<String> {
     }
 }
 
+impl BridgeSearchRequest {
+    fn into_advanced(self) -> Result<AdvancedQuery, String> {
+        Ok(AdvancedQuery {
+            query: self.query,
+            negative_query: self.negative_query,
+            facets: self.facets,
+            distance: self.distance,
+            negative_distance: self.negative_distance,
+            any_order: self.any_order,
+            custom_spacing: self.custom_spacing,
+            negative_custom_spacing: self.negative_custom_spacing,
+            alternative_words: self.alternative_words,
+            negative_alternative_words: self.negative_alternative_words,
+            search_options: self.search_options,
+            negative_search_options: self.negative_search_options,
+            match_nikud: self.match_nikud,
+            match_taamim: self.match_taamim,
+            scope: scope(&self.scope)?,
+            negative_scope: scope(&self.negative_scope)?,
+            word_match_mode: word_match(&self.word_match_mode)?,
+            word_match_count: self.word_match_count,
+        })
+    }
+}
+
 fn run_search(
     engine: &SearchEngine,
     mut request: BridgeSearchRequest,
@@ -505,29 +535,16 @@ fn run_search(
             request.match_taamim,
             selected_grouping,
         ),
-        "advanced" => engine.search_and_count_advanced(
-            request.query,
-            request.negative_query,
-            request.facets,
-            request.limit,
-            request.offset,
-            request.distance,
-            request.negative_distance,
-            request.custom_spacing,
-            request.negative_custom_spacing,
-            request.alternative_words,
-            request.negative_alternative_words,
-            request.search_options,
-            request.negative_search_options,
-            order(&request.order),
-            request.match_nikud,
-            request.match_taamim,
-            scope(&request.scope)?,
-            scope(&request.negative_scope)?,
-            selected_grouping,
-            word_match(&request.word_match_mode)?,
-            request.word_match_count,
-        ),
+        "advanced" => {
+            let (limit, offset, sort) = (request.limit, request.offset, order(&request.order));
+            engine.advanced_page(
+                request.into_advanced()?,
+                limit,
+                offset,
+                sort,
+                selected_grouping,
+            )
+        }
         "" | "exact" => engine.search_and_count_exact(
             request.query,
             request.facets,
@@ -558,25 +575,7 @@ fn run_book_counts(
             request.match_nikud,
             request.match_taamim,
         ),
-        "advanced" => engine.count_by_book_advanced_with_status(
-            request.query,
-            request.negative_query,
-            request.facets,
-            request.distance,
-            request.negative_distance,
-            request.custom_spacing,
-            request.negative_custom_spacing,
-            request.alternative_words,
-            request.negative_alternative_words,
-            request.search_options,
-            request.negative_search_options,
-            request.match_nikud,
-            request.match_taamim,
-            scope(&request.scope)?,
-            scope(&request.negative_scope)?,
-            word_match(&request.word_match_mode)?,
-            request.word_match_count,
-        ),
+        "advanced" => engine.advanced_book_counts(request.into_advanced()?),
         "" | "exact" => engine.count_by_book_exact_with_status(
             request.query,
             request.facets,
@@ -591,7 +590,7 @@ fn run_book_counts(
 
 fn run_facet_counts(
     engine: &SearchEngine,
-    request: BridgeSearchRequest,
+    mut request: BridgeSearchRequest,
     facet_prefix: String,
 ) -> Result<Value, String> {
     let result = match request.mode.as_str() {
@@ -603,26 +602,16 @@ fn run_facet_counts(
             request.match_nikud,
             request.match_taamim,
         ),
-        "advanced" => engine.get_facet_counts_advanced_with_status(
-            request.query,
-            request.negative_query,
-            request.facets,
-            facet_prefix,
-            request.distance,
-            request.negative_distance,
-            request.custom_spacing,
-            request.negative_custom_spacing,
-            request.alternative_words,
-            request.negative_alternative_words,
-            request.search_options,
-            request.negative_search_options,
-            request.match_nikud,
-            request.match_taamim,
-            scope(&request.scope)?,
-            scope(&request.negative_scope)?,
-            word_match(&request.word_match_mode)?,
-            request.word_match_count,
-        ),
+        "advanced" => {
+            let ids = std::mem::take(&mut request.book_ids);
+            let mut advanced = request.into_advanced()?;
+            // Legacy facet requests omit book filtering. Keep their behavior
+            // while matching the book selection on unordered pages and counts.
+            if advanced.uses_any_order() {
+                advanced.facets = resolve_facets(advanced.facets, &ids);
+            }
+            engine.advanced_facet_counts(advanced, facet_prefix)
+        }
         "" | "exact" => engine.get_facet_counts_exact_with_status(
             request.query,
             request.facets,
@@ -1122,13 +1111,18 @@ pub extern "C" fn otzaria_search_engine_helper_json(request_json: *const c_char)
                 Ok(json!(generate_literal_highlight_pattern(request.input)))
             }
             "highlightPattern" => Ok(
-                match generate_highlight_pattern(
-                    request.input,
-                    request.distance,
-                    request.custom_spacing,
-                    request.alternative_words,
-                    request.search_options,
-                ) {
+                match (AdvancedQuery {
+                    query: request.input,
+                    distance: request.distance,
+                    any_order: request.any_order,
+                    custom_spacing: request.custom_spacing,
+                    alternative_words: request.alternative_words,
+                    search_options: request.search_options,
+                    ..Default::default()
+                })
+                .highlight_pattern(None)
+                .map_err(|error| error.to_string())?
+                {
                     Some(pattern) => {
                         json!({ "combinedPattern": pattern.combined_pattern, "wordPatterns": pattern.word_patterns, "wordBoundaryEligible": pattern.word_boundary_eligible })
                     }
@@ -1253,6 +1247,71 @@ mod tests {
             "otzaria-ios-adapter-{}-{nonce}",
             std::process::id()
         ))
+    }
+
+    #[test]
+    fn any_order_is_shared_by_hits_counts_facets_and_groups() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut engine = SearchEngine::new(dir.path().to_str().unwrap());
+        for (id, line, book) in [
+            (1, "גדול אור", "1"),
+            (2, "אור גדול", "1"),
+            (3, "גדול אור אור גדול", "2"),
+            (4, "גדול קטן אור", "2"),
+        ] {
+            engine
+                .add_document(
+                    id,
+                    "ספר",
+                    "א",
+                    &format!("/topic/{book}"),
+                    line,
+                    0,
+                    false,
+                    book,
+                    Some(if id <= 2 { 1 } else { 2 }),
+                    None,
+                    Some(vec![format!("/book/{book}")]),
+                )
+                .unwrap();
+        }
+        engine.commit().unwrap();
+        let mut value = json!({"query":"אור גדול", "mode":"advanced", "limit":1});
+        let parse = |v: &Value| serde_json::from_value(v.clone()).unwrap();
+        let page = |v: &Value| run_search(&engine, parse(v)).unwrap();
+        assert_eq!(page(&value).total_count, 2);
+        value["anyOrder"] = json!(false);
+        assert_eq!(page(&value).total_count, 2);
+        value["anyOrder"] = json!(true);
+        let first = page(&value);
+        assert_eq!(first.total_count, 3);
+        assert_eq!(first.results[0].id, 1);
+        assert_eq!(first.results[0].text.matches("<font color=red>").count(), 2);
+        assert!(!first.truncated);
+        let books = run_book_counts(&engine, parse(&value)).unwrap();
+        assert_eq!(books, json!({"counts":{"1":2,"2":1},"truncated":false}));
+        let facets = |v: &Value| run_facet_counts(&engine, parse(v), "/topic".into()).unwrap();
+        assert_eq!(
+            facets(&value),
+            json!({"counts":[{"path":"/topic/1","count":2},{"path":"/topic/2","count":1}],"truncated":false})
+        );
+        value["offset"] = json!(1);
+        assert_eq!(page(&value).results[0].id, 2);
+        value["grouping"] = json!("sameSection");
+        let grouped = page(&value);
+        assert_eq!((grouped.group_count, grouped.total_count), (Some(2), 3));
+        assert_eq!(grouped.results[0].id, 3);
+        value["bookIds"] = json!([2]);
+        value["offset"] = json!(0);
+        assert_eq!(page(&value).total_count, 1);
+        assert_eq!(
+            run_book_counts(&engine, parse(&value)).unwrap()["counts"],
+            json!({"2":1})
+        );
+        assert_eq!(
+            facets(&value)["counts"],
+            json!([{"path":"/topic/2","count":1}])
+        );
     }
 
     #[test]

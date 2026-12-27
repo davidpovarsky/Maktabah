@@ -1271,3 +1271,9 @@ first compiled and run in the second integration build. Until then they are unpr
   fetch. Use a positive group count up to the raw total. Otherwise keep the original raw bound.
 - Do not replace the displayed total or count deduplicated rows as consumed. Preserve existing continuation for
   truncated nonempty pages and stop on any empty page. See `OtzariaGroupedPageTests`.
+
+### Unordered advanced searches over the imported library (2026-12-27)
+
+- Forward an opt-in `anyOrder` request to the fork's positional scorer. Filtering a returned page would lose reversed hits and distort counts, facets, grouping and relevance. Each occurrence needs its own position on one line, with last minus first at most `(n - 1) × (distance + 1)`. The engine can reassign overlapping variants.
+- Only advanced, all-words, word-distance requests without custom spacing qualify. Custom pair gaps remain ordered. Paragraph and section retain their existing line and section matching. Any, most and at-least retain distinct-word thresholds without order or distance. When the positive request qualifies, exclusions use the same window with their own distance only in word-distance scope without custom spacing.
+- Preserve older JSON and exact/fuzzy dispatch. Apply selected books to unordered facets, as for pages and book counts. Reject cancelled reads before and after synchronous native calls. Snippets mark complete assignments. The reader's standalone regex paints individual variants in either order and cannot verify positions. No UI or preference change.
