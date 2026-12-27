@@ -38,23 +38,15 @@ class ReaderViewModel: ViewModelBase {
     #if os(macOS)
     var contentPayload: ContentRenderPayload = .init(
         text: "", keepScrollPosition: false
-    )
+    ) { didSet { macAnnotationCache = nil } }
 
-    /// macOS Annotations Support.
+    @ObservationIgnored var macAnnotationCache: MacAnnotationSnapshot?
     var currentAnnotations: [Annotation] {
-        guard let bkId = currentBook?.id else { return .init() }
-        if let section = backendSection, section.isCommentaryPage || section.isCommentaryGroup ||
-            CrossBackendAnnotationResolver.usesSegmentMatching(section.locator, backendRenderModel?.renderedSegments ?? []) {
-            guard let model = backendRenderModel, let content = contentPayload.content,
-                  content.backendLocator == section.locator, model.text.utf8.elementsEqual(contentText.utf8) else { return [] }
-            return CrossBackendAnnotationResolver.annotations(forBookID: bkId,
-                contentID: content.id, text: contentText, locator: section.locator,
-                renderModel: model, repository: annotationStore.repository)
-        }
-        return annotationStore.loadAnnotations(
-            bkId: bkId, contentId: currentContentId
-        )
+        guard let book = currentBook else { return [] }
+        if let snapshot = macAnnotationSnapshot { return snapshot.resolution.placed }
+        return annotationStore.loadAnnotations(bkId: book.id, contentId: currentContentId)
     }
+    var unplacedAnnotations: [Annotation] { macAnnotationSnapshot?.resolution.unplaced ?? [] }
     #else
     var currentAnnotations: [Annotation] = []
     var unplacedAnnotations: [Annotation] = []
@@ -177,6 +169,9 @@ class ReaderViewModel: ViewModelBase {
     }
 
     private func invalidateBackendTextContent() {
+        #if os(macOS)
+        macAnnotationCache = nil
+        #endif
         contentLoadCoordinator.invalidate()
         backendLoadTask?.cancel()
         backendLoadTask = nil
@@ -438,7 +433,7 @@ class ReaderViewModel: ViewModelBase {
 
     let bookConnectionMutex = Mutex(BookConnection())
     let historyVM: HistoryViewModel = .shared
-    let annotationStore: AnnotationStore = .shared
+    let annotationStore: AnnotationStore
     let annotationCoordinator: AnnotationCoordinator = .init()
     @ObservationIgnored var annotationCancellable: AnyCancellable?
 
@@ -453,7 +448,8 @@ class ReaderViewModel: ViewModelBase {
 
     // MARK: - Initialization
 
-    init(book: BooksData? = nil) {
+    init(book: BooksData? = nil, annotationStore: AnnotationStore = .shared) {
+        self.annotationStore = annotationStore
         super.init()
         if let book {
             currentBook = book

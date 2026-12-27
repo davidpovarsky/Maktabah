@@ -321,3 +321,53 @@ extension ReaderViewModel {
         cleanUpState()
     }
 }
+
+struct MacAnnotationSnapshot {
+    let revision: UInt64
+    let resolution: CrossBackendAnnotationResolver.Resolution
+}
+
+extension ReaderViewModel {
+    var usesSegmentAnnotations: Bool {
+        guard let book = currentBook, !book.isImported, let owner = book.backendLocator else { return false }
+        return CrossBackendAnnotationResolver.usesSegmentMatching(owner, backendRenderModel?.renderedSegments ?? [])
+    }
+
+    // A content ID is shared by editions. Only the reader that published this
+    // model can reuse its placements, including after a tab restore.
+    var macAnnotationSnapshot: MacAnnotationSnapshot? {
+        guard let book = currentBook, !book.isImported, let owner = book.backendLocator else { return nil }
+        let segmented = usesSegmentAnnotations
+        guard segmented || backendSection?.isCommentaryPage == true || backendSection?.isCommentaryGroup == true
+        else { return nil }
+        let revision = annotationStore.events.revision
+        guard let section = backendSection, let model = backendRenderModel, let content = contentPayload.content,
+              contentPayload.bookId == book.id, content.id == currentContentId,
+              owner.backend == section.locator.backend, owner.workKey == section.locator.workKey,
+              content.backendLocator == section.locator, loadedBackendTextVersion == selectedTextVersion,
+              model.text.utf8.elementsEqual(contentText.utf8) else {
+            return MacAnnotationSnapshot(revision: revision, resolution: ([], []))
+        }
+        if let cached = macAnnotationCache, cached.revision == revision { return cached }
+        var result = CrossBackendAnnotationResolver.resolution(
+            forBookID: book.id, contentID: content.id, text: model.text, locator: section.locator,
+            renderedSegments: model.renderedSegments, renderModel: model, repository: annotationStore.repository)
+        if segmented {
+            // The resolver works in full UTF-16. Mac drawing chooses the stripped
+            // range when vowels are hidden, before cleaning and ligature mapping.
+            for index in result.placed.indices {
+                let full = result.placed[index].rangeDiacritics
+                result.placed[index].range = model.text.calculateRangeWithoutHarakat(from: full, in: model.text)
+            }
+        }
+        let snapshot = MacAnnotationSnapshot(revision: revision, resolution: result)
+        macAnnotationCache = snapshot
+        return snapshot
+    }
+
+    func annotationForJump(_ saved: Annotation) -> Annotation? {
+        guard usesSegmentAnnotations else { return saved }
+        guard let id = saved.id else { return nil }
+        return currentAnnotations.first { $0.id == id && $0.bkId == saved.bkId && $0.contentId == saved.contentId }
+    }
+}

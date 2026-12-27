@@ -154,6 +154,11 @@ class IbarotTextView: NSTextView {
         }
     }
 
+    private func annotationForClick(_ id: Int64) -> Annotation? {
+        if viewModel?.usesSegmentAnnotations == true { return annotations.first { $0.id == id } }
+        return AnnotationStore.shared.loadAnnotationById(id)
+    }
+
     override func clicked(onLink link: Any, at charIndex: Int) {
         guard state.clickableAnnotation, let owner = captureAnnotationActionOwner() else { return }
 
@@ -162,7 +167,7 @@ class IbarotTextView: NSTextView {
             // single click → tampilkan popover
             if let urlStr = link as? String,
                let id = Int64(urlStr),
-               let ann = AnnotationStore.shared.loadAnnotationById(id)
+               let ann = annotationForClick(id)
             {
                 let charRange = NSRange(location: charIndex, length: 1)
                 presentAnnotationEditor(ann, displayedRange: charRange)
@@ -542,10 +547,7 @@ class IbarotTextView: NSTextView {
 
         let selection = sourceRange(forDisplayedRange: displayedSelection)
         if selection.length > 0 {
-            let overlapping = annotations.first {
-                let r = state.showHarakat ? $0.rangeDiacritics : $0.range
-                return NSIntersectionRange(r, selection).length > 0
-            }
+            let overlapping = overlappingAnnotation(in: selection)
             if let existing = overlapping {
                 return (existing, displayedSelection.location)
             }
@@ -769,10 +771,7 @@ class IbarotTextView: NSTextView {
 
         let sourceSelection = sourceRange(forDisplayedRange: selectedRange)
 
-        let overlapping = annotations.first {
-            let r = state.showHarakat ? $0.rangeDiacritics : $0.range
-            return NSIntersectionRange(r, sourceSelection).length > 0
-        }
+        let overlapping = overlappingAnnotation(in: sourceSelection)
 
         if var existing = overlapping {
             existing.colorHex = color.hexString()
@@ -819,10 +818,7 @@ class IbarotTextView: NSTextView {
               page != nil, part != nil
         else { return }
 
-        let overlapping = annotations.first {
-            let r = state.showHarakat ? $0.rangeDiacritics : $0.range
-            return NSIntersectionRange(r, selection).length > 0
-        }
+        let overlapping = overlappingAnnotation(in: selection)
 
         if let existing = overlapping {
             presentAnnotationEditor(existing, displayedRange: displayedSelection)
@@ -836,6 +832,7 @@ class IbarotTextView: NSTextView {
 
     func refreshAnnotations() {
         guard let ts = textStorage else { return }
+        if viewModel?.usesSegmentAnnotations == true, captureAnnotationActionOwner() == nil { return }
         let rangesToClear = ts.findAnnotationRanges { $0 != nil }
         guard !rangesToClear.isEmpty || !annotations.isEmpty else { return }
 
@@ -845,7 +842,8 @@ class IbarotTextView: NSTextView {
             annotations,
             to: ts,
             showHarakat: state.showHarakat,
-            replacementEvents: currentRenderResult?.replacementEvents ?? []
+            replacementEvents: currentRenderResult?.replacementEvents ?? [],
+            cleaningEvents: annotationCleaningEvents
         )
         ts.endEditing()
 
@@ -921,9 +919,21 @@ class IbarotTextView: NSTextView {
         }
     }
 
+    private func overlappingAnnotation(in selection: NSRange) -> Annotation? {
+        // remapSourceRange has already reversed vowel removal.
+        let fullText = state.showHarakat || viewModel?.usesSegmentAnnotations == true
+        return annotations.first {
+            NSIntersectionRange(fullText ? $0.rangeDiacritics : $0.range, selection).length > 0
+        }
+    }
+
+    private var annotationCleaningEvents: [TextDeltaEvent] {
+        viewModel?.usesSegmentAnnotations == true ? (currentRenderResult?.cleaningEvents ?? []) : []
+    }
+
     func displayedRange(for annotation: Annotation) -> NSRange {
         let range = state.showHarakat ? annotation.rangeDiacritics : annotation.range
-        return displayedRange(forStoredRange: range)
+        return displayedRange(forStoredRange: TextDeltaEvent.mapRange(range, with: annotationCleaningEvents))
     }
 
     private func displayedRange(forStoredRange range: NSRange) -> NSRange {
@@ -945,6 +955,13 @@ class IbarotTextView: NSTextView {
     func handleAnnotationEvent(_ event: AnnotationEvent) {
         guard let ts = textStorage else { return }
 
+        // A sync event can lack a locator or refer to a different group on
+        // this page. Only redraw marks resolved for this window's rendering.
+        if viewModel?.usesSegmentAnnotations == true {
+            refreshAnnotations()
+            colorMenuView.reloadColors()
+            return
+        }
         switch event {
         case let .added(ann):
             applyAnnotationsToCurrentPage([ann], in: ts)
@@ -1166,7 +1183,8 @@ extension IbarotTextView: TextViewRenderable {
             renderer.applyAnnotations(
                 annotations, to: textStorage,
                 showHarakat: state.showHarakat,
-                replacementEvents: renderResult.replacementEvents
+                replacementEvents: renderResult.replacementEvents,
+                cleaningEvents: annotationCleaningEvents
             )
         }
         textStorage.endEditing()
@@ -1258,11 +1276,14 @@ extension IbarotTextView: TextViewRenderable {
                 let target = focusRange.map { focus in
                     matches.first { NSIntersectionRange($0, focus).length > 0 } ?? focus
                 } ?? matches.first
-                if let target { scrollAndShowFindIndicator(for: target, validating: isCurrent) }
+                if let target, annotation == nil || !reader.usesSegmentAnnotations {
+                    scrollAndShowFindIndicator(for: target, validating: isCurrent)
+                }
                 guard isCurrent() else { return }
                 if let annotation, annotation.bkId == reader.currentBook?.id,
-                   annotation.contentId == publication.content.id {
-                    let range = displayedRange(for: annotation)
+                   let target = reader.annotationForJump(annotation),
+                   reader.usesSegmentAnnotations || target.contentId == publication.content.id {
+                    let range = displayedRange(for: target)
                     guard range.location != NSNotFound, range.location >= 0, range.length >= 0,
                           range.location <= storage.length, range.length <= storage.length - range.location else { return }
                     scrollAndShowFindIndicator(for: range, validating: isCurrent)
@@ -1315,7 +1336,9 @@ extension IbarotTextView: TextViewRenderable {
             guard let self, !Task.isCancelled else { return }
             await MainActor.run { [weak self] in
                 guard let self, !Task.isCancelled, annotationActionIsCurrent(owner) else { return }
-                let r = displayedRange(for: ann)
+                let target = viewModel?.usesSegmentAnnotations == true ? viewModel?.annotationForJump(ann) : ann
+                guard let target else { return }
+                let r = displayedRange(for: target)
                 scrollAndShowFindIndicator(for: r, validating: {
                     !Task.isCancelled && self.annotationActionIsCurrent(owner)
                 })
