@@ -2,6 +2,9 @@
 import CoreGraphics
 #endif
 import Foundation
+#if canImport(CoreGraphics)
+import CoreGraphics
+#endif
 
 public struct PDFBook: Codable, Identifiable, Hashable, Sendable {
     /// Lowercase hexadecimal SHA-256 of the original file.
