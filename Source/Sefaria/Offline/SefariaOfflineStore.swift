@@ -15,26 +15,48 @@ actor SefariaOfflineStore: LibraryTextProviding {
     }
 
     func section(at locator: TextLocator) async throws -> LibraryTextSection {
+        do { return try section(at: locator, selected: nil) }
+        catch LibraryBackendError.unavailableOffline {
+            try Task.checkCancellation()
+            guard locator.backend == .sefaria, let local = MishnahEditionPolicy.bundledSection(at: locator) else {
+                throw LibraryBackendError.unavailableOffline
+            }
+            return local
+        }
+    }
+
+    func section(at locator: TextLocator, selected: LibraryTextVersionSelection?) throws -> LibraryTextSection {
         guard locator.backend == .sefaria, case .canonicalRef(let requestedRef) = locator.position else {
             throw LibraryBackendError.invalidLocator
         }
         let bookDirectory = try expandedBook(title: locator.workKey)
         let metadata = try findMetadata(for: requestedRef, title: locator.workKey, in: bookDirectory)
+        if DefaultEditionPolicy.contains(locator.workKey),
+           !metadata.indexTitle.isEmpty, metadata.indexTitle != locator.workKey {
+            throw LibraryBackendError.invalidLocator
+        }
         let versions = try loadVersions(metadata, title: locator.workKey, from: bookDirectory)
         guard !versions.isEmpty else {
             throw LibraryBackendError.corruptData("no readable version for \(metadata.sectionRef)")
         }
-        return SefariaSection(
+        if let selected, !versions.contains(where: { $0.versionTitle == selected.title && $0.language == selected.language }) {
+            throw LibraryBackendError.unavailableOffline
+        }
+        let page = SefariaSection(
             ref: metadata.ref,
             heRef: metadata.heRef,
             sectionRef: metadata.sectionRef,
-            indexTitle: metadata.indexTitle,
+            indexTitle: metadata.indexTitle.isEmpty ? locator.workKey : metadata.indexTitle,
             next: metadata.next,
             prev: metadata.prev,
             versions: versions,
             linksBySegment: metadata.links ?? [],
             origin: .offline
-        ).asLibrarySection()
+        ).asLibrarySection(selected: selected)
+        if DefaultEditionPolicy.contains(locator.workKey), !page.segments.contains(where: {
+            !$0.primaryText.readerPlainText.isEmpty || $0.translation?.readerPlainText.isEmpty == false
+        }) { throw LibraryBackendError.unavailableOffline }
+        return page
     }
 
     func contains(workKey: String) -> Bool {
@@ -195,7 +217,9 @@ actor SefariaOfflineStore: LibraryTextProviding {
                 license: metadataVersion?.license, versionNotes: metadataVersion?.versionNotes,
                 priority: metadataVersion?.priority, isPrimary: metadataVersion?.isPrimary ?? result.isEmpty,
                 isSource: metadataVersion?.isSource ?? (pointer.language == "he"),
-                direction: metadataVersion?.direction ?? (pointer.language == "he" ? "rtl" : "ltr"), text: text))
+                direction: metadataVersion?.direction ?? (pointer.language == "he" ? "rtl" : "ltr"), text: text,
+                languageFamilyName: metadataVersion?.languageFamilyName,
+                versionTitleInHebrew: metadataVersion?.versionTitleInHebrew))
         }
         return result
     }

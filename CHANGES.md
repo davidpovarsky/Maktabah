@@ -1,10 +1,45 @@
 # Maayanot changes
 
+## Source and licence in the book's details (2026-12-27)
+
+- **Before:** the details showed no licence, and a source only for books of the Otzaria library.
+- **Now:** the book's details have a third tab, "מקור ורישיון". From the reader it lists the editions drawn on the page;
+  from the library, the book's editions. It names the edition, its publisher, and what the licence allows, with links.
+- **Why:** David asked for source and licence in every book before the App Store release. CC BY and CC BY-SA require credit.
+- **Marks from another edition:** the reader's "…" menu shows how many marks of this page could not be placed, and opens the
+  notes list, where they are kept.
+- **Do not break:** an unknown edition or licence is stated as unknown, and an unrecognised label is shown as written. Never
+  fill in a licence. `BookCreditTextTests` guards the wording.
+
+## 2026-12-27 — Audited defaults for Sefaria sources and English translations
+
+- **Scope.** Only the Mishnah had a preferred source. David extended this to flagged defaults with permitted alternatives that cover the same addresses. `Scripts/import-default-editions.py` validates the survey and builds `DefaultEditions.bundledata` for the app and reading extensions. `DefaultEditionPolicy` checks work, role and audited section. Keep unlisted works, unaudited sections, explicit versions and restored tab choices intact.
+- **Alignment.** Equal counts hid a different division of Pirkei Avot 6. Hebrew letter comparisons across all 524 bundled chapters identified that one failure. Keep its existing source and Bikkurim 4 under their own credits in both libraries. Keep Mishnah Shevuot 1 on its existing English translation. Otzaria still substitutes only confirmed Mishnah rows. Recognize the generator's exact project names as well as the CSV aliases, without guessing mixed or unknown rights.
+- **Reading.** Server priority, old caches and inline link text could reinstate a flagged edition. Request both roles together without gap filling. Validate each edition and use a whole provider role on failure. Try online for missing package editions and keep actual downloaded credits offline. Never cache a temporary fallback as the preferred pair. Preserve refs, search evidence, study and link anchors. Resolve requested snippets from the same page provider.
+- **Marks.** Page-wide matching could move a mark to unrelated words. Require one match on the stored segment for surveyed works, with exact words for English. Withhold ambiguity and expose unplaced marks. Never rewrite saved annotations. Regression tests exercise the importer, section scope, transport, caches, packages, embedded responses, credits and placement.
+
+## 2026-12-27 — Mishnah editions, marks and book credits
+
+- **Reading.** A provider's ranking, old cache or search hit could choose the Hebrew Mishnah. `MishnahEditionPolicy` now selects Romm, Vilna 1913 for the 63 canonical works. `Scripts/build-mishnah.py` verifies the exact public-domain source and builds the checksum-bearing read-only resource for app and extension targets. The source is unpointed. Keep explicit choices and saved tabs intact. The wider survey above governs other defaults, including English. Default reads must never borrow missing lines. The downloaded Bikkurim appendix retains its original edition.
+- **Navigation.** Sefaria requests now separate Mishnah caches, disable filling and pair by exact ref. Embedded Swift uses the engine's own answer and strict selections. Root opens and missing downloads can use the bundle. Reader search entry points keep the hit's own label and open its original location in the default edition. Search terms can be absent there. Preserve links, previews, study anchors, cancellation and extension routing.
+- **Otzaria.** The reader, inspector and study requests used SQLite words directly. Substitute only a confirmed book and full in-bounds mishnah ref. Recompute displayed ranges before selection, copy and annotation. Keep headings, opaque rows, IDs, indexes, refs, search records and database bytes intact. Count retained original words in cache costs. An older tab must still prove both the original row and the original rendering before discarding stale selection and scroll offsets.
+- **Marks.** Whole-page matching could miss small spelling changes or find words in a different mishnah. Require one supported match on the marked segment, expose withheld marks, preserve saved words and coordinates on edits, and leave study records under their existing digest rules. No migration or alignment data.
+- **Attribution.** Embedded pages lacked versions and work metadata alone could misidentify a line. Credits now follow the returned version, downloaded index, confirmed replacement or documented project terms. Keep unknown fields unknown, retain raw restrictions, and return a correction title of at most 200 characters only for an identified, visible source. Project attribution alone cannot establish a Sefaria edition.
+- **Regression coverage.** `MishnahEditionTests`, `EmbeddedTextCreditTests`, `LibraryTextCreditTests` and `AnnotationTextVersionTests` cover these contracts. The portable stabilization script lacked the parser and its dependencies. Include those sources to exercise the same reader implementation on Linux.
+
 ## Embedded Sefaria after a library switch
 
-- **First request.** Delayed cleanup could cancel the first request in the library just chosen. Both switch paths now retire only the library being left. Embedded Sefaria cancels requests from that visit even if the reader switches back immediately. A failed switch must leave current requests alone. The switch tests in `SefariaLifecycleTests` cover this. Its snapshot fixture marks the async closure `@concurrent` to match the app protocol when the test target uses different concurrency defaults.
+- **First request.** Delayed cleanup could cancel the first request in the library just chosen. Both switch paths now retire only the library being left. Embedded Sefaria cancels requests from that visit even if the reader switches back immediately. A failed switch must leave current requests alone. The two switch tests in `SefariaLifecycleTests` cover this.
 - **Returning during a download.** A quick return could leave the old online install running or let an old embedded removal cancel new reads. Cancel the online install at the switch. Finishing a retired embedded operation must leave the new visit alone. `SefariaLifecycleTests` holds a removal open across both switches.
 - **Runtime startup.** Installing the transport late could erase the listener and ready signals. The bridge now processes native calls in order, stops reporting ready while a replacement waits and ignores callbacks from a replaced host. A new host must complete its own handshake within the existing deadline. `SefariaLifecycleTests` delays registration and sends stale callbacks after replacement.
+- **No alert over the page.** When a text failed to load, Sefaria's own alert covered our page, also the page of a missing book, and the request waited for its button. The reader now asks silently (`failSilently` in `SefariaEmbeddedTextAdapter`), so only our page speaks. The table of contents did the same and never answered after a failure; `loadTextToc` in `chavrusaRPCFacade.js` now asks silently and returns the failure. Keep the downloaded index first. The vendored code is unchanged. `StudyLayoutEmbeddedOracleTests.testContentsOfAMissingBookAnswerWithoutSefariasAlert` covers the contents; the text has no direct automated test.
+- **Plain words.** The page showed the runtime's technical English, such as "[READY_TIMEOUT] ...". `ReaderViewModel.failureText` now says that the server could not answer and offers another try. Guarded by `ReaderLoadingStateTests.testAFailureOfTheEmbeddedLibraryIsSaidInPlainWords`.
+
+Open, all older than this fix and accepted for this version (found by reading the code, not seen in use):
+
+- **Returning during a start-up.** A caller that comes back quickly can join the previous visit's start-up, search or package preparation and fail with it (`SefariaRuntimeManager.swift:93-95`, `121-123`, `149-151`).
+- **Downloads after a switch.** Ending an embedded download in Swift does not stop its JavaScript side, which may go on writing (`SefariaJSRPCBridge.swift:413-418`, `596-601`, `635-644`).
+- **Calls from a replaced host.** A late call can still invalidate the current page's surface token, although readiness is protected (`ChavrusaSefariaBridgeModule.swift:82-92`, `161-171`).
 
 ## Icons in every menu (2026-12-27)
 
@@ -34,7 +69,7 @@
 - **Quotation search** (`110919d3`). Exact searches missed passages because the reader appended a source line. Strip the final single-line attribution after a blank line and an em dash only from the initial query. Preserve the saved text and ordinary dashes. Guarded by `ShareInputWaitTests.testThePlaceUnderAQuotationIsNotSearched`.
 - **Share colours** (`ac7ab0e7`). The extensions lacked the app's root theme, and tint alone left book names blue. Both share windows and the search palette now set accent and tint together. Preserve the default-theme choice. `ShareFirstSearchTests.testTheShareWindowsColourIsTheAppsOwn` checks the modifier in light and dark modes.
 - **Slow first search** (`6348d10f`). A new extension process could exceed the two-second readiness check before searching. Allow eight seconds there, keeping the app's two-second default and time for the search itself. Guarded by `ShareFirstSearchTests.testASlowFirstAnswerIsNotAMissingLibrary`.
-- **Empty search** (`6348d10f`). Sefaria can return a numeric zero without a relation. Treat it as exact so an empty result does not report an unavailable library. Keep rejecting inconsistent counts, inexact totals, a count object without a relation, and a search that timed out on the server. Guarded by `ShareFirstSearchTests.testNothingFoundIsNotAMissingLibrary`.
+- **Empty search** (`6348d10f`). Sefaria can return a numeric zero without a relation. Treat it as exact so an empty result does not report an unavailable library. Keep rejecting inconsistent counts, inexact totals, a count object without a relation, and a search that timed out on the server or in which a part of the index failed. Guarded by `ShareFirstSearchTests.testNothingFoundIsNotAMissingLibrary`.
 - **Long-press previews** (`e4d7f02b`, `8861d8a8`). The system narrowed cards after measuring their height, clipping the title or final lines. Use a 320-point width for measurement and display on iPad and iPhone. Keep the book name and last words visible. No direct automated layout test found.
 
 ### Reading and navigation

@@ -15,7 +15,15 @@ final class SefariaEmbeddedNavigationAdapter: LibraryNavigationProviding, Sendab
 
     func normalizedLocator(for input: String) async throws -> TextLocator {
         let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
-        return TextLocator(backend: .sefariaEmbedded, workKey: trimmed, position: .canonicalRef(trimmed))
+        let key = SefariaRef.inferredWorkKey(from: trimmed)
+        let work = DefaultEditionPolicy.contains(key) ? key : trimmed
+        return TextLocator(backend: .sefariaEmbedded, workKey: work, position: .canonicalRef(trimmed))
+    }
+
+    func firstReadingUnit(for work: LibraryWork) async throws -> TextLocator {
+        guard LibraryReadingUnitPolicy.isWorkRoot(work.locator) else { return work.locator }
+        if let first = MishnahEditionPolicy.bundledSection(at: work.locator) { return first.locator }
+        return try LibraryReadingUnitPolicy.resolve(work.locator, navigationItems: await navigationItems(for: work))
     }
 
     func tableOfContents(for work: LibraryWork) async throws -> [LibraryTOCNode] {

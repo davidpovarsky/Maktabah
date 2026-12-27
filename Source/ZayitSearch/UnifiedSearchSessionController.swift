@@ -758,7 +758,7 @@ final class UnifiedSearchSessionController {
         }
 
         let textVersionIntent = LibraryTextVersionIntent(searchBackend: item.backendLocator?.backend,
-            title: item.versionTitle, language: item.resultLanguage)
+            title: item.versionTitle, language: item.resultLanguage, workKey: item.backendLocator?.workKey)
         if let book = resolveBook(from: item) {
             let shouldRecord = UserDefaults.standard.recordSearchHistory
             let targetContentId: Int

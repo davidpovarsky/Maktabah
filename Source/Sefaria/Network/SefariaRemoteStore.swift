@@ -98,7 +98,15 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     }
 
     func section(at locator: TextLocator) async throws -> LibraryTextSection {
-        try await section(at: locator, redirectDepth: 0)
+        do {
+            return try await section(at: locator, redirectDepth: 0)
+        } catch LibraryBackendError.unavailableOffline {
+            try Task.checkCancellation()
+            guard let local = MishnahEditionPolicy.bundledSection(at: locator) else {
+                throw LibraryBackendError.unavailableOffline
+            }
+            return local
+        }
     }
 
     private func section(at locator: TextLocator, redirectDepth: Int) async throws -> LibraryTextSection {
@@ -115,30 +123,96 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                 categories: [], description: nil)
             return try await section(at: firstReadingUnit(for: work), redirectDepth: redirectDepth)
         }
-        // "b": saved with the source's bold; copies without it are fetched again.
-        let cacheName = "section-b-\(Data(ref.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_"))"
-        if let cached: SefariaTextsV3DTO = await cache.decode(cacheName) {
+        let changed = DefaultEditionPolicy.contains(locator.workKey)
+        let choices = DefaultEditionPolicy.choices(for: locator)
+        if let section = choices.first?.sectionRef, section != ref, section != locator.workKey {
+            return try await self.section(at: .init(backend: .sefaria, workKey: locator.workKey,
+                position: .canonicalRef(section)), redirectDepth: redirectDepth + 1)
+        }
+        let cacheName: String
+        if changed {
+            // Both roles and scope belong to this request, including excluded sections.
+            let key = try JSONEncoder().encode([locator.workKey, ref] + choices.flatMap {
+                [$0.role.rawValue, $0.selection.language, $0.selection.title, $0.languageFamilyName,
+                 $0.license, String($0.expectedCount)]
+            })
+            cacheName = "default-pair-" + SHA256.hash(data: key).map { String(format: "%02x", $0) }.joined()
+        } else {
+            cacheName = "section-b-\(Data(ref.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_"))"
+        }
+        if let cached: SefariaTextsV3DTO = await cache.decode(cacheName),
+           !changed || (cached.indexTitle == locator.workKey && cached.ref == ref &&
+                verifiedChoices(choices, in: cached).count == choices.count) {
             rememberSectionReferences(cached)
             if cached.sectionRef != ref {
                 return try await section(at: TextLocator(backend: .sefaria, workKey: locator.workKey, position: .canonicalRef(cached.sectionRef)), redirectDepth: redirectDepth + 1)
             }
             return map(cached, origin: .diskCache).asLibrarySection()
         }
-        let url = try configuration.apiURL(pathPrefix: "/api/v3/texts/", pathComponent: ref, queryItems: [
-            URLQueryItem(name: "version", value: "source"),
-            URLQueryItem(name: "version", value: "translation"),
-            URLQueryItem(name: "fill_in_missing_segments", value: "1"),
-            // Same characters as "text_only", with the source's own bold kept:
-            // it marks the words a commentary opens with.
-            URLQueryItem(name: "return_format", value: "strip_only_footnotes")
-        ])
-        let dto = try await client.get(SefariaTextsV3DTO.self, url: url, timeoutInterval: 20)
-        try? await cache.encode(dto, as: cacheName)
-        rememberSectionReferences(dto)
-        if dto.sectionRef != ref {
-            return try await section(at: TextLocator(backend: .sefaria, workKey: locator.workKey, position: .canonicalRef(dto.sectionRef)), redirectDepth: redirectDepth + 1)
+
+        // A successful v3 response can omit one edition or contain only padding.
+        // Retry only the missing roles with the provider's own default, never fill holes.
+        var requested = choices
+        while true {
+            let url = try configuration.apiURL(pathPrefix: "/api/v3/texts/", pathComponent: ref,
+                queryItems: Self.defaultQuery(choices: requested, changed: changed))
+            let dto: SefariaTextsV3DTO
+            do {
+                dto = try await client.get(SefariaTextsV3DTO.self, url: url, timeoutInterval: 20)
+            } catch LibraryBackendError.httpStatus(let status) where !requested.isEmpty && [400, 404].contains(status) {
+                requested = []
+                continue
+            }
+            try Task.checkCancellation()
+            if changed {
+                guard dto.indexTitle == locator.workKey, SefariaRef.canonicalInput(dto.ref) == SefariaRef.canonicalInput(ref)
+                else { throw LibraryBackendError.invalidLocator }
+            }
+            if dto.sectionRef != ref {
+                if !changed {
+                    try? await cache.encode(dto, as: cacheName)
+                    rememberSectionReferences(dto)
+                }
+                return try await section(at: .init(backend: .sefaria, workKey: locator.workKey,
+                    position: .canonicalRef(dto.sectionRef)), redirectDepth: redirectDepth + 1)
+            }
+            let verified = verifiedChoices(requested, in: dto)
+            if verified.count < requested.count {
+                requested = verified
+                continue
+            }
+            let result = map(dto, origin: .remote).asLibrarySection()
+            if changed && !result.segments.contains(where: {
+                !$0.primaryText.readerPlainText.isEmpty || $0.translation?.readerPlainText.isEmpty == false
+            }) { throw LibraryBackendError.invalidResponse("No readable edition for this section") }
+            if requested.count == choices.count {
+                try? await cache.encode(dto, as: cacheName)
+            }
+            rememberSectionReferences(dto)
+            return result
         }
-        return map(dto, origin: .remote).asLibrarySection()
+    }
+
+    static func defaultQuery(choices: [DefaultEditionPolicy.Entry], changed: Bool) -> [URLQueryItem] {
+        func selector(_ role: LibraryTextCredit.Role) -> String {
+            guard let entry = choices.first(where: { $0.role == role }) else { return role.rawValue }
+            return entry.languageFamilyName + "|" + entry.selection.title
+        }
+        return [
+            URLQueryItem(name: "version", value: selector(.source)),
+            URLQueryItem(name: "version", value: selector(.translation)),
+            URLQueryItem(name: "fill_in_missing_segments", value: changed ? "0" : "1"),
+            URLQueryItem(name: "return_format", value: "strip_only_footnotes")
+        ]
+    }
+
+    private func verifiedChoices(_ choices: [DefaultEditionPolicy.Entry], in dto: SefariaTextsV3DTO)
+        -> [DefaultEditionPolicy.Entry] {
+        choices.filter { choice in
+            if choice.selection == MishnahEditionPolicy.edition,
+               MishnahEditionPolicy.metadata(for: dto.indexTitle) != nil { return true }
+            return dto.versions.filter { choice.matches($0) }.count == 1
+        }
     }
 
     /// Fetches exactly the selected search edition. Its cache is separate from
@@ -146,7 +220,11 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     func section(
         at locator: TextLocator, version: LibraryTextVersionSelection
     ) async throws -> LibraryTextSection {
-        try await section(at: locator, version: version, redirectDepth: 0)
+        if version == MishnahEditionPolicy.preferred(for: locator.workKey),
+           MishnahEditionPolicy.bundledSection(at: locator) != nil {
+            return try await section(at: locator)
+        }
+        return try await section(at: locator, version: version, redirectDepth: 0)
     }
 
     private func section(
@@ -172,7 +250,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
                 return try await section(at: TextLocator(backend: .sefaria, workKey: locator.workKey,
                     position: .canonicalRef(cached.sectionRef)), version: version, redirectDepth: redirectDepth + 1)
             }
-            return map(cached, origin: .diskCache).asLibrarySection()
+            return map(cached, origin: .diskCache).asLibrarySection(selected: version)
         }
         let versionsURL = try configuration.apiURL(
             pathPrefix: "/api/texts/versions/", pathComponent: locator.workKey)
@@ -191,7 +269,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             return try await section(at: TextLocator(backend: .sefaria, workKey: locator.workKey,
                 position: .canonicalRef(dto.sectionRef)), version: version, redirectDepth: redirectDepth + 1)
         }
-        return map(dto, origin: .remote).asLibrarySection()
+        return map(dto, origin: .remote).asLibrarySection(selected: version)
     }
 
     func normalizedLocator(for input: String) async throws -> TextLocator {
@@ -234,6 +312,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
     /// text itself took 0.3; opening a book must not wait for it.
     func firstReadingUnit(for work: LibraryWork) async throws -> TextLocator {
         guard LibraryReadingUnitPolicy.isWorkRoot(work.locator) else { return work.locator }
+        if let local = MishnahEditionPolicy.bundledSection(at: work.locator) { return local.locator }
         let workKey = work.locator.workKey
         let index: SefariaWorkContents
         if let kept = await keptContents(for: workKey) { index = kept }
@@ -406,7 +485,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             sourceEvidence: .init(backend: .sefaria, rawHitCount: receivedCount,
                 allRowsMapped: hits.count == receivedCount,
                 // An unfinished search counted only what it reached, so its zero does not mean "nothing found".
-                totalRelation: response.timedOut == true ? "gte" : response.hits.total.relation))
+                totalRelation: response.isUnfinished ? "gte" : response.hits.total.relation))
     }
 
     /// The server answers about a hundred book paths slowly and three hundred
@@ -865,7 +944,10 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
     private func mapSearchHits(_ rawHits: [SefariaSearchResponseDTO.Hit], wordCount: Int = 1) -> [LibrarySearchHit] {
         rawHits.compactMap { hit -> LibrarySearchHit? in
+            let inferred = SefariaRef.inferredWorkKey(from: hit.source.ref)
+            let auditedWork = DefaultEditionPolicy.contains(inferred) ? inferred : nil
             guard let work = SefariaRef.workKey(from: hit.source.ref, among: knownTitles)
+                ?? auditedWork
                 ?? hit.source.indexTitle
                 ?? hit.source.path?.split(separator: "/").last.map(String.init)
                 ?? hit.source.title else { return nil }
@@ -896,7 +978,15 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
     func versions(for workKey: String) async throws -> [TextVersionMetadata] {
         let url = try configuration.apiURL(pathPrefix: "/api/texts/versions/", pathComponent: workKey)
-        return try await client.get([SefariaVersion].self, url: url).map(\.metadata)
+        let name = "versions-" + SHA256.hash(data: Data(workKey.utf8)).map { String(format: "%02x", $0) }.joined()
+        do {
+            let values = try await client.get([SefariaVersion].self, url: url).map(\.metadata)
+            try? await cache.encode(values, as: name)
+            return values
+        } catch LibraryBackendError.unavailableOffline {
+            if let values: [TextVersionMetadata] = await cache.decode(name) { return values }
+            throw LibraryBackendError.unavailableOffline
+        }
     }
 
     func related(to locator: TextLocator) async throws -> [TextLocator] {
@@ -925,7 +1015,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
         for row in matchingRows {
             if let source = SefariaRelationshipMapper.source(row, knownTitles: knownTitles),
                seen.insert(source.id).inserted {
-                results.append(source)
+                results.append(DefaultEditionPolicy.preview(source))
             }
         }
         return results

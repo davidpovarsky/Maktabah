@@ -354,3 +354,41 @@ enum MaayanotBackendAdapter {
         return synthetic
     }
 }
+
+#if !MAKTABAH_EXTENSION
+@MainActor
+extension ReaderViewModel {
+    var displayedCreditPage: (section: LibraryTextSection, mode: LibraryReaderTextMode)? {
+        if hasCurrentBackendContent, let section = backendSection, let model = backendRenderModel,
+           model.text.utf8.elementsEqual(contentText.utf8) {
+            return (section, model.mode)
+        }
+        #if os(iOS)
+        // A legacy SQLite page may use BookContent directly, without a render model.
+        if case .loaded = state, backendRenderModel == nil, let book = currentBook, book.backendLocator == nil,
+           BackendCoordinator.shared.activeBackendID == .otzaria,
+           let unit = OtzariaMaayanotBridge.shared.cachedReadingUnit(bookId: book.id, contentId: currentContentId),
+           unit.plainText.utf8.elementsEqual(contentText.utf8) {
+            return (OtzariaInspectorDocumentMapper.section(from: unit,
+                previousStartLineIndex: nil, nextStartLineIndex: nil), .source)
+        }
+        #endif
+        return nil
+    }
+
+    func displayedTextVersion(for locator: TextLocator) -> LibraryDisplayedTextVersion? {
+        guard let page = displayedCreditPage else { return nil }
+        let model = backendRenderModel ?? LibraryReaderRenderModel(section: page.section, preferredMode: page.mode)
+        return page.section.displayedTextVersion(for: locator, in: model)
+    }
+
+    func displayedTextVersion(for contentID: Int) -> LibraryDisplayedTextVersion? {
+        if let locator = LegacyIdentityRegistry.shared.locator(for: contentID) {
+            return displayedTextVersion(for: locator)
+        }
+        guard let section = displayedCreditPage?.section, section.locator.backend == .otzaria else { return nil }
+        return displayedTextVersion(for: TextLocator(backend: .otzaria, workKey: section.locator.workKey,
+                                                     position: .legacyLine(contentID)))
+    }
+}
+#endif

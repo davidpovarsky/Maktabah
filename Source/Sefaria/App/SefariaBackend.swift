@@ -52,7 +52,7 @@ final class SefariaBackend {
             navigation: navigation,
             search: remote,
             authors: nil,
-            metadata: remote,
+            metadata: hybrid,
             workMetadata: navigation,
             relationships: relationships,
             offline: packages,

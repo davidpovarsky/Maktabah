@@ -419,7 +419,8 @@ extension OtzariaMaayanotBridge {
                         let linkedBookIsBaseBook = row.int(at: 12) == 1
                         let linkedBookDependenceType = row.string(at: 13)
                         let heRef = row.string(at: 14)
-                        let contentText = includeContent ? (try decoder?.decode(row: row, at: 15) ?? "") : ""
+                        let rawText = includeContent ? (try decoder?.decode(row: row, at: 15) ?? "") : ""
+                        let contentText = MishnahEditionPolicy.otzariaLine(title: bookTitle, heRef: heRef, original: rawText)?.text ?? rawText
                         let categoryPath = resolver.path(for: linkedCategoryID)
                         let relation = OtzariaBookRelation(rawValue: row.int(at: includeContent ? 18 : 17)) ?? .unknown
 
@@ -613,7 +614,7 @@ extension OtzariaMaayanotBridge {
 
     /// Selected commentary spans use the existing content decoder in bounded
     /// batches. Loading a single commentary does not load its whole chapter.
-    func fetchStudyText(bookID: Int, lineIndices: [Int]) throws -> [(lineIndex: Int, content: String, heRef: String?)] {
+    func fetchStudyText(bookID: Int, lineIndices: [Int]) throws -> [(lineIndex: Int, content: String, heRef: String?, credit: LibraryTextCredit?)] {
         try Task.checkCancellation()
         let indexes = Array(Set(lineIndices)).sorted()
         guard !indexes.isEmpty else { return [] }
@@ -622,7 +623,7 @@ extension OtzariaMaayanotBridge {
             let projection = OtzariaLineContentCompatibility.projection(capabilities: capabilities,
                 lineAlias: "l", contentAlias: "lc")
             let decoder = try OtzariaLineContentDecoder(database: db, capabilities: capabilities)
-            var result: [(lineIndex: Int, content: String, heRef: String?)] = []
+            var result: [(lineIndex: Int, content: String, heRef: String?, credit: LibraryTextCredit?)] = []
             for start in stride(from: 0, to: indexes.count, by: 400) {
                 try Task.checkCancellation()
                 let chunk = Array(indexes[start..<min(start + 400, indexes.count)])
@@ -630,13 +631,15 @@ extension OtzariaMaayanotBridge {
                 var parameters: [Any] = [bookID]
                 parameters.append(contentsOf: chunk)
                 result += try db.fetch(query: """
-                    SELECT l.lineIndex, l.heRef, \(projection.expression)
+                    SELECT l.lineIndex, l.heRef, \(projection.expression), (SELECT title FROM book WHERE id = l.bookId)
                     FROM line l \(projection.join)
                     WHERE l.bookId = ? AND l.lineIndex IN (\(placeholders))
                     ORDER BY l.lineIndex
                     """, parameters: parameters) { row in
                         try Task.checkCancellation()
-                        return (row.int(at: 0), try decoder.decode(row: row, at: 2), row.string(at: 1))
+                        let raw = try decoder.decode(row: row, at: 2)
+                        let line = MishnahEditionPolicy.otzariaLine(title: row.string(at: 3) ?? "", heRef: row.string(at: 1), original: raw)
+                        return (row.int(at: 0), line?.text ?? raw, row.string(at: 1), line?.credit)
                     }
             }
             try Task.checkCancellation()
@@ -656,7 +659,7 @@ extension OtzariaMaayanotBridge {
             )
             let decoder = try OtzariaLineContentDecoder(database: db, capabilities: capabilities)
             let query = """
-                SELECT l.id, l.lineIndex, \(content.expression), l.heRef
+                SELECT l.id, l.lineIndex, \(content.expression), l.heRef, (SELECT title FROM book WHERE id = l.bookId)
                 FROM line l
                 \(content.join)
                 WHERE l.id = ?
@@ -664,13 +667,14 @@ extension OtzariaMaayanotBridge {
             """
             let rows = try db.fetch(query: query, parameters: [lineId]) { row in
                 try Task.checkCancellation()
-                return try decoder.decode(row: row, at: 2)
+                let raw = try decoder.decode(row: row, at: 2)
+                return MishnahEditionPolicy.otzariaLine(title: row.string(at: 4) ?? "", heRef: row.string(at: 3), original: raw)?.text ?? raw
             }
             return rows.first ?? ""
         }
     }
 
-    func fetchLineContent(bookId: Int, lineIndex: Int) throws -> (content: String, heRef: String?)? {
+    func fetchLineContent(bookId: Int, lineIndex: Int) throws -> (content: String, heRef: String?, credit: LibraryTextCredit?)? {
         try Task.checkCancellation()
         let interval = OtzariaPerformanceTelemetry.shared.begin("LineSources.fetchLineContent")
         defer { interval.end(extra: "bookId=\(bookId) lineIndex=\(lineIndex)") }
@@ -684,7 +688,7 @@ extension OtzariaMaayanotBridge {
             )
             let decoder = try OtzariaLineContentDecoder(database: db, capabilities: capabilities)
             let query = """
-                SELECT l.id, l.lineIndex, \(content.expression), l.heRef
+                SELECT l.id, l.lineIndex, \(content.expression), l.heRef, (SELECT title FROM book WHERE id = l.bookId)
                 FROM line l
                 \(content.join)
                 WHERE l.bookId = ? AND l.lineIndex = ?
@@ -694,7 +698,8 @@ extension OtzariaMaayanotBridge {
                 try Task.checkCancellation()
                 let decoded = try decoder.decode(row: row, at: 2)
                 let heRef = row.string(at: 3)
-                return (decoded, heRef)
+                let line = MishnahEditionPolicy.otzariaLine(title: row.string(at: 4) ?? "", heRef: heRef, original: decoded)
+                return (line?.text ?? decoded, heRef, line?.credit)
             }
             return rows.first
         }
@@ -747,7 +752,7 @@ extension OtzariaMaayanotBridge {
                     params.append(contentsOf: chunk)
 
                     let query = """
-                        SELECT l.bookId, l.lineIndex, \(content.expression)
+                        SELECT l.bookId, l.lineIndex, \(content.expression), l.heRef, (SELECT title FROM book WHERE id = l.bookId)
                         FROM line l
                         \(content.join)
                         WHERE l.bookId = ? AND l.lineIndex IN (\(placeholders))
@@ -757,7 +762,8 @@ extension OtzariaMaayanotBridge {
                         let bId = row.int(at: 0)
                         let lIdx = row.int(at: 1)
                         let decoded = try decoder.decode(row: row, at: 2)
-                        return (bookId: bId, lineIndex: lIdx, content: decoded)
+                        let line = MishnahEditionPolicy.otzariaLine(title: row.string(at: 4) ?? "", heRef: row.string(at: 3), original: decoded)
+                        return (bookId: bId, lineIndex: lIdx, content: line?.text ?? decoded)
                     }
 
                     for row in rows {

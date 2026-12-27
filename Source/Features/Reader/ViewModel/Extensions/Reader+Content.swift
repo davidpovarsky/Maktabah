@@ -11,10 +11,17 @@ extension ReaderViewModel {
     // MARK: - Book Loading
 
     /// Only here does a 404 mean that the text is missing. In a search it is a fault of the service, so the shared
-    /// error keeps its status.
+    /// error keeps its status. The embedded library reports its failures in technical English.
     static func failureText(_ error: any Error) -> String {
-        error as? LibraryBackendError == .httpStatus(404)
-            ? NSLocalizedString("This text was not found in the library.", comment: "") : error.localizedDescription
+        if error as? LibraryBackendError == .httpStatus(404) {
+            return NSLocalizedString("This text was not found in the library.", comment: "")
+        }
+        #if os(iOS)
+        if error is SefariaRPCError {
+            return NSLocalizedString("The server could not answer right now. Try again.", comment: "")
+        }
+        #endif
+        return error.localizedDescription
     }
 
     /// Retain the exact original invocation before callbacks or suspension.
@@ -399,7 +406,13 @@ extension ReaderViewModel {
                 try Task.checkCancellation()
                 guard self.contentRequestIsCurrent(request, book: book),
                       self.contentLoadCoordinator.canApplyContent(token: token, currentBookLocator: self.currentBook?.backendLocator) else { return }
+                var editionChanged = false
                 if let restoringAnchor {
+                    if !restoringAnchor.verifiesDisplayedText(content.nash, version: version),
+                       case .legacyLine(let line) = locator.position {
+                        editionChanged = OtzariaReaderSourceAnchorService.verifiesPreviousRendering(
+                            restoringAnchor, lineIndex: line, version: version)
+                    }
                     guard let sourceAnchor, sourceAnchor.lineID == restoringAnchor.lineID,
                           sourceAnchor.bookID == restoringAnchor.bookID,
                           sourceAnchor.canonicalTitle == restoringAnchor.canonicalTitle,
@@ -408,11 +421,11 @@ extension ReaderViewModel {
                           sourceAnchor.corpus.profileVersion == restoringAnchor.corpus.profileVersion,
                           sourceAnchor.corpus.repository == restoringAnchor.corpus.repository,
                           sourceAnchor.lineTextSHA256 == restoringAnchor.lineTextSHA256,
-                          restoringAnchor.verifiesDisplayedText(content.nash, version: version) else {
+                          editionChanged || restoringAnchor.verifiesDisplayedText(content.nash, version: version) else {
                         throw OtzariaReaderSourceAnchorError.unresolved
                     }
                 }
-                let restoredPosition = restoringAnchor == nil ? nil : self.readerState.otzariaRestorationPosition
+                let restoredPosition = restoringAnchor == nil || editionChanged ? nil : self.readerState.otzariaRestorationPosition
                 #endif
                 self.backendSection = section
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
@@ -432,7 +445,10 @@ extension ReaderViewModel {
                 self.readerState.edit { state in
                     guard self.contentRequestIsCurrent(request, book: book) else { return }
                     state.otzariaSourceAnchor = sourceAnchor
-                    if let restoredPosition {
+                    if editionChanged {
+                        state.scrollPosition = nil
+                        state.selectedRange = nil
+                    } else if let restoredPosition {
                         state.scrollPosition = restoredPosition.scrollPosition
                         state.selectedRange = restoredPosition.selectedRange
                     }

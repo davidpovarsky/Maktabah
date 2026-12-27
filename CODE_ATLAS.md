@@ -158,3 +158,8 @@ git diff --check
 | מודלים וחוזים | 29 | [`Source/Models/Quran.swift`](https://github.com/davidpovarsky/Maktabah/blob/0fb345999ded39a2d68e91e348d449bd06b2408c/Source/Models/Quran.swift) · [`Source/Models/Narrator.swift`](https://github.com/davidpovarsky/Maktabah/blob/0fb345999ded39a2d68e91e348d449bd06b2408c/Source/Models/Narrator.swift) |
 
 העץ משקף את גרסת המקור שלפני הוספת המדריך. הסיווג האוטומטי הוא כלי איתור. סימוני ההצהרות נלקחו מסריקה טקסטואלית של קובצי מפתח לפי מזהה Git. היקף הבדיקות במדריך הוא המלצה בלבד.
+
+### מהדורת המשנה ופרטי המקור
+
+- `Source/LibraryBackend/LibraryBackendProtocols.swift` — בחירת המהדורה לפי מזהה החיבור. `LibraryBackendModels.swift` ו־`BackendCoordinator.swift` מספקים את פרטי המקור והרישיון.
+- `Scripts/build-mishnah.py` יוצר את `Source/LibraryBackend/Mishnah.bundledata` לקריאה ביישום ובהרחבות. הטעינה לפי מראה מקום נמצאת ב־`Source/Sefaria/Domain/SefariaModels.swift`.

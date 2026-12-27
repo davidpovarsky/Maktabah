@@ -142,15 +142,17 @@ extension ReaderViewModel {
     func loadAnnotations() {
         #if os(iOS)
         guard let book = currentBook else { return }
-        let anns = CrossBackendAnnotationResolver.annotations(
+        let resolution = CrossBackendAnnotationResolver.resolution(
             forBookID: book.id,
             contentID: currentContentId,
             text: contentText,
             locator: annotationLocator(for: book),
+            renderedSegments: CrossBackendAnnotationResolver.renderedSegments(for: self),
             repository: annotationStore.repository
         )
 
-        currentAnnotations = LibraryStudyAnnotationActions.mergedReaderAnnotations(anns, reader: self)
+        unplacedAnnotations = resolution.unplaced
+        currentAnnotations = LibraryStudyAnnotationActions.mergedReaderAnnotations(resolution.placed, reader: self)
         #endif
     }
 
@@ -173,6 +175,20 @@ extension ReaderViewModel {
         )
     }
 
+    private func markLocator(at offset: Int, in book: BooksData) -> TextLocator? {
+        if let model = backendRenderModel {
+            return model.renderedSegment(at: offset)?.locator ?? annotationLocator(for: book)
+        }
+        #if os(iOS)
+        let lines = CrossBackendAnnotationResolver.renderedSegments(for: self)
+        if CrossBackendAnnotationResolver.usesSegmentMatching(nil, lines),
+           let line = lines.first(where: { $0.contains(characterIndex: offset) }) {
+            return line.locator
+        }
+        #endif
+        return annotationLocator(for: book)
+    }
+
     func addAnnotation(
         in range: NSRange,
         mode: AnnotationMode,
@@ -180,8 +196,7 @@ extension ReaderViewModel {
         color: PlatformColor
     ) throws {
         guard let book = currentBook else { throw AnnotationCreationError.missingBook }
-        let locator = backendRenderModel?.renderedSegment(at: range.location)?.locator
-            ?? annotationLocator(for: book)
+        let locator = markLocator(at: range.location, in: book)
         if let locator {
             LegacyIdentityRegistry.shared.register(title: book.book, for: locator)
         }
@@ -210,8 +225,7 @@ extension ReaderViewModel {
         color: PlatformColor
     ) throws -> Annotation {
         guard let book = currentBook else { throw AnnotationCreationError.missingBook }
-        let locator = backendRenderModel?.renderedSegment(at: range.location)?.locator
-            ?? annotationLocator(for: book)
+        let locator = markLocator(at: range.location, in: book)
         if let locator {
             LegacyIdentityRegistry.shared.register(title: book.book, for: locator)
         }
@@ -263,7 +277,15 @@ extension ReaderViewModel {
         }
         #endif
         try validateAnnotationTarget(annotation)
-        try annotationStore.updateAnnotation(annotation)
+        var value = annotation
+        #if os(iOS)
+        if let id = annotation.id, currentAnnotations.contains(where: { $0.id == id && $0.rangeDiacritics == annotation.rangeDiacritics }),
+           CrossBackendAnnotationResolver.usesSegmentMatching(currentLocator, CrossBackendAnnotationResolver.renderedSegments(for: self)),
+           let stored = try annotationStore.repository.loadAnnotationById(id) {
+            value = CrossBackendAnnotationResolver.preservingCoordinates(of: stored, in: annotation)
+        }
+        #endif
+        try annotationStore.updateAnnotation(value)
         loadAnnotations()
         ReaderAnnotationRefreshCoordinator.shared.notifyAnnotationMutated()
     }

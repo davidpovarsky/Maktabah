@@ -49,6 +49,7 @@ class ReaderViewModel: ViewModelBase {
     }
     #else
     var currentAnnotations: [Annotation] = []
+    var unplacedAnnotations: [Annotation] = []
     #endif
 
     var state: ViewModelState = .idle

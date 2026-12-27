@@ -825,9 +825,26 @@ final class MaayanotTorahInspectorSession {
         try requireCurrentGeneration(generation)
         if coordinator.activeBackendID == .sefaria || coordinator.activeBackendID == .sefariaEmbedded {
             var snippets: [TorahLinkedSource.ID: String] = [:]
+            // Linked rows lack edition metadata. Resolve only requested snippets,
+            // sharing a single edition-aware read for neighbours on the same page.
+            var pages: [TextLocator: LibraryTextSection] = [:]
+            var attempted = Set<TextLocator>()
             for source in sources {
                 if let text = source.hebrewText ?? source.englishText, !text.isEmpty {
                     snippets[source.id] = text
+                    continue
+                }
+                guard let target = locator(for: source.sourceRef, providerID: coordinator.activeBackendID.rawValue),
+                      let entry = DefaultEditionPolicy.choices(for: target).first else { continue }
+                let parent = TextLocator(backend: target.backend, workKey: target.workKey,
+                                         position: .canonicalRef(entry.sectionRef))
+                if attempted.insert(parent).inserted {
+                    do { pages[parent] = try await coordinator.section(at: parent) }
+                    catch { try Task.checkCancellation() }
+                    try requireCurrentGeneration(generation)
+                }
+                if let page = pages[parent] {
+                    snippets[source.id] = DefaultEditionPolicy.snippet(for: target, in: page)
                 }
             }
             return snippets
@@ -1187,14 +1204,15 @@ final class MaayanotTorahInspectorSession {
                                             text: row.content.otsariaPlainText, ordinal: ordinal + 1)
                 }
                 locatorsToRemember.append((requestedReference, locator))
+                let credit = rows.allSatisfy { $0.credit == rows.first?.credit } ? rows.first?.credit : nil
                 let document = TorahTextDocument(
                     providerID: BackendID.otzaria.rawValue, requestedRef: requestedReference,
                     canonicalRef: requestedReference, hebrewRef: rows.first?.heRef,
                     sectionRef: requestedReference, hebrewSectionRef: rows.first?.heRef,
                     segments: segments,
                     version: .init(language: "he", actualLanguage: "he",
-                                   versionTitle: bridge.bookMetadata(for: bookID)?.title ?? "Otzaria local library",
-                                   direction: "rtl")
+                                   versionTitle: credit?.title ?? bridge.bookMetadata(for: bookID)?.title ?? "Otzaria local library",
+                                   license: credit?.rawLicense, direction: "rtl")
                 )
                 return (document, locatorsToRemember, nil)
             }
@@ -1225,8 +1243,8 @@ final class MaayanotTorahInspectorSession {
                         version: TorahTextVersionMetadata(
                             language: "he",
                             actualLanguage: "he",
-                            versionTitle: bookTitle,
-                            license: nil,
+                            versionTitle: lineData.credit?.title ?? bookTitle,
+                            license: lineData.credit?.rawLicense,
                             direction: "rtl"
                         ),
                         rawProviderPayload: "{\"bookId\":\(bookID),\"lineIndex\":\(lineIndex)}"
