@@ -36,13 +36,15 @@ struct MyCorrectionsView: View {
 
     private var signedOut: some View {
         Section {
-            Button(words("Sign In to iTorah", "כניסה לחשבון iTorah")) {
+            Button {
                 isWorking = true
                 problem = nil
                 Task {
                     do { try await corrections.signIn() } catch is CancellationError {} catch { problem = TextCorrections.explanation(error) }
                     isWorking = false
                 }
+            } label: {
+                Label(words("Sign In to iTorah", "כניסה לחשבון iTorah"), icon: .connect)
             }
             .disabled(isWorking)
             .accessibilityIdentifier("corrections-sign-in")
@@ -76,7 +78,9 @@ struct MyCorrectionsView: View {
             ForEach(corrections.sent) { row($0) }
         }
         Section {
-            Button(words("Disconnect from iTorah", "ניתוק מחשבון iTorah"), role: .destructive) { Task { await corrections.signOut() } }
+            Button(role: .destructive) { Task { await corrections.signOut() } } label: {
+                Label(words("Disconnect from iTorah", "ניתוק מחשבון iTorah"), icon: .leave)
+            }
         }
     }
 
@@ -104,10 +108,12 @@ struct MyCorrectionsView: View {
     }
 
     private func withdrawButton(_ correction: SentCorrection) -> some View {
-        Button(words("Withdraw", "לבטל את ההצעה"), role: .destructive) {
+        Button(role: .destructive) {
             Task {
                 do { try await corrections.withdraw([correction.id]) } catch { problem = TextCorrections.explanation(error) }
             }
+        } label: {
+            Label(words("Withdraw", "לבטל את ההצעה"), icon: .cancel)
         }
     }
 

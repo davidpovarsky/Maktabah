@@ -832,7 +832,9 @@ struct AnnotationOriginalEditorProductionView: View {
                     } actions: {
                         if model.canRetrySave {
                             Button { model.retrySave() } label: {
-                                Text("Retry Save", tableName: "OriginalAnnotationEditor")
+                                Label {
+                                    Text("Retry Save", tableName: "OriginalAnnotationEditor")
+                                } icon: { Image(icon: .retry) }
                             }
                             .buttonStyle(.borderedProminent)
                             .accessibilityIdentifier("annotation-expanded-editor-retry-save")
@@ -1209,7 +1211,9 @@ private struct AnnotationOriginalEditorShareView: View {
                                 .accessibilityIdentifier("annotation-anytype-selected-space")
                         }
                         Button { model.sendSavedNote() } label: {
-                            Text("Send saved note", tableName: "OriginalAnnotationEditor")
+                            Label {
+                                Text("Send saved note", tableName: "OriginalAnnotationEditor")
+                            } icon: { Image(icon: .send) }
                         }
                         .buttonStyle(.borderedProminent)
                         .accessibilityIdentifier("annotation-anytype-share-confirm")
@@ -1235,7 +1239,9 @@ private struct AnnotationOriginalEditorShareView: View {
                     } actions: {
                         if model.localStopNeedsRetry {
                             Button { model.retryLocalStop() } label: {
-                                Text("Retry closing the local editor", tableName: "OriginalAnnotationEditor")
+                                Label {
+                                    Text("Retry closing the local editor", tableName: "OriginalAnnotationEditor")
+                                } icon: { Image(icon: .retry) }
                             }
                             .accessibilityIdentifier("annotation-anytype-retry-local-stop")
                         }
@@ -1245,7 +1251,9 @@ private struct AnnotationOriginalEditorShareView: View {
                         Text("Anytype has not finished closing. Retry the original close operation before switching accounts.",
                              tableName: "OriginalAnnotationEditor")
                         Button { model.close(retrying: true) } label: {
-                            Text("Retry close", tableName: "OriginalAnnotationEditor")
+                            Label {
+                                Text("Retry close", tableName: "OriginalAnnotationEditor")
+                            } icon: { Image(icon: .retry) }
                         }
                         .accessibilityIdentifier("annotation-anytype-retry-close")
                     }.padding()

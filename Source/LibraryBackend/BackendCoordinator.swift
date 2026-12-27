@@ -567,6 +567,21 @@ final class BackendCoordinator {
         commit(backendID)
     }
 
+    private func commitSelection(from currentBackend: BackendID, to targetBackend: BackendID) {
+        pendingBackendID = nil
+        defaults.set(targetBackend.rawValue, forKey: Self.selectionDefaultsKey)
+        inFlightCancellations.values.forEach { $0() }
+        inFlightCancellations.removeAll()
+        // Capture retiring work before publication. A blanket cleanup can cancel the new library's first RPC.
+        if currentBackend != targetBackend {
+            registrations[currentBackend]?.invalidateTransientState()
+            registrations[targetBackend]?.willActivate()
+        }
+        generation &+= 1
+        activeBackendID = targetBackend
+        transitionPhase = .idle
+    }
+
     private func performTwoPhaseSwitch(to targetBackend: BackendID) throws {
         guard !isTransitioning else {
             throw BackendTransitionError.transitionSuperseded
@@ -623,20 +638,7 @@ final class BackendCoordinator {
         }
 
         // PHASE 2: ATOMIC COORDINATOR COMMIT
-        let oldRegistrations = registrations.values
-        pendingBackendID = nil
-        defaults.set(targetBackend.rawValue, forKey: Self.selectionDefaultsKey)
-        inFlightCancellations.values.forEach { $0() }
-        inFlightCancellations.removeAll()
-        generation &+= 1
-        activeBackendID = targetBackend
-        transitionPhase = .idle
-
-        Task {
-            for registration in oldRegistrations {
-                await registration.invalidateTransientState()
-            }
-        }
+        commitSelection(from: currentBackend, to: targetBackend)
 
         // PHASE 3: NON-THROWING PARTICIPANT PUBLICATION (New activeBackendID is active)
         for participant in activeParticipants {
@@ -717,20 +719,7 @@ final class BackendCoordinator {
         }
 
         // PHASE 2: ATOMIC COORDINATOR COMMIT
-        let oldRegistrations = registrations.values
-        pendingBackendID = nil
-        defaults.set(targetBackend.rawValue, forKey: Self.selectionDefaultsKey)
-        inFlightCancellations.values.forEach { $0() }
-        inFlightCancellations.removeAll()
-        generation &+= 1
-        activeBackendID = targetBackend
-        transitionPhase = .idle
-
-        Task {
-            for registration in oldRegistrations {
-                await registration.invalidateTransientState()
-            }
-        }
+        commitSelection(from: currentBackend, to: targetBackend)
 
         // PHASE 3: NON-THROWING PARTICIPANT PUBLICATION (New activeBackendID is active)
         for participant in activeParticipants {

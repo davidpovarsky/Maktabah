@@ -78,73 +78,69 @@ struct OtzariaTextSearchView: View {
                 }
                 .pickerStyle(.segmented)
 
-                Picker("סדר", selection: $viewModel.order) {
-                    Text("סדר ספרים").tag(OtzariaSearchOrder.catalogue)
-                    Text("רלוונטיות").tag(OtzariaSearchOrder.relevance)
+                Picker("סדר", icon: .sort, selection: $viewModel.order) {
+                    Label("סדר ספרים", icon: .catalogueOrder).tag(OtzariaSearchOrder.catalogue)
+                    Label("רלוונטיות", icon: .relevance).tag(OtzariaSearchOrder.relevance)
                 }
                 .pickerStyle(.menu)
             }
 
-            DisclosureGroup("אפשרויות חיפוש מתקדמות", isExpanded: $showsAdvancedOptions) {
+            DisclosureGroup(isExpanded: $showsAdvancedOptions) {
                 VStack(alignment: .leading, spacing: 10) {
                     TextField("שאילתה שלילית", text: $viewModel.negativeQuery)
                         .textFieldStyle(.roundedBorder)
 
                     HStack {
-                        Picker("טווח", selection: $viewModel.scope) {
-                            Text("מרחק מילים").tag(OtzariaSearchScope.wordDistance)
-                            Text("אותה פסקה").tag(OtzariaSearchScope.sameParagraph)
-                            Text("אותו סעיף").tag(OtzariaSearchScope.sameSection)
+                        Picker("טווח", icon: .searchScope, selection: $viewModel.scope) {
+                            Label("מרחק מילים", icon: .wordDistance).tag(OtzariaSearchScope.wordDistance)
+                            Label("אותה פסקה", icon: .sameParagraph).tag(OtzariaSearchScope.sameParagraph)
+                            Label("אותו סעיף", icon: .sameSection).tag(OtzariaSearchScope.sameSection)
                         }
-                        Picker("מילים נדרשות", selection: $viewModel.wordMatchMode) {
-                            Text("כולן").tag(OtzariaWordMatchMode.all)
-                            Text("מילה כלשהי").tag(OtzariaWordMatchMode.anyWord)
-                            Text("רוב המילים").tag(OtzariaWordMatchMode.mostWords)
-                            Text("לפחות…").tag(OtzariaWordMatchMode.atLeast)
+                        Picker("מילים נדרשות", icon: .matchMode, selection: $viewModel.wordMatchMode) {
+                            Label("כולן", icon: .allWords).tag(OtzariaWordMatchMode.all)
+                            Label("מילה כלשהי", icon: .anyWord).tag(OtzariaWordMatchMode.anyWord)
+                            Label("רוב המילים", icon: .mostWords).tag(OtzariaWordMatchMode.mostWords)
+                            Label("לפחות…", icon: .wordCount).tag(OtzariaWordMatchMode.atLeast)
                         }
                     }
                     .pickerStyle(.menu)
 
                     HStack {
-                        Stepper(
-                            "מרחק חיובי: \(viewModel.distance)",
-                            value: $viewModel.distance,
-                            in: 0...(viewModel.mode == .fuzzy ? 2 : 20)
-                        )
-                        Stepper(
-                            "מרחק שלילי: \(viewModel.negativeDistance)",
-                            value: $viewModel.negativeDistance,
-                            in: 0...20
-                        )
+                        Stepper(value: $viewModel.distance, in: 0...(viewModel.mode == .fuzzy ? 2 : 20)) {
+                            Label("מרחק חיובי: \(viewModel.distance)", icon: .wordDistance)
+                        }
+                        Stepper(value: $viewModel.negativeDistance, in: 0...20) {
+                            Label("מרחק שלילי: \(viewModel.negativeDistance)", icon: .wordDistance)
+                        }
                     }
 
-                    Picker("טווח לשאילתה השלילית", selection: $viewModel.negativeScope) {
-                        Text("מרחק מילים").tag(OtzariaSearchScope.wordDistance)
-                        Text("אותה פסקה").tag(OtzariaSearchScope.sameParagraph)
-                        Text("אותו סעיף").tag(OtzariaSearchScope.sameSection)
+                    Picker("טווח לשאילתה השלילית", icon: .excludeWords, selection: $viewModel.negativeScope) {
+                        Label("מרחק מילים", icon: .wordDistance).tag(OtzariaSearchScope.wordDistance)
+                        Label("אותה פסקה", icon: .sameParagraph).tag(OtzariaSearchScope.sameParagraph)
+                        Label("אותו סעיף", icon: .sameSection).tag(OtzariaSearchScope.sameSection)
                     }
                     .pickerStyle(.menu)
 
                     if viewModel.wordMatchMode == .atLeast {
-                        Stepper(
-                            "לפחות \(viewModel.wordMatchCount) מילים",
-                            value: $viewModel.wordMatchCount,
-                            in: 1...100
-                        )
+                        Stepper(value: $viewModel.wordMatchCount, in: 1...100) {
+                            Label("לפחות \(viewModel.wordMatchCount) מילים", icon: .wordCount)
+                        }
                     }
 
                     HStack {
-                        Toggle("התאם ניקוד", isOn: $viewModel.matchNikud)
-                        Toggle("התאם טעמים", isOn: $viewModel.matchTaamim)
-                        Picker("קיבוץ", selection: $viewModel.grouping) {
-                            Text("ללא").tag(nil as OtzariaResultGrouping?)
-                            Text("אותו סעיף").tag(OtzariaResultGrouping.sameSection as OtzariaResultGrouping?)
-                            Text("טקסט זהה").tag(OtzariaResultGrouping.identicalText as OtzariaResultGrouping?)
+                        Toggle("התאם ניקוד", icon: .vowels, isOn: $viewModel.matchNikud)
+                        Toggle("התאם טעמים", icon: .cantillation, isOn: $viewModel.matchTaamim)
+                        Picker("קיבוץ", icon: .groupBy, selection: $viewModel.grouping) {
+                            Label("ללא", icon: .noChoice).tag(nil as OtzariaResultGrouping?)
+                            Label("אותו סעיף", icon: .sameSection).tag(OtzariaResultGrouping.sameSection as OtzariaResultGrouping?)
+                            Label("טקסט זהה", icon: .identicalText).tag(OtzariaResultGrouping.identicalText as OtzariaResultGrouping?)
                         }
                         .pickerStyle(.menu)
                     }
                 }
                 .padding(.top, 8)
+            } label: {
+                Label("אפשרויות חיפוש מתקדמות", icon: .searchOptions)
             }
 
             HStack {

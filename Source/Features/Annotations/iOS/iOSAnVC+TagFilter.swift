@@ -69,11 +69,11 @@ extension iOSAnnotationViewController {
 
     private func bookChip(_ viewModel: AnnotationViewModel, books: [AnnotationViewModel.FilterOptions.Book]) -> NotesFilterChip {
         let selected = books.first { $0.id == viewModel.selectedBookId }
-        let all = UIAction(title: MaayanotName.allBooks.text, state: selected == nil ? .on : .off) { [weak viewModel] _ in
+        let all = UIAction(title: MaayanotName.allBooks.text, image: UIImage(systemName: "books.vertical"), state: selected == nil ? .on : .off) { [weak viewModel] _ in
             viewModel?.selectedBookId = nil
         }
         let choices = books.map { book in
-            UIAction(title: book.title, state: book == selected ? .on : .off) { [weak viewModel] _ in
+            UIAction(title: book.title, image: UIImage(systemName: "book.closed"), state: book == selected ? .on : .off) { [weak viewModel] _ in
                 viewModel?.selectedBookId = book.id
             }
         }
@@ -87,7 +87,7 @@ extension iOSAnnotationViewController {
 
     private func colorChip(_ viewModel: AnnotationViewModel, colors: [String]) -> NotesFilterChip {
         let selected = viewModel.selectedColorHex
-        let all = UIAction(title: String(localized: .Annotation.filterAllColors), state: selected == nil ? .on : .off) { [weak viewModel] _ in
+        let all = UIAction(title: String(localized: .Annotation.filterAllColors), image: UIImage(systemName: "paintpalette"), state: selected == nil ? .on : .off) { [weak viewModel] _ in
             viewModel?.selectedColorHex = nil
         }
         let choices = colors.map { hex in
@@ -134,6 +134,8 @@ extension iOSAnnotationViewController {
             if viewModel.hasActiveFilters {
                 content.button = .plain()
                 content.button.title = String(localized: .Annotation.clearFilters)
+                content.button.image = UIImage(systemName: "line.3.horizontal.decrease.circle")
+                content.button.imagePadding = 6
                 content.buttonProperties.primaryAction = UIAction { [weak viewModel] _ in viewModel?.clearFilters() }
             }
         } else {

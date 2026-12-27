@@ -858,6 +858,14 @@ first compiled and run in the second integration build. Until then they are unpr
   `doc.on.clipboard`, as the original's "Copy with reference", so it differs from a passage (`text.quote`).
 - **Test:** `MaayanotIconTests`.
 
+### Every menu row has an icon
+- **What:** rows of menus, settings and option forms carry an icon; the same option has the same icon on every screen.
+  A row that can be chosen in a menu is a `Toggle` or a `Picker`, so its tick does not take the icon's place.
+- **Why:** the owner asked for icons in all menus, end to end (2026-12-27).
+- **Words on purpose:** alerts, Cancel, Done, Save and Close in bars, segmented choices, and rows that are data.
+- **If undone:** menus are again half words, half icons.
+- **Check:** `MaayanotIconTests`, `Scripts/check-icon-literals.py`.
+
 ### The note sheet's editor has no code tool
 - **What:** `.code` is left out of the commands given to the Notebook editor when it belongs to the note sheet.
 - **Why:** The owner asked for as few technical things as possible in notes.
@@ -1024,6 +1032,9 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `SavedBookStanding` in `BackendCoordinator.swift`; `resolveSavedBook` and `UnopenedSavedTab` in
   `TargetBackendBookResolver.swift`; `ReaderLoadingOverlay`.
 - **Test:** `MissingBookSwitchTests`. The notice is not yet seen on screen.
+- **Added 2026-12-26:** at launch the server's own answer ("HTTP 404") showed for seconds before the notice. A saved tab that
+  fails to load now goes on showing the loading state until the library was asked about the book; having no connection is
+  said at once. Test: `ReaderLoadingStateTests`.
 
 ### Navon's window has no close button, and closing it from inside works
 - **What:** In the SDK's window the chat has no "Close" of its own, and since 2026-12-24 the window has no X
@@ -1241,6 +1252,7 @@ first compiled and run in the second integration build. Until then they are unpr
   `sourceLine(of:)` leaves the marks out. A selection that reaches into another line still has no such action.
 - **My Corrections** opens from Settings and has its colours. At first it had the system's grey and white (seen in the
   simulator, 2026-12-27).
+- **Icons:** the settings row, signing in and out, withdrawing and "another version" have icons, by "Every menu row has an icon".
 - **Version:** a report can name the edition the learner read (`CorrectionTarget.version`), so a reviewer knows it when the
   text on the server differs. Nothing fills it yet: `ReaderViewModel.displayedTextVersion(for:)` is on another branch
   (`claude/project-thread-fqhepg`). When the branches meet, both menus set the target's version to its `title`. When it
@@ -1257,3 +1269,8 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `Source/ChavrusaText/TextCorrections`, `CorrectionMark` in `LibraryStudyTextBlock.swift`, the menus of
   `iOSIbarotTextView` and `LibraryStudyAnnotatedText`. The sign-in is that of the notes sync, at a path of its own.
 - **Test:** `Tests/HQ/text-corrections`, `TextCorrectionTests`.
+
+## 2026-12-27 — Sefaria request lifetime and host startup
+
+- Retire the old registration only after all throwing switch steps succeed and before publishing the selection. Otzaria has no cleanup. Online Sefaria cancels the current install task and clears transient stores while inactive. Embedded Sefaria can reuse one runtime across visits, so cancellation identifies the visit separately from the runtime epoch. A delayed sweep of either all registrations or all requests on the old bridge could cancel new work.
+- Queue native callbacks in call order and check host identity when applying them. Keeping ready flags across attachment could admit a replacement host before it is ready. Preserve the session replacement retry and its original deadline. `SefariaLifecycleTests` covers both decisions.

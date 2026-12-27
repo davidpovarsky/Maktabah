@@ -10,6 +10,20 @@ import OSLog
 extension ReaderViewModel {
     // MARK: - Book Loading
 
+    /// Only here does a 404 mean that the text is missing. In a search it is a fault of the service, so the shared
+    /// error keeps its status. The embedded library reports its failures in technical English.
+    static func failureText(_ error: any Error) -> String {
+        if error as? LibraryBackendError == .httpStatus(404) {
+            return NSLocalizedString("This text was not found in the library.", comment: "")
+        }
+        #if os(iOS)
+        if error is SefariaRPCError {
+            return NSLocalizedString("The server could not answer right now. Try again.", comment: "")
+        }
+        #endif
+        return error.localizedDescription
+    }
+
     /// Retain the exact original invocation before callbacks or suspension.
     /// Ordinary UI calls have no native deadline. Native selection supplies its
     /// already-existing absolute deadline only during canonical apply.
@@ -187,9 +201,13 @@ extension ReaderViewModel {
                     guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
                     self.backendLoadTask = nil
                     guard self.contentRequestIsCurrent(request, book: book) else { return }
-                    self.contentText = error.localizedDescription
+                    let message = Self.failureText(error)
+                    self.contentText = message
                     guard self.contentRequestIsCurrent(request, book: book) else { return }
-                    self.state = .error(error.localizedDescription)
+                    #if os(iOS)
+                    self.noteSavedBookFailure(error)
+                    #endif
+                    self.state = .error(message)
                     #if os(macOS)
                     guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
                     self.onError?(error)
@@ -468,10 +486,13 @@ extension ReaderViewModel {
             } catch {
                 guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book),
                       self.contentLoadCoordinator.isTokenActive(token) else { return }
-                let message = restoringAnchor == nil ? error.localizedDescription
+                let message = restoringAnchor == nil ? Self.failureText(error)
                     : OtzariaReaderSourceAnchorError.unresolved.localizedDescription
                 self.contentText = message
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
+                #if os(iOS)
+                self.noteSavedBookFailure(error)
+                #endif
                 self.state = .error(message)
                 #if os(macOS)
                 guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }

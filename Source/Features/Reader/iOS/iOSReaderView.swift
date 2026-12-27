@@ -137,18 +137,22 @@ struct iOSReaderView: View {
         }
     }
 
+    private func displayUnitSymbol(_ mode: OtzariaUnitMode) -> String {
+        switch mode {
+        case .line: "text.line.first.and.arrowtriangle.forward"
+        case .paragraph: "paragraphsign"
+        case .chapter: "text.book.closed.fill"
+        }
+    }
+
     private var displayUnitMenu: some View {
         Menu {
             ForEach(viewModel.otzariaAvailableUnitModes) { option in
-                Button {
-                    viewModel.setOtzariaUnitMode(option.mode)
-                } label: {
-                    if option.mode == viewModel.otzariaUnitMode {
-                        Label(displayUnitTitle(option.mode), systemImage: "checkmark")
-                    } else {
-                        Text(displayUnitTitle(option.mode))
-                    }
-                }
+                // A switch shows its tick beside the icon; the tick as the row's own icon would hide it.
+                Toggle(displayUnitTitle(option.mode), systemImage: displayUnitSymbol(option.mode), isOn: Binding(
+                    get: { option.mode == viewModel.otzariaUnitMode },
+                    set: { _ in viewModel.setOtzariaUnitMode(option.mode) }
+                ))
                 .accessibilityIdentifier("reader-display-unit-\(option.mode.storageValue)")
             }
         } label: {
@@ -590,8 +594,12 @@ extension _ReaderTextContentView: @MainActor Equatable {
 enum ReaderLoadingPhase: Equatable {
     case text, waiting, failed(String), missingBook
 
-    static func of(contentIsEmpty: Bool, state: ViewModelState, bookIsMissing: Bool = false) -> ReaderLoadingPhase {
-        if case .error(let message) = state { return bookIsMissing ? .missingBook : .failed(message) }
+    static func of(contentIsEmpty: Bool, state: ViewModelState, savedTab: UnopenedSavedTab? = nil) -> ReaderLoadingPhase {
+        if case .error(let message) = state {
+            if savedTab?.bookIsMissing == true { return .missingBook }
+            // Until it is known whether the book is gone, the page goes on loading.
+            return savedTab?.reasonIsUnknown == true ? .waiting : .failed(message)
+        }
         return contentIsEmpty ? .waiting : .text
     }
 }
@@ -609,7 +617,7 @@ struct ReaderLoadingOverlay: View {
 
     var body: some View {
         let phase = ReaderLoadingPhase.of(contentIsEmpty: viewModel.contentText.isEmpty, state: viewModel.state,
-                                          bookIsMissing: viewModel.savedBookIsMissing)
+                                          savedTab: viewModel.unopenedTab)
         let text = StudyWorkspaceText(locale: locale)
         // A real base view, so the task below runs in every phase (a Group of
         // EmptyView alone has no view to attach it to); it passes touches on.
@@ -624,12 +632,14 @@ struct ReaderLoadingOverlay: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .background(paper)
                         .accessibilityLabel(text("Loading the text", "טוען את הטקסט"))
+                } else if !viewModel.contentText.isEmpty {
+                    paper // a failed load writes its message into the page text, which must not flash here
                 }
             case .failed(let message):
                 VStack(spacing: 12) {
                     Text(text("The text could not be loaded", "לא הצלחנו לטעון את הטקסט")).font(.headline)
                     Text(message).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                    Button(text("Try Again", "ניסיון נוסף")) { retry() }
+                    Button(text("Try Again", "ניסיון נוסף"), systemImage: "arrow.clockwise") { retry() }
                         .buttonStyle(.bordered)
                         .accessibilityIdentifier("reader-load-retry")
                 }
@@ -652,11 +662,11 @@ struct ReaderLoadingOverlay: View {
         }
         .task(id: phase) {
             spinnerDue = false
-            if case .failed = phase { await viewModel.checkWhetherSavedBookIsMissing() }
             guard phase == .waiting else { return }
             try? await Task.sleep(for: Self.spinnerDelay)
             if !Task.isCancelled { spinnerDue = true }
         }
+        .task(id: viewModel.savedBookNeedsLookup) { await viewModel.checkWhetherSavedBookIsMissing() }
     }
 
     private func retry() {

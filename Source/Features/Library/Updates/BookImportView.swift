@@ -183,7 +183,7 @@ struct OfflineImportFormView: View {
     }
 
     private var newBookIdField: some View {
-        AdaptiveLabeledContent(.Library.newBookId) {
+        AdaptiveLabeledContent(.Library.newBookId, systemImage: "number") {
             HStack {
                 if viewModel.isBookIdTaken {
                     if let id = Int(viewModel.customBookIdText) {
@@ -233,7 +233,7 @@ struct OfflineImportFormView: View {
     }
 
     private var selectBookField: some View {
-        AdaptiveLabeledContent("Select Book") {
+        AdaptiveLabeledContent("Select Book", systemImage: "book.closed") {
             let title = viewModel.selectedBookId.flatMap { bookId in
                 LibraryCatalogStore.shared.booksById[bookId].map { "\($0.book) (ID: \(bookId))" }
             }
@@ -244,7 +244,7 @@ struct OfflineImportFormView: View {
     }
 
     private var changeBookIdField: some View {
-        AdaptiveLabeledContent(.Library.newBookId) {
+        AdaptiveLabeledContent(.Library.newBookId, systemImage: "number") {
             HStack {
                 if viewModel.isBookIdTaken {
                     statusBadge(
@@ -300,11 +300,11 @@ struct OfflineImportFormView: View {
 
     @ViewBuilder
     private var bookMetadataFields: some View {
-        AdaptiveLabeledContent(.Library.bookNameBk) {
+        AdaptiveLabeledContent(.Library.bookNameBk, systemImage: "textformat") {
             TextField("", text: $viewModel.bookName, prompt: Text(.Library.placeholderBookName))
         }
 
-        AdaptiveLabeledContent(.Library.categoryCat) {
+        AdaptiveLabeledContent(.Library.categoryCat, systemImage: "folder") {
             Picker("", selection: $viewModel.categoryId) {
                 Text(.Library.selectCategoryWithEllipsis).tag(0)
                 ForEach(viewModel.categories, id: \.id) { cat in
@@ -315,22 +315,26 @@ struct OfflineImportFormView: View {
             .labelsHidden()
         }
 
-        AdaptiveLabeledContent("Archive ID") {
+        AdaptiveLabeledContent("Archive ID", systemImage: "archivebox") {
             Stepper("\(viewModel.archiveId)", value: $viewModel.archiveId, in: 1 ... 20)
                 .disabled(viewModel.importMode != 0)
         }
 
+        #if os(macOS)
         Toggle("Multi-Language", isOn: $viewModel.isMultiLanguage)
+        #else
+        Toggle("Multi-Language", systemImage: "character.book.closed.fill", isOn: $viewModel.isMultiLanguage)
+        #endif
 
-        AdaptiveMultilineField("Edition", text: $viewModel.betaka)
+        AdaptiveMultilineField("Edition", systemImage: "book.pages", text: $viewModel.betaka)
 
-        AdaptiveMultilineField(.Library.informationInf, text: $viewModel.inf)
+        AdaptiveMultilineField(.Library.informationInf, systemImage: "info.circle", text: $viewModel.inf)
 
-        AdaptiveLabeledContent("Tafseer Name") {
+        AdaptiveLabeledContent("Tafseer Name", systemImage: "text.book.closed") {
             TextField("", text: $viewModel.tafseerNam, prompt: Text("Optional"))
         }
 
-        AdaptiveLabeledContent("Version") {
+        AdaptiveLabeledContent("Version", systemImage: "checkmark.seal") {
             TextField("", text: $viewModel.bVerText, prompt: Text("1"))
         }
     }
@@ -358,7 +362,7 @@ struct OfflineImportFormView: View {
     }
 
     private var selectAuthorField: some View {
-        AdaptiveLabeledContent("Select Author") {
+        AdaptiveLabeledContent("Select Author", systemImage: "person") {
             let title = viewModel.selectedAuthorId.flatMap { authId in
                 viewModel.authors.first(where: { $0.id == authId }).map { "\($0.muallif.nama) (ID: \(authId))" }
             }
@@ -370,24 +374,24 @@ struct OfflineImportFormView: View {
 
     @ViewBuilder
     private var newAuthorFields: some View {
-        AdaptiveLabeledContent(.Library.newAuthorId) {
+        AdaptiveLabeledContent(.Library.newAuthorId, systemImage: "number") {
             Text("\(viewModel.maxAuthid + 1)")
                 .foregroundColor(.secondary)
         }
 
-        AdaptiveLabeledContent(.Library.authorName) {
+        AdaptiveLabeledContent(.Library.authorName, systemImage: "person") {
             TextField("", text: $viewModel.authorName, prompt: Text(.Library.placeholderAuthorName))
         }
 
-        AdaptiveMultilineField(.Library.authorInfo, text: $viewModel.authorInf)
+        AdaptiveMultilineField(.Library.authorInfo, systemImage: "info.circle", text: $viewModel.authorInf)
 
-        AdaptiveMultilineField(.Library.fullNameLng, text: $viewModel.authorLng)
+        AdaptiveMultilineField(.Library.fullNameLng, systemImage: "person.text.rectangle", text: $viewModel.authorLng)
 
-        AdaptiveLabeledContent(.Library.deathYear) {
+        AdaptiveLabeledContent(.Library.deathYear, systemImage: "calendar") {
             TextField("", text: $viewModel.authorHigriD, prompt: Text(.Library.placeholderDeathYear))
         }
 
-        AdaptiveLabeledContent("Version") {
+        AdaptiveLabeledContent("Version", systemImage: "checkmark.seal") {
             TextField("", text: $viewModel.oVerText, prompt: Text("1"))
         }
     }
@@ -415,7 +419,11 @@ struct OfflineImportFormView: View {
                         Button {
                             viewModel.showFilePicker = true
                         } label: {
+                            #if os(macOS)
                             Text(.Library.selectFile)
+                            #else
+                            Label(.Library.selectFile, systemImage: "folder")
+                            #endif
                         }
                         .font(.caption)
                         .buttonStyle(.bordered)
@@ -516,10 +524,12 @@ struct OfflineImportFormView: View {
         Button(role: .destructive) {
             dismiss()
         } label: {
+            #if os(macOS)
             Text("Close")
-                #if !os(macOS)
+            #else
+            Label("Close", systemImage: "xmark")
                 .frame(maxWidth: .infinity)
-                #endif
+            #endif
         }
         .buttonStyle(.borderedProminent)
         .tint(.red)
@@ -550,10 +560,13 @@ struct OfflineImportFormView: View {
                     }
                 }
             } label: {
-                Text(viewModel.importMode == 2 ? String(localized: .Library.changeBookId) : String(localized: .Library.importNow))
-                    #if !os(macOS)
+                let title = viewModel.importMode == 2 ? String(localized: .Library.changeBookId) : String(localized: .Library.importNow)
+                #if os(macOS)
+                Text(title)
+                #else
+                Label(title, systemImage: viewModel.importMode == 2 ? "number" : "square.and.arrow.down")
                     .frame(maxWidth: .infinity)
-                    #endif
+                #endif
             }
             .buttonStyle(.borderedProminent)
             .disabled(!viewModel.isValid || viewModel.isImporting)

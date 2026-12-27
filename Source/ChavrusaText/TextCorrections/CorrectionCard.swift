@@ -207,7 +207,9 @@ struct CorrectionCard: View {
             TextField(words("Edition or note", "מהדורה או הערה"), text: $model.note, axis: .vertical)
                 .lineLimit(1...3)
                 .textFieldStyle(.roundedBorder)
-            Toggle(words("Another version, not a mistake", "זה נוסח אחר, ולא טעות"), isOn: $model.isVariant)
+            Toggle(isOn: $model.isVariant) {
+                Label(words("Another version, not a mistake", "זה נוסח אחר, ולא טעות"), icon: .differentVersions)
+            }
         }
         .padding(.top, 8)
         .onChange(of: photoItem) { _, item in

@@ -315,7 +315,11 @@ class iOSHierarchicalCollectionViewController: BaseHierarchicalListViewControlle
         label.numberOfLines = 0
 
         let button = UIButton(type: .system)
-        button.setTitle(String(localized: "Try Again"), for: .normal)
+        var retry = UIButton.Configuration.plain()
+        retry.title = String(localized: "Try Again")
+        retry.image = UIImage(systemName: "arrow.clockwise")
+        retry.imagePadding = 6
+        button.configuration = retry
         button.addAction(UIAction { [weak self] _ in self?.applyCategories(categories) }, for: .touchUpInside)
 
         let stack = UIStackView(arrangedSubviews: [label, button])

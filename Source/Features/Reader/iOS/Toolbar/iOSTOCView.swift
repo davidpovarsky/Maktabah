@@ -130,7 +130,7 @@ struct iOSTOCView: View {
                         Text(failure.message)
                     } actions: {
                         if let onRetry {
-                            Button("Retry", action: onRetry)
+                            Button("Retry", systemImage: "arrow.clockwise", action: onRetry)
                                 .accessibilityIdentifier("toc-retry")
                         }
                     }
