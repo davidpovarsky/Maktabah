@@ -1244,3 +1244,9 @@ first compiled and run in the second integration build. Until then they are unpr
   an edit allowance. Use one edit to allow a typo without the broader two-edit expansion of short Hebrew words.
 - Reusing advanced spacing could silently alternate between zero and the bridge maximum. Keep exact at zero,
   preserve explicit lower-level requests and leave the other engines alone. See `OtzariaSearchDistanceTests`.
+
+### Smart quotes in single-book search (2026-12-27)
+
+- Treat keyboard smart quotes like geresh and gershayim in both query and source tokens. Otherwise a pasted
+  abbreviation occupies two positions and can miss a phrase or proximity match. Preserve actual separators and
+  avoid rewriting the source or index. See `SingleBookLexicalTests.typographicQuotesInsideHebrewAbbreviations`.

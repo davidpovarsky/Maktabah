@@ -35,3 +35,16 @@ struct SingleBookLexicalTests {
         #expect(match("ובבית", "בית גדול", mode: .or))
     }
 }
+
+extension SingleBookLexicalTests {
+    @Test func typographicQuotesInsideHebrewAbbreviations() {
+        for quote in ["״", "\"","“","”","„","‘","’","׳","'"] {
+            #expect(match("דרך רמ\(quote)א", "דרך רמ״א", mode: .phrase))
+            #expect(match("רמ״א", "רמ\(quote)א", mode: .contains))
+        }
+        #expect(!match("רמ א", "רמ״א", mode: .phrase))
+        #expect(!match("רמ־א", "רמ״א", mode: .phrase))
+        #expect(match("מַיִם־אוֹר", "מים אור", mode: .phrase))
+        #expect(OtzariaMaayanotBridge.searchWords("אב“גד 12,ABC") == ["אבגד", "12", "abc"])
+    }
+}

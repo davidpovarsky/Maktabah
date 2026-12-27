@@ -402,7 +402,12 @@ extension OtzariaMaayanotBridge {
 
     /// Words without points, accents and the marks inside an abbreviation.
     static func searchWords(_ text: String) -> [String] {
-        let plain = text.unicodeScalars.filter { !$0.isHebrewNikudOrTaamim && !"\"'״׳".unicodeScalars.contains($0) }
+        let plain = text.unicodeScalars.filter { scalar in
+            switch scalar {
+            case "\"", "'", "״", "׳", "“", "”", "„", "‘", "’": false
+            default: !scalar.isHebrewNikudOrTaamim
+            }
+        }
         return String(String.UnicodeScalarView(plain)).lowercased()
             .split { !$0.isLetter && !$0.isNumber }.map(String.init)
     }
