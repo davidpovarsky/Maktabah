@@ -2036,7 +2036,7 @@ extension StudyLayoutNativeBase {
         let id = try activeDocument().session.id
         var stages: [[String: Any]] = []
         try openOriginalMoreMenu(); tap(try requireControl("reader-study-layout-menu"))
-        stages.append(try requireStudySpeech("layout-menu", expected: ["ספר", "מקראות גדולות", "צורת הדף", "מקביל"]))
+        stages.append(try requireStudySpeech("layout-menu", expected: ["ספר", "מפרשים מתחת לטקסט", "צורת הדף", "מקביל"]))
         tap(try requireControl("reader-study-layout-integrated"))
         try requireControl("reader-study-surface-integrated"); try selectCommentary(fixture)
         try focus(fixture.first, scenario: fixture); try requireCommentary(fixture.first)

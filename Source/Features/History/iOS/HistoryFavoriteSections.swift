@@ -74,6 +74,41 @@ struct FavoritesSection: View {
     }
 }
 
+// MARK: - CommentaryBookmarksSection
+
+/// Commentaries marked in the study layout. A tap opens the commentary at its place.
+struct CommentaryBookmarksSection: View {
+    let bookmarks: [LibraryStudyBookmarks.Bookmark]
+    let onOpen: (LibraryStudyBookmarks.Bookmark) -> Void
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        let text = StudyWorkspaceText(locale: locale)
+        Section(header: Text(text("Bookmarks", "סימניות")).modifier(PinnedHeadingBackground())) {
+            ForEach(bookmarks) { bookmark in
+                Button { onOpen(bookmark) } label: {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(bookmark.title).font(.headline)
+                        if !bookmark.excerpt.isEmpty {
+                            Text(bookmark.excerpt).font(.subheadline).foregroundStyle(.secondary).lineLimit(2)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .swipeActions {
+                    Button(text("Remove Bookmark", "הסרת הסימנייה"), icon: .delete, role: .destructive) {
+                        LibraryStudyBookmarks.shared.remove(bookmark)
+                    }
+                }
+                .listRowBackground(Color.clear)
+                .accessibilityIdentifier("commentary-bookmark-\(bookmark.id)")
+            }
+        }
+    }
+}
+
 // MARK: - Sidebar Book Row
 
 /// Compact row retained for the iPad sidebar, where opening a book must also
