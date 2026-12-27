@@ -246,7 +246,7 @@ struct iOSReaderView: View {
             // Marks made on another edition whose words are not on this page: kept, and listed with the notes.
             if !viewModel.unplacedAnnotations.isEmpty {
                 Section {
-                    Button { showingBookAnnotations = true } label: {
+                    Button { DispatchQueue.main.async { showingBookAnnotations = true } } label: {
                         Label(String(localized: "Marks from another edition: \(viewModel.unplacedAnnotations.count)"),
                               icon: .highlight)
                     }
