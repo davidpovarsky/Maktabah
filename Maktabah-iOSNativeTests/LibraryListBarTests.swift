@@ -36,7 +36,9 @@ final class LibraryListBarTests: XCTestCase {
             }
         }
         func makeUIViewController(context: Context) -> Controller { Controller() }
-        func updateUIViewController(_ controller: Controller, context: Context) {}
+        func updateUIViewController(_ controller: Controller, context: Context) {
+            controller.leaveRoom(forRowAbove: context.environment.heightOfRowAboveList)
+        }
     }
 
     private struct Marker: UIViewRepresentable {
@@ -72,6 +74,42 @@ final class LibraryListBarTests: XCTestCase {
         }
         try await Task.sleep(for: .milliseconds(500))
         XCTAssertLessThan(bar.frame.height, atRest - 20, "the large title stayed over the rows")
+    }
+
+    /// The row that names a place ("not found" too) lay over the only book a search had found.
+    func testTheRowAboveTheListDoesNotCoverTheFirstBook() async throws {
+        final class Typed: ObservableObject { @Published var rowHeight: CGFloat = 0 }
+        struct Page: View {
+            @ObservedObject var typed: Typed
+            var body: some View {
+                NavigationStack {
+                    Rows().ignoresSafeArea()
+                        .rowAboveUIKitList { Color.red.frame(height: typed.rowHeight) }
+                        .navigationTitle("Library")
+                        .navigationBarTitleDisplayMode(.inline)
+                }
+            }
+        }
+        let typed = Typed()
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.frame = CGRect(x: 0, y: 0, width: 390, height: 700)
+        window.rootViewController = UIHostingController(rootView: Page(typed: typed))
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        try await Task.sleep(for: .seconds(1))
+        let list = try XCTUnwrap(views(UICollectionView.self, in: window).first)
+        func firstRowTop() throws -> CGFloat {
+            let cell = try XCTUnwrap(list.cellForItem(at: IndexPath(item: 0, section: 0)))
+            return cell.convert(cell.bounds, to: window).minY
+        }
+        let before = try firstRowTop()
+        typed.rowHeight = 76
+        try await Task.sleep(for: .seconds(1))
+        XCTAssertEqual(try firstRowTop(), before + 76, accuracy: 1)
+        typed.rowHeight = 0
+        try await Task.sleep(for: .seconds(1))
+        XCTAssertEqual(try firstRowTop(), before, accuracy: 1)
     }
 
     /// Notes and History opened with the small title and showed the large one only after a pull (builds 13 to 17).

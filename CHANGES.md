@@ -43,6 +43,10 @@ Open, all older than this fix and accepted for this version (found by reading th
 - **Downloads after a switch.** Ending an embedded download in Swift does not stop its JavaScript side, which may go on writing (`SefariaJSRPCBridge.swift:413-418`, `596-601`, `635-644`).
 - **Calls from a replaced host.** A late call can still invalidate the current page's surface token, although readiness is protected (`ChavrusaSefariaBridgeModule.swift:82-92`, `161-171`).
 
+## Library search on iPhone
+
+- **The first book was covered.** Typing two words or more shows a row about a place above the list. The list is a UIKit view under the bars and got no room for it, so "no such place" covered the first book found, sometimes the only one. `rowAboveUIKitList` now hands the row's height to the list. Do not return the row to `safeAreaInset`. Guarded by `LibraryListBarTests.testTheRowAboveTheListDoesNotCoverTheFirstBook`.
+
 ## Icons in every menu (2026-12-27)
 
 - **Before:** many menus, settings rows and search options were words only, beside others that had icons.

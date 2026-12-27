@@ -66,6 +66,7 @@ struct LibraryViewControllerWrapper: UIViewControllerRepresentable {
 
     func updateUIViewController(_ uiViewController: iOSLibraryViewController, context: Context) {
         uiViewController.viewModel = context.coordinator.viewModel
+        uiViewController.leaveRoom(forRowAbove: context.environment.heightOfRowAboveList)
         uiViewController.onDeleteBook = onDeleteSingleBook
         uiViewController.onDownloadBook = onDownloadSingleBook
         uiViewController.onShowBookInfo = onShowBookInfo
@@ -119,5 +120,39 @@ struct LibraryViewControllerWrapper: UIViewControllerRepresentable {
             self.navigationManager = navigationManager
             self.viewModel = viewModel
         }
+    }
+}
+
+extension EnvironmentValues {
+    /// The height of the row drawn over the top of a UIKit list.
+    @Entry var heightOfRowAboveList: CGFloat = 0
+}
+
+extension View {
+    /// A row above a list that is a UIKit view and reaches under the bars. Such a list does not take part in
+    /// SwiftUI's `safeAreaInset`, so the row covered the list's first rows; here its height goes to the list.
+    func rowAboveUIKitList(@ViewBuilder _ row: () -> some View) -> some View {
+        modifier(RowAboveUIKitList(row: row()))
+    }
+}
+
+private struct RowAboveUIKitList<Row: View>: ViewModifier {
+    let row: Row
+    @State private var height: CGFloat = 0
+
+    func body(content: Content) -> some View {
+        content
+            .environment(\.heightOfRowAboveList, height)
+            .overlay(alignment: .top) {
+                VStack(spacing: 0) { row }
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+            }
+    }
+}
+
+extension UIViewController {
+    func leaveRoom(forRowAbove height: CGFloat) {
+        guard additionalSafeAreaInsets.top != height else { return }
+        additionalSafeAreaInsets.top = height
     }
 }
