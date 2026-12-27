@@ -1086,6 +1086,18 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Why** Book numbers change between library versions. iTorah resolves a title and may correct the place at equal time.
   While both are on, iCloud must be later. Keep the local place for unchanged plain quotes and verify an iCloud
   quote in this library before sending a title. Moving only the place never starts a round trip.
+- **Reader quotes** Study segments count ranges in a single line. Reader ranges span newline-joined plain lines.
+  Without section boundaries, verify the quote within at most 64 lines starting at that book's content ID.
+  Only a verified book number may become an iTorah title. Tags use the repository's trimming and case comparison.
+- **Deletions** With iCloud alone, protect the unsent delete but allow a same-time reviewed restore after delivery.
+  The deletion covers the version the deleter saw, through its last millisecond. A later unseen pending edit can
+  survive an actual deletion of the older cloud version. When both run, a stale cloud copy may need another
+  version-checked delete. The account's timestamped deletions and its incoming save fence stay independent.
+- **Rich notes** A current account deletion removes the row, preserving the ledger body. Older cloud envelopes
+  do not start new reviews. Same-text account changes can rebind colour, type and tags after a source check.
+  A known limit remains. A change to the text or quoted context of a rich note through iTorah is ignored.
+- **Retries** Isolate refused or stale records. Stop the run for fetch, account, ownership or network failures
+  and uncertain writes. Splitting an offline batch into one request per note overloads the device.
 - **Rejected** The 2026-12-24 pilot used one channel at a time because deletions came back through the other.
   Sharing a queue still lets an acknowledgement erase the other channel's work. Guessing an ambiguous place remains unsafe.
 - **Turning it off** Cancel and await the old account run before signing out. Keep iCloud running with its own queue

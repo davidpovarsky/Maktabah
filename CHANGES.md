@@ -7,6 +7,21 @@
 - **Why:** David chose to keep the kit private and make this one exception. Other people cannot build the app from the public code alone.
 - **Do not break:** add no other private repository without David's decision. `Scripts/CI/check_source_hygiene.py` holds the list.
 
+## Concurrent notes sync review (2026-12-27)
+
+- **Before** an account change could never delete or retag a rich note. A section quote could wait forever.
+  A failed batch could issue one request per note while offline. A queued deletion could lose to an old echo.
+- **Now** keep the immutable body when deleting the row. Rebind same-text colour, type and tag edits to the original
+  body after verifying the prior source. Text edits from the plain account still cannot rewrite a rich body.
+  Check ordinary quotes within the reader section, isolate only record failures and compare normalized tags.
+- **Why** a CloudKit-only deletion covers the last version the learner saw. Remember the observed version underneath
+  a pending edit. An unseen later edit survives, and an offline copy older than a delivered deletion is removed again.
+- **Upstream connections** `AppConfig.swift` owns the startup alert. Keep queue configuration outside the database
+  error path and excluded in extensions. `AnnotationRepository.swift` passes its active repository into the import hook
+  for the original tag comparison and replacement. Check both hooks after a merge.
+- **Do not break** the two-channel deletion fence, iCloud-only reviewed restores, rich source bytes or the exact ACK.
+  Run `Tests/HQ/notes-sync` including the seeded four-device cases and `test_app_config.py`.
+
 ## Notes through iCloud and the iTorah account together (2026-12-27)
 
 - **Before** one switch silenced the other channel. Sharing a queue lost acknowledgements and let deleted notes return.

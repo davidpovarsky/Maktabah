@@ -1083,8 +1083,9 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
         for ann in annotationsToSave {
             guard let ckId = ann.ckRecordId else { continue }
             let existing = existingAnnotations[ckId]
-            // Only a committed change can be forwarded to the other channel.
-            let result = try AnnotationSyncQueue(db: _db).save(ann, existing: existing, fromAccount: fromAccount, rich: rich) {
+            // Use this repository’s tag normalization for forwarding and rich metadata.
+            let result = try AnnotationSyncQueue(db: _db).save(ann, existing: existing, repository: self,
+                fromAccount: fromAccount, rich: rich) {
                 try processCloudKitSave(db: _db, ann: $0, existing: existing)
             }
             if let added = result.added {

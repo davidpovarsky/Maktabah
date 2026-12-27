@@ -82,7 +82,7 @@ private final class SQLiteDevice: NotesSyncStore {
         }
         for id in repository.fetchPendingSync(operation: "delete") {
             guard let item = try outbox.cloudDelete(id) else { continue }
-            if let remote = cloud.notes[id], item.protectsRemote(remote, rich: false) {
+            if let remote = cloud.notes[id], item.protectsRemote(remote) {
                 try receive(id, remote)
                 continue
             }
@@ -340,34 +340,166 @@ final class BothChannelsTests: XCTestCase {
         guard case .deleted = server.records[recordName]?.record.content else { return XCTFail("missed deletion") }
     }
 
-    func testRichHeadSurvivesRepeatedAccountChangesAndCloudACKStillWorks() throws {
-        let d = try SQLiteDevice()
-        let uuid = UUID(), id = uuid.uuidString
-        var rich = makeNote(note: "preview")
-        rich.ckRecordId = id
-        try d.write(rich, at: 100)
-        let ledger = AnnotationExchangeLedger(database: d.db, digest: AnnotationExchangePlatformDigest())
-        try ledger.installSchema()
-        let source = try ledger.captureSource(annotationUUID: uuid)
-        let payload = try TorahAnnotationEnvelopeCodec.encode(.init(namespace: AnnotationLocalEditorPersistence.namespace,
-            annotationUUID: uuid, originatingApp: "otzaria", source: source.metadata,
-            richBody: .init(format: "org.otzaria.fixture.blocks", formatVersion: 1, bytes: Data([0, 255, 1])),
-            textPreview: "preview", editorRevision: "1", title: "title", deletionState: .active))
-        _ = try ledger.commitLocal(mutationID: UUID(), payload: payload, expectedSource: source, expectedRevision: 0)
-        rich.note = "replacement"
-        rich.lastModified = 200
-        for _ in 0 ..< 4 {
+    func testRichMetadataRebindsAndDeletionRetainsBody() throws {
+        for cloud in [false, true] {
+            let d = try SQLiteDevice(cloud: cloud)
+            let uuid = UUID(), id = uuid.uuidString
+            var rich = makeNote(note: "preview")
+            rich.ckRecordId = id
+            try d.write(rich, at: 100)
+            let ledger = AnnotationExchangeLedger(database: d.db, digest: AnnotationExchangePlatformDigest())
+            try ledger.installSchema()
+            let source = try ledger.captureSource(annotationUUID: uuid)
+            let payload = try TorahAnnotationEnvelopeCodec.encode(.init(namespace: AnnotationLocalEditorPersistence.namespace,
+                annotationUUID: uuid, originatingApp: "otzaria", source: source.metadata,
+                richBody: .init(format: "org.otzaria.fixture.blocks", formatVersion: 1, bytes: Data([0, 255, 1])),
+                textPreview: "preview", editorRevision: "1", title: "title", deletionState: .active))
+            _ = try ledger.commitLocal(mutationID: UUID(), payload: payload, expectedSource: source, expectedRevision: 0)
+            let owner = try d.envelopes
+            let initial = try owner.captureUploads([XCTUnwrap(d.note(id))], trackPending: false)
+            let old = try XCTUnwrap(initial.items.first?.value)
+            _ = try owner.acknowledge(initial, account: d.lifetime, destination: d.destination)
+            rich.note = "replacement"
+            rich.lastModified = 200
+            for _ in 0 ..< 4 { try d.apply(saves: [rich], deletes: [:]) }
+            XCTAssertEqual(try d.note(id)?.note, "preview")
+            XCTAssertEqual(try ledger.captureSource(annotationUUID: uuid), source)
+            XCTAssertTrue(d.repository.fetchPendingSync(operation: "upload").isEmpty)
+
+            rich.note = "preview"
+            rich.colorHex = "#0000FF"
+            rich.type = .underline
+            rich.tags = ["blue"]
+            rich.bkId = 70
             try d.apply(saves: [rich], deletes: [:])
-            try d.apply(saves: [], deletes: [id: 300000])
+            let changed = try XCTUnwrap(d.note(id))
+            XCTAssertEqual(changed.bkId, 7)
+            XCTAssertEqual(changed.colorHex, rich.colorHex)
+            XCTAssertEqual(changed.type, rich.type)
+            XCTAssertEqual(changed.tags, rich.tags)
+            XCTAssertEqual(d.repository.fetchPendingSync(operation: "upload"), [id])
+            XCTAssertEqual(changed.lastModified, 200)
+            let batch = try owner.captureUploads([changed], trackPending: false)
+            let body = try XCTUnwrap(batch.items.first?.value.envelope?.payload)
+            guard case .supported(let document, _) = try TorahAnnotationEnvelopeCodec.decode(body) else { return XCTFail() }
+            XCTAssertEqual(document.richBody?.bytes, Data([0, 255, 1]))
+            let previous = AnnotationCloudIncoming(annotation: old.annotation, envelope: try XCTUnwrap(old.envelope), changeTag: "old")
+            XCTAssertTrue(try owner.authorizeUpload(batch.items[0].value, remote: .rich(previous),
+                destination: d.destination, account: d.lifetime))
+            _ = try owner.acknowledge(batch, account: d.lifetime, destination: d.destination)
+            try d.apply(saves: [], deletes: [id: 199999])
+            XCTAssertNotNil(try d.note(id))
+            try d.apply(saves: [], deletes: [id: 200000])
+            XCTAssertNil(try d.note(id))
+            XCTAssertEqual(try d.outbox.deleted(id), 200000)
+            XCTAssertNotNil(try ledger.currentVersion(namespace: AnnotationLocalEditorPersistence.namespace, annotationUUID: uuid))
+            let item = try XCTUnwrap(d.outbox.cloudDelete(id))
+            XCTAssertFalse(item.protectsRemote(old.annotation))
+            rich.lastModified = 201
+            XCTAssertTrue(item.protectsRemote(rich))
+            if cloud {
+                for revision in 0...3 {
+                    let incoming = AnnotationCloudIncoming(annotation: old.annotation, envelope: try XCTUnwrap(old.envelope),
+                        changeTag: String(revision))
+                    _ = try owner.importChanges(annotations: [old.annotation], incoming: [id: incoming], deletions: [],
+                        account: d.lifetime, destination: d.destination, repository: d.repository)
+                    if revision == 1 { try d.outbox.acknowledgeCloudDelete(id, item) }
+                }
+                XCTAssertNil(try d.note(id))
+                XCTAssertTrue(try owner.reviews(destination: d.destination).isEmpty)
+                let saves = try d.db.fetch(query: "SELECT COUNT(*) FROM otzaria_annotation_cloud_import_receipts WHERE operation='save'") { $0.int(at: 0) }
+                XCTAssertEqual(saves, [0])
+            }
         }
-        XCTAssertEqual(try d.note(id)?.note, "preview")
-        XCTAssertEqual(try ledger.captureSource(annotationUUID: uuid), source)
-        let owner = try d.envelopes
-        XCTAssertTrue(try owner.reviews(destination: d.destination).isEmpty)
-        let batch = try owner.captureUploads([XCTUnwrap(d.note(id))], trackPending: false)
-        XCTAssertEqual(batch.items.first?.value.envelope?.payload, payload)
-        _ = try owner.acknowledge(batch, account: d.lifetime, destination: d.destination)
+    }
+
+    func testSectionQuoteOnThirdLineStaysWithinItsBook() async throws {
+        let section = ["opening", "second", "third line"]
+        let library = makeLibrary([7: ("right", section), 8: ("wrong", ["opening", "second", "unrelated"])])
+        var note = makeNote(line: 0, words: "third")
+        note.rangeDiacritics = (section.joined(separator: "\n") as NSString).range(of: note.context)
+        note.range = note.rangeDiacritics
+        let resolver = AnnotationBookResolver(library: library)
+        XCTAssertFalse(resolver.confirmsPlace(note))
+        note.ckRecordId = UUID().uuidString
+        let d = try SQLiteDevice(library), server = MemoryServer()
+        try d.receive(note.ckRecordId!, note)
+        note.ckRecordId = UUID().uuidString
+        note.bkId = 8
+        try d.receive(note.ckRecordId!, note)
+        try await d.sync(server)
+        XCTAssertEqual(server.pushed, 1)
+        XCTAssertEqual(Array(try d.queue(.upload).keys), [note.ckRecordId!])
+    }
+
+    func testCloudOnlyCanReceiveSameTimeKeepLocal() throws {
+        let d = try SQLiteDevice(account: nil)
+        try d.receive(recordName, makeNote())
+        try d.receive(recordName, nil)
+        try d.receive(recordName, makeNote())
+        XCTAssertNotNil(try d.note())
+    }
+
+    func testUpgradeRetainsPendingWorkAndInstallsVersionedCloudOnlyDelete() throws {
+        let d = try SQLiteDevice(account: nil)
+        try d.write(makeNote(), at: 100)
+        try d.db.execute(query: "ALTER TABLE note_cloud_copy DROP COLUMN observed")
+        try d.reopen()
+        XCTAssertTrue(d.db.tableColumns(tableName: "note_cloud_copy").contains("observed"))
+        XCTAssertEqual(d.repository.fetchPendingSync(operation: "upload"), [recordName])
+        _ = try d.repository.deleteAnnotationRow(id: XCTUnwrap(d.note()?.id))
+        XCTAssertEqual(try d.outbox.cloudDelete(recordName)?.modified, 100999)
+        let cloud = Cloud()
+        var unseen = makeNote(note: "unseen")
+        unseen.lastModified = 101
+        cloud.notes[recordName] = unseen
+        try d.sync(cloud)
+        XCTAssertEqual(try d.note()?.note, "unseen")
+        XCTAssertNil(try d.outbox.cloudDelete(recordName))
+    }
+
+    func testCloudOnlyOwnEchoBeforeDeleteAndKeepAfterDelivery() throws {
+        let device = try SQLiteDevice(account: nil), cloud = Cloud()
+        try device.write(makeNote(), at: 100)
+        try device.sync(cloud)
+        let old = try XCTUnwrap(cloud.notes[recordName])
+        _ = try device.repository.deleteAnnotationRow(id: XCTUnwrap(device.note()?.id))
+        try device.sync(cloud)
+        XCTAssertNil(cloud.notes[recordName])
+        XCTAssertNil(try device.note())
+        cloud.send(recordName, old)
+        try device.sync(cloud)
+        XCTAssertNotNil(try device.note())
+    }
+
+    func testStaleCloudRecreationIsRemovedAgainButNewerEditWins() throws {
+        let d = try SQLiteDevice(), cloud = Cloud()
+        try d.apply(saves: [], deletes: [recordName: 100999])
+        try d.sync(cloud)
+        cloud.send(recordName, makeNote())
+        try d.sync(cloud)
+        XCTAssertNil(cloud.notes[recordName])
+        var later = makeNote(note: "later")
+        later.lastModified = 101
+        cloud.send(recordName, later)
+        try d.sync(cloud)
+        XCTAssertEqual(try d.note()?.note, "later")
+    }
+
+    func testNormalizedTagsDoNotStartAnotherTrip() throws {
+        let d = try SQLiteDevice()
+        var note = makeNote()
+        note.tags = ["Tag"]
+        try d.receive(recordName, note)
+        try d.acknowledge(d.queue(.upload))
+        note.tags = [" TAG ", "tag", ""]
+        note.lastModified = 101
+        try d.apply(saves: [note], deletes: [:])
         XCTAssertTrue(d.repository.fetchPendingSync(operation: "upload").isEmpty)
+        note.lastModified = 102
+        note.tags = ["  tAg"]
+        try d.receive(recordName, note)
+        XCTAssertTrue(try d.queue(.upload).isEmpty)
     }
 
     func testCloudDeletionDistinguishesCopiesFromEdits() throws {
@@ -390,6 +522,10 @@ final class BothChannelsTests: XCTestCase {
             XCTAssertEqual(try device.note()?.note, "unsent")
             XCTAssertEqual(try device.envelopes.reviews(destination: device.destination).count, 1)
             XCTAssertEqual(device.repository.fetchPendingSync(operation: "upload"), [recordName])
+            try device.reopen()
+            let cloud = Cloud()
+            try device.sync(cloud)
+            XCTAssertEqual(cloud.notes[recordName]?.note, "unsent")
         }
     }
 
@@ -418,5 +554,112 @@ final class BothChannelsTests: XCTestCase {
         XCTAssertEqual(try d.outbox.deleted("pending"), 1)
         XCTAssertNil(try d.outbox.deleted("2"))
         XCTAssertEqual(try d.outbox.deleted("10002"), 10002)
+    }
+
+    func testUploadRecoveryOnlyIsolatesIndividualNotes() {
+        typealias Recovery = AnnotationCloudUploadRecovery
+        let global: [any Error] = [URLError(.notConnectedToInternet), CancellationError(),
+            AnnotationCloudEnvelopeError.unavailableOwner, AnnotationLocalEditorCloudDeferral.accountUnavailable,
+            AnnotationLocalEditorCloudDeferral.accountChanged, AnnotationLocalEditorCloudDeferral.ownerRetired,
+            AnnotationLocalEditorCloudDeferral.remoteFailure, AnnotationLocalEditorCloudDeferral.permissionLost]
+        for error in global {
+            XCTAssertEqual(Recovery.decide(error, count: 32, attempted: false), .stop)
+            XCTAssertEqual(Recovery.decide(error, count: 1, attempted: false), .stop)
+        }
+        let local: [any Error] = [AnnotationCloudEnvelopeError.stalePending, AnnotationCloudEnvelopeError.staleSource,
+            AnnotationLocalEditorCloudDeferral.invalidRecord, AnnotationLocalEditorCloudDeferral.sourceChanged]
+        for error in local {
+            XCTAssertEqual(Recovery.decide(error, count: 32, attempted: false), .split)
+            XCTAssertEqual(Recovery.decide(error, count: 1, attempted: false), .skip)
+            XCTAssertEqual(Recovery.decide(error, count: 32, attempted: true), .stop)
+        }
+    }
+
+    func testSeededConvergence() async throws {
+        struct Seed: RandomNumberGenerator {
+            var state: UInt64 = 0x1227_ABCD
+            mutating func next() -> UInt64 {
+                state = state &* 6364136223846793005 &+ 1442695040888963407
+                return state
+            }
+        }
+        var rng = Seed()
+        var unseenSurvivors = 0
+        let devices = try [SQLiteDevice(), SQLiteDevice(second), SQLiteDevice(account: nil), SQLiteDevice(cloud: false)]
+        let cloud = Cloud(), server = MemoryServer()
+        // One randomized ordering visits each of the six independent device/channel connections.
+        func step(_ link: Int) async throws {
+            if link < 3 { try devices[link].sync(cloud) }
+            else { try await devices[link == 5 ? 3 : link - 3].sync(server) }
+        }
+        for scenario in 0 ..< 220 {
+            let id = try XCTUnwrap(LibraryStudyAnnotationScope(digest: String(format: "%064x", scenario + 1))).recordID
+            var time: Int64 = 100
+            var trace = [String]()
+            var expected: Annotation?
+            var deletedVersion: Int64?
+            func edit(_ index: Int) throws {
+                time += 1
+                var note = makeNote(note: "edit-\(time)")
+                note.ckRecordId = id
+                note.lastModified = time
+                note.tags = ["step-\(time)"]
+                let resolver = AnnotationBookResolver(library: devices[index].library)
+                try devices[index].write(XCTUnwrap(resolver.resolve(note, bookTitle: "ברכות")), at: time)
+                expected = note
+                trace.append("e\(index).\(time)")
+            }
+            try edit(Int.random(in: 0..<4, using: &rng))
+            for _ in 0..<3 {
+                for link in (0..<6).shuffled(using: &rng) { try await step(link) }
+            }
+            let operations = Int.random(in: 2...5, using: &rng)
+            let deletion = Int.random(in: 0...operations, using: &rng)
+            for operation in 0..<operations {
+                let index = Int.random(in: 0..<4, using: &rng)
+                let device = devices[index]
+                if operation == deletion, let old = try device.note(id) {
+                    _ = try device.repository.deleteAnnotationRow(id: XCTUnwrap(old.id))
+                    let cutoff = try XCTUnwrap(device.outbox.deleted(id)) / 1000
+                    deletedVersion = cutoff
+                    time = max(time, cutoff)
+                    // iCloud has no deletion clock. Only an unseen newer edit can survive on this route.
+                    if index != 2 || old.lastModified == expected?.lastModified { expected = nil }
+                    else if operation == operations - 1 { unseenSurvivors += 1 }
+                    trace.append("d\(index).\(old.lastModified!)")
+                } else { try edit(index) }
+                if Bool.random(using: &rng) { try device.reopen() }
+                for link in (0..<6).shuffled(using: &rng).prefix(Int.random(in: 0...5, using: &rng)) {
+                    try await step(link)
+                    trace.append("s\(link)")
+                }
+            }
+            var quiet = 0
+            for _ in 0..<9 {
+                let traffic = cloud.events.count + server.pushed
+                for link in (0..<6).shuffled(using: &rng) {
+                    try await step(link)
+                    trace.append(String(link))
+                }
+                quiet = traffic == cloud.events.count + server.pushed ? quiet + 1 : 0
+                if quiet == 2 { break }
+            }
+            var notes = try devices.map { try $0.note(id) }
+            notes.append(cloud.notes[id])
+            guard let account = server.records[id]?.record else { return XCTFail("missing account record") }
+            switch account.content {
+            case .deleted: notes.append(nil)
+            case .written(let note, _): notes.append(note)
+            }
+            let summary = "scenario \(scenario) \(trace.joined(separator: " ")) expected \(expected?.note ?? "-") got \(notes.map { $0?.note ?? "-" })"
+            guard quiet == 2, notes.allSatisfy({ note in
+                guard let note, let expected else { return note == nil && expected == nil }
+                return note.note == expected.note && note.lastModified == expected.lastModified
+                    && note.tags == expected.tags && note.context == expected.context
+                    && note.type == expected.type && note.colorHex == expected.colorHex
+                    && (note.lastModified ?? 0) > (deletedVersion ?? 0)
+            }) else { XCTFail(summary); continue }
+        }
+        XCTAssertGreaterThan(unseenSurvivors, 0)
     }
 }

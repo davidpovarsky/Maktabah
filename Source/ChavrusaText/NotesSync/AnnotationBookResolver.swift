@@ -31,7 +31,14 @@ final class AnnotationBookResolver {
     }
 
     func confirmsPlace(_ annotation: Annotation) -> Bool {
-        !Self.isInLibraryFile(annotation) || matches(annotation, library.line(annotation.bkId, annotation.contentId))
+        guard Self.isInLibraryFile(annotation) else { return true }
+        if matches(annotation, library.line(annotation.bkId, annotation.contentId)) { return true }
+        guard annotation.ckRecordId?.hasPrefix("study.segment.v1.") != true, !annotation.context.isEmpty else { return false }
+        // Reading units join plain lines with newlines. This library has no unit boundary, so limit the proof to nearby lines.
+        let rows = lines(of: annotation.bkId)
+        guard let start = rows.firstIndex(where: { $0.index == annotation.contentId }) else { return false }
+        let text = rows[start...].prefix(64).map(\.text).joined(separator: "\n")
+        return matches(annotation, text) || text.contains(annotation.context)
     }
 
     /// The same note in the place it has in this library, or nil when the place is not certain.

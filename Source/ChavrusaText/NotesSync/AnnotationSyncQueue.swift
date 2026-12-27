@@ -7,10 +7,9 @@ struct AnnotationSyncQueue {
     struct CloudDelete: Equatable, Sendable {
         let change: Int64
         let modified: Int64
-        let forwarded: Bool
 
-        func protectsRemote(_ note: Annotation, rich: Bool) -> Bool {
-            (note.lastModified ?? 0) > modified / 1000 || (rich && forwarded)
+        func protectsRemote(_ note: Annotation) -> Bool {
+            (note.lastModified ?? 0) > modified / 1000
         }
     }
 
@@ -25,8 +24,13 @@ struct AnnotationSyncQueue {
                 "CREATE TABLE IF NOT EXISTS itorah_pending (change INTEGER PRIMARY KEY AUTOINCREMENT, record TEXT UNIQUE NOT NULL, operation TEXT NOT NULL, modified INTEGER NOT NULL)",
                 "CREATE TABLE IF NOT EXISTS note_deletions (record TEXT PRIMARY KEY, modified INTEGER NOT NULL, forwarded INTEGER NOT NULL, deferred INTEGER NOT NULL DEFAULT 0)",
                 "CREATE INDEX IF NOT EXISTS note_deleted_time ON note_deletions(modified)",
-                "CREATE TABLE IF NOT EXISTS note_cloud_copy (record TEXT PRIMARY KEY, verify INTEGER NOT NULL, dirty INTEGER NOT NULL)",
+                "CREATE TABLE IF NOT EXISTS note_cloud_copy (record TEXT PRIMARY KEY, verify INTEGER NOT NULL, dirty INTEGER NOT NULL, observed INTEGER)",
             ] { try db.execute(query: sql) }
+
+            if !db.tableColumns(tableName: "note_cloud_copy").contains("observed") {
+                try db.execute(query: "ALTER TABLE note_cloud_copy ADD COLUMN observed INTEGER")
+                try db.execute(query: "DROP TRIGGER IF EXISTS note_local_delete")
+            }
 
             // Extensions use a different defaults domain. SQLite serializes this flag with every writer.
             for event in ["INSERT", "UPDATE"] {
@@ -42,13 +46,16 @@ struct AnnotationSyncQueue {
                     END
                     """)
             }
+            // A CloudKit-only delete covers the version the deleter saw. The account carries an explicit deletion clock.
             try db.execute(query: """
                 CREATE TRIGGER IF NOT EXISTS note_local_delete AFTER DELETE ON annotations
                 WHEN OLD.ckRecordId IS NOT NULL AND (SELECT importing=0 FROM note_channels)
                 BEGIN
                   DELETE FROM note_cloud_copy WHERE record=OLD.ckRecordId;
                   INSERT OR REPLACE INTO note_deletions VALUES
-                    (OLD.ckRecordId,max(coalesce(OLD.lastModified,0),cast(strftime('%s','now') as integer))*1000+999,0,
+                    (OLD.ckRecordId,max(coalesce(OLD.lastModified,0),
+                       CASE WHEN (SELECT account IS NULL AND cloud=1 FROM note_channels) THEN 0
+                            ELSE cast(strftime('%s','now') as integer) END)*1000+999,0,
                      (SELECT account IS NULL FROM note_channels));
                   INSERT OR REPLACE INTO itorah_pending(record,operation,modified)
                     SELECT record,'delete',modified FROM note_deletions WHERE record=OLD.ckRecordId
@@ -120,7 +127,7 @@ struct AnnotationSyncQueue {
                     try SyncPendingStore(database: db).addPendingSync(ckRecordId: id, operation: "delete")
                 }
                 try db.execute(query: """
-                    INSERT OR IGNORE INTO note_cloud_copy SELECT ckRecordId,0,0 FROM annotations
+                    INSERT OR IGNORE INTO note_cloud_copy SELECT ckRecordId,0,0,NULL FROM annotations
                     WHERE ckRecordId IS NOT NULL AND ckRecordId NOT IN (SELECT ck_record_id FROM sync_pending)
                     """)
                 try db.execute(query: """
@@ -174,6 +181,14 @@ struct AnnotationSyncQueue {
             """, parameters: [id, time, forwarded ? 1 : 0])
     }
 
+    // Only an actual deletion event can fence the last CloudKit version beneath a pending newer edit.
+    func rememberDeletedBase(_ id: String, local: Annotation) throws {
+        guard let observed = try db.fetch(query: "SELECT observed FROM note_cloud_copy WHERE record=? AND observed IS NOT NULL",
+            parameters: [id], mapping: { $0.int64(at: 0) }).first, observed < (local.lastModified ?? 0),
+            (try deleted(id) ?? -1) < observed * 1000 + 999 else { return }
+        try remember(id, time: observed * 1000 + 999, forwarded: false)
+    }
+
     func isCopy(_ id: String) throws -> Bool {
         try db.fetch(query: "SELECT dirty FROM note_cloud_copy WHERE record=?", parameters: [id]) { $0.int(at: 0) == 0 }.first == true
     }
@@ -213,10 +228,10 @@ struct AnnotationSyncQueue {
 
     func cloudDelete(_ id: String) throws -> CloudDelete? {
         try db.fetch(query: """
-            SELECT p.rowid,coalesce(d.modified,p.queued_at*1000+999),d.forwarded FROM sync_pending p
+            SELECT p.rowid,coalesce(d.modified,p.queued_at*1000+999) FROM sync_pending p
             LEFT JOIN note_deletions d ON p.ck_record_id=d.record WHERE p.ck_record_id=? AND operation='delete'
             AND NOT EXISTS (SELECT 1 FROM annotations WHERE ckRecordId=p.ck_record_id)
-            """, parameters: [id]) { CloudDelete(change: $0.int64(at: 0), modified: $0.int64(at: 1), forwarded: $0.int(at: 2) == 1) }.first
+            """, parameters: [id]) { CloudDelete(change: $0.int64(at: 0), modified: $0.int64(at: 1)) }.first
     }
 
     func acknowledgeCloudDelete(_ id: String, _ item: CloudDelete) throws {
@@ -251,7 +266,10 @@ struct AnnotationSyncQueue {
             try db.execute(query: "DELETE FROM itorah_pending WHERE record=?", parameters: [id])
             try db.execute(query: "DELETE FROM sync_pending WHERE ck_record_id=? AND operation='delete'", parameters: [id])
             if contentChanged {
-                try db.execute(query: "INSERT OR REPLACE INTO note_cloud_copy VALUES(?,0,?)", parameters: [id, firstCopy ? 0 : 1])
+                try db.execute(query: """
+                    INSERT INTO note_cloud_copy(record,verify,dirty) VALUES(?,0,?)
+                    ON CONFLICT(record) DO UPDATE SET verify=0,dirty=excluded.dirty
+                    """, parameters: [id, firstCopy ? 0 : 1])
                 try SyncPendingStore(database: db).addPendingSync(ckRecordId: id, operation: "upload")
             } else {
                 try db.execute(query: "UPDATE note_cloud_copy SET verify=0 WHERE record=?", parameters: [id])
@@ -259,14 +277,14 @@ struct AnnotationSyncQueue {
         } else {
             try db.execute(query: "DELETE FROM note_deletions WHERE record=?", parameters: [id])
             try db.execute(query: "DELETE FROM sync_pending WHERE ck_record_id=?", parameters: [id])
-            try db.execute(query: "INSERT OR REPLACE INTO note_cloud_copy VALUES(?,1,0)", parameters: [id])
+            try db.execute(query: "INSERT OR REPLACE INTO note_cloud_copy VALUES(?,1,0,?)", parameters: [id, time / 1000])
             if contentChanged { try enqueue(id, operation: "upload", time: time) }
         }
     }
 
-    static func sameContent(_ a: Annotation, _ b: Annotation) -> Bool {
+    static func sameContent(_ a: Annotation, _ b: Annotation, repository: AnnotationRepository) -> Bool {
         a.context == b.context && a.note == b.note && a.colorHex == b.colorHex && a.type == b.type
-            && Set(a.tags) == Set(b.tags)
+            && repository.tagsEqual(a.tags, b.tags)
     }
 
     static func keepingPlace(_ local: Annotation, content: Annotation) -> Annotation {
@@ -281,14 +299,18 @@ struct AnnotationSyncQueue {
 }
 
 extension AnnotationSyncQueue {
-    func save(_ incoming: Annotation, existing: Annotation?, fromAccount: Bool, rich: Bool,
+    func save(_ incoming: Annotation, existing: Annotation?, repository: AnnotationRepository, fromAccount: Bool, rich: Bool,
               write: (Annotation) throws -> (added: Annotation?, updated: Annotation?)) throws
         -> (added: Annotation?, updated: Annotation?) {
         guard let id = incoming.ckRecordId else { return (nil, nil) }
         let seconds = incoming.lastModified ?? 0
         let deletion = try deleted(id)
         guard seconds >= 0, seconds <= (Int64.max - 999) / 1000 else { return (nil, nil) }
-        if let deletion, deletion >= seconds * 1000 {
+        if let deletion, deletion >= seconds * 1000, try fromAccount || both {
+            // A stale record recreated by an offline iCloud-only peer needs a new version-checked delete.
+            if !fromAccount, existing == nil, try cloudDelete(id) == nil {
+                try SyncPendingStore(database: db).addPendingSync(ckRecordId: id, operation: "delete")
+            }
             // After sign-out, reveal a missed deletion only to an account that still offers that older record.
             if fromAccount, existing == nil {
                 try db.execute(query: """
@@ -300,10 +322,43 @@ extension AnnotationSyncQueue {
             }
             return (nil, nil)
         }
-        let changed = existing.map { !Self.sameContent($0, incoming) } ?? true
+        let changed = existing.map { !Self.sameContent($0, incoming, repository: repository) } ?? true
         var value = incoming
+        #if !MAKTABAH_EXTENSION
+        if fromAccount, try protected(id) {
+            guard let existing, let row = existing.id, seconds >= (existing.lastModified ?? 0), changed,
+                  existing.note == incoming.note, existing.context == incoming.context,
+                  (try? AnnotationExchangeIdentity.resolve(database: db, annotationID: row, originalRecordID: id)) != nil
+            else { return (nil, nil) }
+            // Never replace rich text or its locator with the account projection. Roll back an unsafe rebind alone.
+            value = Self.keepingPlace(existing, content: incoming)
+            value.note = existing.note
+            value.tags = repository.sanitizeTagNames(value.tags)
+            do {
+                try db.transaction {
+                    // Re-encoding even an equivalent locator can change the immutable source bytes.
+                    try imported {
+                        try db.execute(query: "UPDATE annotations SET color=?,type=?,lastModified=? WHERE id=?",
+                            parameters: [value.colorHex, value.type.rawValue, seconds, row])
+                        try repository.replaceTags(value.tags, for: row, database: db)
+                    }
+                    try AnnotationOriginalTagBodyProjection.refresh(database: db, annotationID: row, recordID: id,
+                        digest: AnnotationExchangePlatformDigest(), allowAppearance: true)
+                    try receivedSave(id, time: seconds * 1000, fromAccount: true, contentChanged: true, firstCopy: false)
+                }
+            } catch AnnotationCloudEnvelopeError.staleSource { return (nil, nil) }
+            return (nil, value)
+        }
+        #endif
         if let existing {
             let local = existing.lastModified ?? 0
+            if !fromAccount, seconds <= local {
+                try db.execute(query: """
+                    INSERT INTO note_cloud_copy VALUES(?,0,1,?)
+                    ON CONFLICT(record) DO UPDATE SET observed=excluded.observed
+                    WHERE observed IS NULL OR observed<excluded.observed
+                    """, parameters: [id, seconds])
+            }
             guard seconds >= local else { return (nil, nil) }
             if !fromAccount, try both {
                 if seconds == local, !changed, deletion != nil {
@@ -342,7 +397,7 @@ extension AnnotationSyncQueue {
         var removed = [Annotation](), added = [Annotation](), updated = [Annotation]()
         try db.transaction {
             for (id, time) in deletes {
-                guard try !protected(id), try (deleted(id) ?? -1) < time else { continue }
+                guard try (deleted(id) ?? -1) < time else { continue }
                 let local = try db.fetch(query: "SELECT lastModified FROM annotations WHERE ckRecordId=?", parameters: [id]) {
                     $0.int64(at: 0)
                 }.first
@@ -350,11 +405,7 @@ extension AnnotationSyncQueue {
                 removed += try repository.applyCloudKitDeletions(recordIdsToDelete: [id], database: db, accountTime: time)
                 if local == nil { try receivedDelete(id, time: time, fromAccount: true) }
             }
-            let plain = try saves.filter { note in
-                guard let id = note.ckRecordId else { return false }
-                return try !protected(id)
-            }
-            (added, updated) = try repository.applyCloudKitSaves(annotationsToSave: plain, database: db, fromAccount: true)
+            (added, updated) = try repository.applyCloudKitSaves(annotationsToSave: saves, database: db, fromAccount: true)
             try repository.deleteUnusedTags(database: db)
         }
         return (added, updated, removed)

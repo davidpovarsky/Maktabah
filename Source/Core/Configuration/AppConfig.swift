@@ -728,8 +728,8 @@ enum AppConfig {
             if let annotationsFolder = activeFolder {
                 try AnnotationStore.shared.setup(at: annotationsFolder)
                 #if os(iOS)
-                // Restore the channel state before either sync starts.
-                try NotesSyncAppStore().configure()
+                // The account run can retry without showing a database-open alert.
+                try? NotesSyncAppStore().configure()
                 #endif
             }
         } catch {
