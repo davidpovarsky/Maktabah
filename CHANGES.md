@@ -3,6 +3,14 @@
 Every fix, addition or adjustment, newest first: what it was, what changed, why, and what must not be broken.
 Search this file for an area before changing it. Major choices are in `docs/FORK_DECISIONS.md`.
 
+## 2026-12-27: Navon, HanlinSDK moves from 35d892d06 to 7819819b2
+- **Was:** the side column opened empty, a long draft was lost when the chat was closed and reopened, and some errors were
+  in English or Chinese. On a new installation the first question could freeze the app.
+- **Changed:** the pin only. The reasons and tests of each fix are in the SDK's own `CHANGES.md`.
+- **Seen on screen (64f7a7bea):** column, draft, move in the middle of an answer, photo refusal. **Not yet seen:** the one-line
+  quotation of a low window, the refusals of OpenAI-compatible providers, and the freeze fix.
+- **Keep:** do not go back below 7819819b2, or the freeze returns.
+
 ## 2026-12-27: Navon, the long chats keep the app's colours
 - **Was:** a pale band stood behind the "long chats" button of the chat list, and a long old chat opened on white.
 - **Changed:** both use the app's own background colours (`appBackground`, `appCellBackground`).
