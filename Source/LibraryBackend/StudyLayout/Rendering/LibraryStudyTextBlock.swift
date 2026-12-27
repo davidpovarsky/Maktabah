@@ -16,9 +16,12 @@ struct CorrectionMark: Equatable {
             guard range.location != NSNotFound, range.location >= 0, range.length > 0, NSMaxRange(range) <= text.length else { continue }
             text.addAttributes([.underlineStyle: NSUnderlineStyle([.thick, .patternDot]).rawValue,
                                 .underlineColor: UIColor.header], range: range)
-            if text.attribute(.link, at: range.location, effectiveRange: nil) == nil, let url = URL(string: "\(scheme)://\(mark.id)") {
-                text.addAttribute(.link, value: url, range: range)
+            guard let url = URL(string: "\(scheme)://\(mark.id)") else { continue }
+            var free: [NSRange] = []
+            text.enumerateAttribute(.link, in: range) { link, part, _ in
+                if link == nil { free.append(part) }
             }
+            for part in free { text.addAttribute(.link, value: url, range: part) }
         }
     }
 }

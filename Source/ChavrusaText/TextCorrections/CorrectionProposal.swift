@@ -77,7 +77,7 @@ enum CorrectionEdits {
     static func changes(from original: String, to edited: String) -> [Change] {
         let a = split(original), b = split(edited)
         let whole = original as NSString
-        var found: [Change] = []
+        var held: [(old: Range<Int>, new: Range<Int>)] = []
         for var run in runs(a.map(\.text), b.map(\.text)) {
             // An added word, or changed loose punctuation, needs a neighbouring word to hold on to.
             while !hasWord(a[run.old].map(\.text).joined(separator: " ")), run.old.lowerBound > 0 || run.old.upperBound < a.count {
@@ -89,6 +89,17 @@ enum CorrectionEdits {
                     run.new = run.new.lowerBound..<run.new.upperBound + 1
                 }
             }
+            // Two changes that hold on to the same word are one change.
+            if let last = held.last, run.old.lowerBound < last.old.upperBound {
+                let end = max(run.old.upperBound, last.old.upperBound)
+                held[held.count - 1] = (last.old.lowerBound..<end,
+                                        last.new.lowerBound..<run.new.upperBound + end - run.old.upperBound)
+            } else {
+                held.append(run)
+            }
+        }
+        var found: [Change] = []
+        for run in held {
             guard let first = a[run.old].first, let last = a[run.old].last else { continue }
             var range = NSRange(location: first.range.location, length: NSMaxRange(last.range) - first.range.location)
             var new = b[run.new].map(\.text).joined(separator: " ")
@@ -110,8 +121,6 @@ enum CorrectionEdits {
                     new = (new as NSString).substring(from: newFirst.range.location)
                 }
             }
-            // The neighbour already carries this change.
-            if let previous = found.last, range.location < NSMaxRange(previous.range) { continue }
             found.append(Change(range: range, new: new))
         }
         return found

@@ -41,6 +41,17 @@ final class TextCorrectionTests: XCTestCase {
         XCTAssertEqual(text.attribute(.link, at: 8, effectiveRange: nil) as? URL, note)
     }
 
+    /// A correction of several words may begin before the word that has the note.
+    func testAMarkAroundANoteLeavesTheNotesTap() throws {
+        let text = NSMutableAttributedString(string: "משה קבל תורה מסיני")
+        let note = try XCTUnwrap(URL(string: "annotation://5"))
+        text.addAttribute(.link, value: note, range: NSRange(location: 4, length: 3))
+        let rendered = ArabicRenderResult(sourceText: text.string, attributedString: text, replacementEvents: [], footnoteRanges: [])
+        CorrectionMark.apply([CorrectionMark(id: "abc", range: NSRange(location: 0, length: 12))], to: text, rendered)
+        let links = [0, 5, 9].map { (text.attribute(.link, at: $0, effectiveRange: nil) as? URL)?.scheme }
+        XCTAssertEqual(links, ["correction", "annotation", "correction"])
+    }
+
     /// The server refuses more than two megabytes.
     func testAPhotoOfAPageIsMadeSmallEnoughToSend() throws {
         let format = UIGraphicsImageRendererFormat()

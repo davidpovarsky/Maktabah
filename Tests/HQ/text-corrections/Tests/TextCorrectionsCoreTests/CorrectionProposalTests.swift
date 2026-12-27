@@ -53,6 +53,30 @@ final class CorrectionProposalTests: XCTestCase {
         XCTAssertEqual(expected.kind, .extraWord)
     }
 
+    /// Both additions hold on to the same word, and the second one used to disappear.
+    func testWordsAddedOnBothSidesOfOneWordAreOneProposal() throws {
+        XCTAssertEqual(try one("אחד שנים שלש", "חדש אחד אחר שנים שלש"),
+                       CorrectionProposal(old: "אחד", new: "חדש אחד אחר", before: "", after: "שנים שלש"))
+    }
+
+    func testTakingAllTheProposalsTogetherGivesTheEditedLine() {
+        let pool = ["א", "ב", "ג", "ד,", "-", "ה"]
+        var seed = 7
+        func pick(_ count: Int) -> Int { seed = seed * 48271 % 2_147_483_647; return seed % count }
+        for _ in 0..<2000 {
+            let line = (0...pick(6)).map { _ in pool[pick(6)] }
+            var edited = line.filter { _ in pick(4) > 0 }
+            for _ in 0..<pick(4) { edited.insert(pool[pick(6)], at: pick(edited.count + 1)) }
+            guard line.contains(where: { $0 != "-" }) else { continue }
+            let before = line.joined(separator: " ")
+            var made = before
+            for change in CorrectionEdits.changes(from: before, to: edited.joined(separator: " ")).reversed() {
+                made = (made as NSString).replacingCharacters(in: change.range, with: change.new)
+            }
+            XCTAssertEqual(made.split(separator: " ").map(String.init), edited, before)
+        }
+    }
+
     func testTwoSeparateMistakesAreTwoProposals() {
         XCTAssertEqual(CorrectionEdits.changes(from: "אחד שנים שלש ארבע חמש", to: "אחת שנים שלש ארבעה חמש").map(\.new), ["אחת", "ארבעה"])
     }
