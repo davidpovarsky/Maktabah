@@ -285,13 +285,14 @@ def reserve(store, room, kind, size):
         folders = db.execute("""SELECT sid FROM m_pnm_folders f JOIN m_rooms r ON f.room=r.id
                                WHERE room=? AND r.ended=0 AND r.expires>?""", (room, store.clock())).fetchall()
         reject(folders, 403, "room_ended")
-        # A merge copies parts before checking the final size. Freeze the source set.
-        active = {r[0] for r in db.execute("SELECT kind FROM m_pnm_pending WHERE room=?", (room,))}
-        if kind in ("chunk", "slice", "merge"):
-            reject("merge" not in active and (kind != "merge" or not active.intersection({"chunk","slice"})),
-                   413, "room_storage_limit")
+        # A merge copies parts before checking the final size. Others may keep uploading meanwhile, so it
+        # reserves a copy of every part on disk or on its way, and each part that starts later adds its own.
         if kind == "merge":
             size = sum(storage.folder_bytes(store.room_files / sid / "tmp") for sid, in folders)
+            size += db.execute("""SELECT coalesce(sum(bytes),0) FROM m_pnm_pending
+                                  WHERE room=? AND kind IN ('chunk','slice')""", (room,)).fetchone()[0]
+        elif kind in ("chunk", "slice"):
+            db.execute("UPDATE m_pnm_pending SET bytes=bytes+? WHERE room=? AND kind='merge'", (size + 32768, room))
         if kind in ("pdf", "convert"):
             # The converter wrappers publish at most this much per request, including sidecars.
             size = 96 * storage.MIB

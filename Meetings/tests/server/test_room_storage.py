@@ -48,10 +48,48 @@ class RoomStorage(Fixture):
         with self.store.db() as db:
             self.assertFalse(db.execute("SELECT 1 FROM m_pnm_pending").fetchall())
 
-    def test_many_tiny_files_and_merge_barrier(self):
+    def test_two_people_upload_while_a_file_is_merged(self):
+        self.store.max_site = 10**6
+        def pending(receipt):
+            with self.store.db() as db:
+                return db.execute("SELECT bytes FROM m_pnm_pending WHERE id=?",(receipt,)).fetchone()[0]
+        chunk = self.reserve("chunk",50000)
+        merge = self.reserve("merge",1)
+        self.assertGreaterEqual(pending(merge),pending(chunk))
+        before = pending(merge)
+        late = self.reserve("chunk",60000)
+        self.assertEqual(pending(merge),before+pending(late))
+        for receipt in (chunk,late,merge):pnm.settle(self.store,self.room,receipt)
+        # The copies count too: a part that no longer fits together with them is refused whole.
+        self.store.max_site = 300000
+        merge = self.reserve("merge",1)
+        before = pending(merge)
+        self.denied("room_storage_limit",self.reserve,"chunk",150000)
+        self.assertEqual(pending(merge),before)
+
+    def test_part_removed_while_measuring(self):
+        import os
+        folder = self.path/self.sid/"tmp"/"file"
+        folder.mkdir(parents=True)
+        (folder/"part1").write_bytes(b"x")
+        (self.path/self.sid/"kept").write_bytes(b"x"*9000)
         receipt = self.reserve("chunk",1)
-        self.denied("room_storage_limit",self.reserve,"merge",1)
-        pnm.settle(self.store,self.room,receipt)
+        scan = os.scandir
+        class Listed:
+            """Directory read before the provider deleted its parts."""
+            def __init__(self,path):
+                with scan(path) as entries:self.entries=list(entries)
+                if path==folder:
+                    (folder/"part1").unlink();folder.rmdir()
+            def __enter__(self):return self
+            def __iter__(self):return iter(self.entries)
+            def __exit__(self,*_):pass
+        with patch("os.scandir",Listed):pnm.settle(self.store,self.room,receipt)
+        with self.store.db() as db:
+            self.assertGreaterEqual(db.execute("SELECT bytes FROM m_pnm_folders").fetchone()[0],9000)
+            self.assertFalse(db.execute("SELECT 1 FROM m_pnm_pending").fetchall())
+
+    def test_many_tiny_files_are_charged(self):
         for i in range(60):
             try:receipt = self.reserve("base64",1)
             except APIError as error:

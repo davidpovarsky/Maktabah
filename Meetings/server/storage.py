@@ -75,9 +75,16 @@ def folder_bytes(folder):
     if not stat.S_ISDIR(mode):
         raise OSError("invalid room folder")
     size = 4096
-    with os.scandir(folder) as entries:
+    try:
+        entries = os.scandir(folder)
+    except FileNotFoundError:
+        return 0
+    with entries:
         for entry in entries:
-            info = entry.stat(follow_symlinks=False)
+            try:
+                info = entry.stat(follow_symlinks=False)
+            except FileNotFoundError:
+                continue  # the provider removes parts while another upload is being measured
             if stat.S_ISDIR(info.st_mode):
                 size += folder_bytes(folder / entry.name)
             elif stat.S_ISREG(info.st_mode):
