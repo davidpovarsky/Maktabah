@@ -478,8 +478,9 @@ class Store:
         # Original authority owns code syntax, one-time consumption and identities.
         with self.db() as db:
             if role=="host":
-                # The original allows 16 rooms a day. A room that has ended no longer takes a place.
-                db.execute("DELETE FROM rooms WHERE id IN (SELECT id FROM m_rooms WHERE ended=1 OR expires<=?)",(self.clock(),))
+                # The original allows 16 rooms a day. A room that has ended, or that stayed behind when a backup
+                # was restored, no longer takes a place.
+                db.execute("DELETE FROM rooms WHERE id NOT IN (SELECT id FROM m_rooms WHERE ended=0 AND expires>?)",(self.clock(),))
             if role=="guest" and isinstance(code,str) and authority.CODE.fullmatch(code):
                 row=db.execute("SELECT room FROM codes WHERE hash=?",(authority.digest(code),)).fetchone()
                 if row:

@@ -59,6 +59,8 @@ class MeetingCodeTests(fixtures.Fixture):
         for _ in range(20):
             host = self.make_host()
             self.store.end_room(host["sessionToken"], host["roomID"])
+        with self.store.db() as db:
+            db.executemany("INSERT INTO rooms VALUES(?,?)", [(f"study-before-restore-{i}", self.time) for i in range(16)])
         for _ in range(15):
             self.make_host()
         self.denied("invalid_or_expired_invitation", self.make_host)
