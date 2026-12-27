@@ -106,7 +106,7 @@ def member(p, root, name, relative, role):
         if check.returncode:
             raise ValueError("Missing original member: " + relative)
     types = {".swift":"sourcecode.swift", ".m":"sourcecode.c.objc", ".mm":"sourcecode.cpp.objcpp",
-             ".xcstrings":"text.json.xcstrings", ".json":"text.json", ".ttf":"file", ".otf":"file",
+             ".xcstrings":"text.json.xcstrings", ".json":"text.json", ".ttf":"file", ".otf":"file", ".bundledata":"file",
              ".js":"sourcecode.javascript", ".xcassets":"folder.assetcatalog",
              ".plist":"text.plist.xml", ".xcprivacy":"text.xml"}
     if path.suffix.lower() not in types:

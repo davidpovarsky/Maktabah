@@ -27,6 +27,10 @@ Both Mac apps compiled Sefaria navigation without its routing package. Gate that
 
 Both Mac targets also referenced the iOS Otzaria engine and lacked the shared search colour helper. Include the portable text helpers, keep the native library and Sefaria providers registered, and exclude the unused live action and occurrence code. Keep Mac downloads in `Application Support/Maktabah/SefariaOffline` without migration. The Direct host now includes reader chrome state. Mac tests compile the portable Hanlin dismissal state, check the stored tab mode directly and cover the original download path.
 
+## 2026-12-27 — Extension targets keep the edition tables
+
+The default edition table and the bundled Mishnah were in the four extension targets but not in the generator's manifest, so running the generator would drop them and the extensions would lose the permitted editions. Both are now listed for each target. A resource added to an extension must go into `targets.json` too. Covered by `Scripts/CI/test_system_integration_targets_idempotent.py`.
+
 ## 2026-12-27 — Mac marks across editions and Sefaria companion text
 
 Mac jumps and hidden-vowel highlights could miss the quoted words. Cache placed and unplaced marks per reader and map both ranges from the matched segment. A chosen Sefaria edition now pairs with the first nonempty companion so an empty version cannot hide available text. Keep saved coordinates, ambiguous notes, unlisted works and explicit choices intact. Covered by `MacReaderEditionTests` and `tools/test-sefaria-commentary.sh`.
