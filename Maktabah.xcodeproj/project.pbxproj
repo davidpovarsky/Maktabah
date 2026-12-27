@@ -21,6 +21,8 @@
 		95AC139B33AD4C11A14A5557 /* MaayanotSearchSnippetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000022 /* MaayanotSearchSnippetFormatter.swift */; };
 		DA1A20261221000000000002 /* MaayanotDiagnosticsReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1A20261221000000000001 /* MaayanotDiagnosticsReport.swift */; };
 		DA1A20261225000000000002 /* MaayanotOpening.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1A20261225000000000001 /* MaayanotOpening.swift */; };
+		DA1A2026122700DF00000002 /* MaayanotPDFLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1A2026122700DF00000001 /* MaayanotPDFLibrary.swift */; };
+		DA1A2026122700DF00000005 /* TorahPDFKit in Frameworks */ = {isa = PBXBuildFile; productRef = DA1A2026122700DF00000004 /* TorahPDFKit */; };
 		DA1A20261221000000000005 /* iTorahDiagnosticsKit in Frameworks */ = {isa = PBXBuildFile; productRef = DA1A20261221000000000004 /* iTorahDiagnosticsKit */; };
 		F5B7AD9BDB9271AFAEECC004 /* Names.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 06D1264C7AD26F7B3D61F9FB /* Names.xcstrings */; };
 		F5B7AD9BDB9271AFAEECC003 /* MaayanotName.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06D1264C7AD26F7B3D61F9FA /* MaayanotName.swift */; };
@@ -5756,6 +5758,7 @@
 		DA1A20261222000000000001 /* Credits.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = Credits.xcstrings; path = Source/ChavrusaText/Support/Credits.xcstrings; sourceTree = SOURCE_ROOT; };
 		DA1A20261221000000000001 /* MaayanotDiagnosticsReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MaayanotDiagnosticsReport.swift; path = Source/ChavrusaText/Support/MaayanotDiagnosticsReport.swift; sourceTree = SOURCE_ROOT; };
 		DA1A20261225000000000001 /* MaayanotOpening.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MaayanotOpening.swift; path = Source/ChavrusaText/Support/MaayanotOpening.swift; sourceTree = SOURCE_ROOT; };
+		DA1A2026122700DF00000001 /* MaayanotPDFLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaayanotPDFLibrary.swift; sourceTree = "<group>"; };
 		55C170636799D70C124D2236 /* OtzariaHanlinStructuredReplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HanlinHostAdapter/OtzariaHanlinStructuredReplay.swift"; sourceTree = "<group>"; };
 		A08840F753275923AA5BF1CD /* OtzariaHanlinTorahInstallation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinTorahInstallation.swift; sourceTree = SOURCE_ROOT; };
 		E7117E78E62BEB44CF259B84 /* AnnotationOriginalEditorReceive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift"; sourceTree = "<group>"; };
@@ -8266,6 +8269,11 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		DA1A2026122700DF00000007 /* UI */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = UI;
+			sourceTree = "<group>";
+		};
 		F30578032FA46222005732C6 /* Maktabah-iOSUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "Maktabah-iOSUITests";
@@ -8333,6 +8341,7 @@
 				6834DDD169F86C1D9D507C90 /* HanlinTorahTools in Frameworks */,
 				C329A9364E1D1941A46CACD8 /* HanlinAgentCore in Frameworks */,
 				AE1220261220000000000042 /* iTorahCommunicationKit in Frameworks */,
+				DA1A2026122700DF00000005 /* TorahPDFKit in Frameworks */,
 				8A4569751D50F02CA562A56B /* HanlinChatCore in Frameworks */,
 				8B6A0DAD2220E9C23724DF4B /* HanlinScriptUI in Frameworks */,
 				2685A10D7F57D43CC7ADB0F0 /* HanlinChatUI in Frameworks */,
@@ -8441,9 +8450,19 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		DA1A2026122700DF00000006 /* PDFBooks */ = {
+			isa = PBXGroup;
+			children = (
+				DA1A2026122700DF00000001 /* MaayanotPDFLibrary.swift */,
+				DA1A2026122700DF00000007 /* UI */,
+			);
+			path = PDFBooks;
+			sourceTree = "<group>";
+		};
 		CFEE00000000000000000001 /* ChavrusaText */ = {
 			isa = PBXGroup;
 			children = (
+				DA1A2026122700DF00000006 /* PDFBooks */,
 				066D91F15564411A9D4F0868 /* MaayanotNativeRoutingAcceptanceProbes.swift */,
 				0DE62D4A893E441398A721C9 /* iOSMainViewSmokeAutomation.swift */,
 				55C170636799D70C124D2236 /* OtzariaHanlinStructuredReplay.swift */,
@@ -10680,6 +10699,9 @@
 				50A1F96AC64FA0322AD7B83F /* MaayanotSpotlightPreview */,
 				51D8DD928C89700AE25E7132 /* MaayanotShare */,
 			);
+			fileSystemSynchronizedGroups = (
+				DA1A2026122700DF00000007 /* UI */,
+			);
 			name = "Maktabah-iOS";
 			packageProductDependencies = (
 				DA1A20261221000000000004 /* iTorahDiagnosticsKit */,
@@ -10691,6 +10713,7 @@
 				A147B88977392360D498062F /* HanlinTorahTools */,
 				97E15224BCE340983B4C2071 /* HanlinAgentCore */,
 				AE1220261220000000000041 /* iTorahCommunicationKit */,
+				DA1A2026122700DF00000004 /* TorahPDFKit */,
 				452F1A0D287FDA71D7EABF83 /* HanlinChatCore */,
 				C6497DADEF7A0C3C6DBF4A0F /* HanlinScriptUI */,
 				61E07D48951CEA128AC5733B /* HanlinChatUI */,
@@ -10914,6 +10937,7 @@
 			packageReferences = (
 				7ACD0375437AEDE1033DEFB5 /* Original HanlinSDK root */,
 				AE1220261220000000000040 /* iTorahCommunicationKit */,
+				DA1A2026122700DF00000003 /* TorahPDFKit */,
 				E10A0780E847BB0F646D6289 /* ChavrusaUIRoutingHost */,
 				66370DCD8947589AD0EB9BEB /* CommandPalette source fork */,
 				B10000000000000000000001 /* XCRemoteSwiftPackageReference "AnchoredPopup" */,
@@ -12175,6 +12199,7 @@
 				1C0A1C0A2026122300000003 /* MaayanotIcon.swift in Sources */,
 				DA1A20261221000000000002 /* MaayanotDiagnosticsReport.swift in Sources */,
 				DA1A20261225000000000002 /* MaayanotOpening.swift in Sources */,
+				DA1A2026122700DF00000002 /* MaayanotPDFLibrary.swift in Sources */,
 				C260EA97874FDF88E5FEB70B /* LibraryStudyTextContext.swift in Sources */,
 				2678990995F203102BA125FE /* LibraryStudyAnnotationActions.swift in Sources */,
 				703D29381F15B4BFF5A04051 /* LibraryStudyAnnotatedText.swift in Sources */,
@@ -15138,6 +15163,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
+		DA1A2026122700DF00000003 /* TorahPDFKit */ = {isa = XCLocalSwiftPackageReference; relativePath = Vendor/TorahPDFKit; };
 		7ACD0375437AEDE1033DEFB5 /* Original HanlinSDK root */ = {isa = XCLocalSwiftPackageReference; relativePath = Vendor/HanlinSDK; };
 		AE1220261220000000000040 /* iTorahCommunicationKit */ = {isa = XCLocalSwiftPackageReference; relativePath = Vendor/iTorahCommunicationKit; };
         66370DCD8947589AD0EB9BEB /* CommandPalette source fork */ = {
@@ -15241,6 +15267,7 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		DA1A2026122700DF00000004 /* TorahPDFKit */ = {isa = XCSwiftPackageProductDependency; package = DA1A2026122700DF00000003; productName = TorahPDFKit; };
 		DA1A20261221000000000004 /* iTorahDiagnosticsKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = DA1A20261221000000000003 /* XCRemoteSwiftPackageReference "iTorahDiagnosticsKit" */;
