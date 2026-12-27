@@ -1262,3 +1262,6 @@ Check ownership again at the download cache, archive lease, catalog open and pub
 
 ### 2026-12-27 · Catalog revisions
 Validate downloaded revisions and archive numbers before SQLite conversion and offline defaults. Only a successful query can establish that an installed revision is absent.
+
+### 2026-12-27 · Staging table ownership
+Accept one book table with the original columns and an optional matching TOC. Never infer ownership from the first letter of a table name. Rename both together to avoid publishing half a staged pair.

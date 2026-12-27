@@ -125,6 +125,34 @@ import SQLite3
         let unchanged = try [main, special, metadata].map { try Data(contentsOf: $0) }
         precondition(unsafe.isEmpty && unchanged == corrupt, "Accepted invalid versions: \(unsafe)")
         print("PASS malformed and absent versions, invalid archive and missing Auth fail closed")
+        let content = "(id, nass, page, part)"
+        var accepted = [String]()
+        for (name, sql) in [
+            ("foreign", "CREATE TABLE book(id, title); CREATE TABLE text(id, content)"),
+            ("missing", "CREATE TABLE line(id)"),
+            ("columns", "CREATE TABLE b1(id, title)"),
+            ("mismatch", "CREATE TABLE b1\(content); CREATE TABLE t2(id, tit, lvl, sub)"),
+            ("ambiguous", "CREATE TABLE b1\(content); CREATE TABLE b2\(content)"),
+            ("collision", "CREATE TABLE b1\(content); CREATE TABLE t1(id, tit, lvl, sub); CREATE VIEW t7 AS SELECT 1")
+        ] {
+            let url = root.appendingPathComponent(name)
+            create(url, sql)
+            let before = try Data(contentsOf: url)
+            do {
+                try engine.renameTablesIfNeeded(at: url, to: 7)
+                accepted.append(name)
+            } catch {}
+            let after = try Data(contentsOf: url)
+            if before != after { accepted.append("changed \(name)") }
+        }
+        precondition(accepted.isEmpty, "Unsafe staging: \(accepted)")
+        let generic = root.appendingPathComponent("generic")
+        create(generic, "CREATE TABLE b\(content); CREATE TABLE t(id,tit,lvl,sub)")
+        try engine.renameTablesIfNeeded(at: generic, to: 7)
+        try verify(generic, "SELECT 1 FROM sqlite_master WHERE name='b7'")
+        try verify(generic, "SELECT 1 FROM sqlite_master WHERE name='t7'")
+        try engine.renameTablesIfNeeded(at: source, to: 7)
+        print("PASS staging rejects unrelated or ambiguous tables and rolls back a second rename failure")
 
         let values = root.appendingPathComponent("values.sqlite")
         create(values, """

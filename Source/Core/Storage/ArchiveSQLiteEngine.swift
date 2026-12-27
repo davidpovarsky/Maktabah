@@ -427,30 +427,32 @@ final class ArchiveSQLiteEngine: Sendable {
 
         let sql = "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE '%_fts%' AND name NOT LIKE '%_zstd%';"
         var stmt: OpaquePointer?
-        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK, let stmt else { return }
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK, let stmt else { throw MaayanotBookUpdateSafety.Failure.incompatibleSchema }
         defer { sqlite3_finalize(stmt) }
 
         var bCandidates: [String] = []
         var tCandidates: [String] = []
-        while sqlite3_step(stmt) == SQLITE_ROW {
-            guard let tableName = stmt.columnString(0) else { continue }
+        var status = sqlite3_step(stmt)
+        while status == SQLITE_ROW {
+            guard let tableName = stmt.columnString(0) else { throw MaayanotBookUpdateSafety.Failure.incompatibleSchema }
             if tableName.hasPrefix("b") {
                 bCandidates.append(tableName)
             } else if tableName.hasPrefix("t") {
                 tCandidates.append(tableName)
             }
+            status = sqlite3_step(stmt)
         }
+        guard status == SQLITE_DONE else { throw MaayanotBookUpdateSafety.Failure.incompatibleSchema }
 
-        let existingB = bCandidates.first(where: { $0.dropFirst().allSatisfy(\.isNumber) && !$0.dropFirst().isEmpty })
-            ?? bCandidates.first(where: { $0 == "b" }) ?? bCandidates.first
-        let existingT = tCandidates.first(where: { $0.dropFirst().allSatisfy(\.isNumber) && !$0.dropFirst().isEmpty })
-            ?? tCandidates.first(where: { $0 == "t" }) ?? tCandidates.first
-
-        if let existingB, existingB != targetBTable {
-            try exec(db, "ALTER TABLE \"\(existingB)\" RENAME TO \"\(targetBTable)\";")
-        }
-        if let existingT, existingT != targetTTable {
-            try exec(db, "ALTER TABLE \"\(existingT)\" RENAME TO \"\(targetTTable)\";")
+        // Prefixes alone also match foreign book/text tables. Validate before either ALTER.
+        let (existingB, existingT) = try MaayanotBookUpdateSafety.stagedTables(path: url.path, books: bCandidates, contents: tCandidates)
+        try ArchiveDatabaseTools.withTransaction(db: db) {
+            if existingB != targetBTable {
+                try exec(db, "ALTER TABLE \"\(existingB)\" RENAME TO \"\(targetBTable)\";")
+            }
+            if let existingT, existingT != targetTTable {
+                try exec(db, "ALTER TABLE \"\(existingT)\" RENAME TO \"\(targetTTable)\";")
+            }
         }
     }
 

@@ -120,3 +120,9 @@ Open, all older than this fix and accepted for this version (found by reading th
 - SQLite converted a broken version such as `2junk` to 2 and NULL to 0. A bad archive became 20, a failed author query could authorize a download and the downloaded author revision was unchecked.
 - Upstream `CatalogSQLiteWriter.swift` hands raw columns and version queries to `MaayanotBookUpdateSafety` before conversion loses the original values. Upstream `BookUpdateMgr+Metadata.swift` passes the advertised author version, available only at this call.
 - Preserve missing books and unknown installed book versions as update candidates, the offline import fallback and the exact online version comparison. Run the storage fixtures after merging.
+
+## Foreign staging tables (2026-12-27)
+
+- A download containing `book` and `text` could be renamed as a Maktabah book. A second rename failure also left the first table changed.
+- Upstream `ArchiveSQLiteEngine.swift` owns table enumeration and ALTER. Require a complete read, validate both candidates in `MaayanotBookUpdateSafety` and rename inside one transaction. Keep generic and numbered book tables, including books without a TOC.
+- After merging, run the storage fixtures for foreign, missing, ambiguous and incompatible tables and a second-rename collision. Rejected files must remain byte-identical.

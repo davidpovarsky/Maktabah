@@ -241,6 +241,22 @@ enum MaayanotBookUpdateSafety {
               String(cString: sql).range(of: "(?i)\\busing\\s+fts5\\s*\\(", options: .regularExpression) != nil else { throw Failure.invalidArchive }
     }
 
+    /// A single book may have generic b/t tables or one numbered pair. The TOC is optional.
+    static func stagedTables(path: String, books: [String], contents: [String]) throws -> (String, String?) {
+        func candidates(_ names: [String]) -> [String] {
+            names.filter { $0.utf8.dropFirst().allSatisfy { (48...57).contains($0) } }
+        }
+        let data = candidates(books)
+        let toc = candidates(contents)
+        guard data.count == 1, let book = data.first, toc.count <= 1 else { throw Failure.incompatibleSchema }
+        try requireColumns(path: path, table: book, columns: ["id", "nass", "page", "part"])
+        if let table = toc.first {
+            guard table.dropFirst() == book.dropFirst() else { throw Failure.incompatibleSchema }
+            try requireColumns(path: path, table: table, columns: ["id", "tit", "lvl", "sub"])
+        }
+        return (book, toc.first)
+    }
+
     static func validateArchive(path: String, ftsPath: String) throws {
         guard canonical(path) != canonical(ftsPath) else { throw Failure.invalidArchive }
         for (target, isFTS) in [(path, false), (ftsPath, true)] {
