@@ -56,10 +56,15 @@ test('chat retry reuses id after lost receipt, ignores foreign room',async()=>{
 test('only current authorized canonical study packets reach v2 and Swift v1',async()=>{
   const {registerHooks}=await import('node:module');
   const hooks=registerHooks({resolve(specifier,context,next){
-    return next(specifier==='./studyCore'?'./studyCore.ts':specifier,context);
+    return next(['./studyCore','./cards'].includes(specifier)?specifier+'.ts':specifier,context);
   }});
-  const {packets}=await import(resolve('src/helpers/study.ts'));
+  const {packets,keepStarted}=await import(resolve('src/helpers/study.ts'));
   hooks.deregister();
+  // A stale upstream metadata write turned the study link off right after it started.
+  let on=false,starts=0,look=0;
+  const start=async()=>{starts++;on=true};
+  await keepStarted(()=>{if(++look===3)on=false;return on},start,{checks:20,settled:4,delay:1});
+  assert.equal(on,true);assert.equal(starts,2);
   const event={protocolVersion:2,eventID:'a',roomID:'r',presenterID:'p',presenterEpoch:'1',sequence:'2',kind:'anchor',
     anchor:{contentEngineID:'otorah',bookID:'book',editionID:'ed',sourceVersion:'1',contentHash:'a'.repeat(64),contentType:'text',locationID:'3'}};
   const state={roomID:'r',self:{identity:'p',admission:'admitted'},presenterIdentity:'p',presenterEpoch:'1',studySequence:'2',study:{event}};
@@ -148,4 +153,21 @@ test('manual sync wakes the active authenticated poll without asking peers or du
   requestChatSync();
   assert.equal(requests.length,2);
   assert.doesNotMatch(readFileSync('src/helpers/nats/ConnectNats.ts','utf8'),/REQ_PUBLIC_CHAT_DATA/);
+});
+
+test('a clicked tile leads to its owner by video, and by name only without one',async()=>{
+  const {matches}=await import(resolve('src/helpers/cards.ts'));
+  const video={};
+  const person=(identity,name,elements=[])=>({identity,name,videoTrackPublications:new Map([['v',{track:{attachedElements:elements}}]])});
+  const room={localParticipant:person('me','Dan'),remoteParticipants:new Map([['1',person('one','Dan',[video])],['2',person('two','Noa')]])};
+  assert.deepEqual(matches(room,video,'Dan'),['one']);
+  assert.deepEqual(matches(room,null,'Dan'),['me','one']);
+  assert.deepEqual(matches(room,null,'Noa'),['two']);
+  assert.deepEqual(matches(room,null,''),[]);
+});
+test('a network that is gone for a while does not close the room for good',()=>{
+  // Upstream closed the connection on "staleConnection", which stops the library's own reconnects.
+  const source=readFileSync(resolve('src/helpers/nats/ConnectNats.ts'),'utf8');
+  assert.ok(!/=== 'staleConnection'/.test(source));
+  assert.match(source,/maxReconnectAttempts: MAX_RECONNECT_ATTEMPTS/);
 });

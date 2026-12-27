@@ -5,7 +5,7 @@
   "description": "iTorah Meetings downstream layers for pristine LiveKit Meet",
   "scripts": {
     "dev": "next dev apps/meetings --hostname 127.0.0.1 --port 4317",
-    "build": "node scripts/verify-upstream.mjs && next build apps/meetings",
+    "build": "node scripts/verify-upstream.mjs && node scripts/third-party-notices.mjs . apps/meetings/public/licenses.txt && next build apps/meetings",
     "start": "next start apps/meetings --hostname 127.0.0.1 --port 4317",
     "typecheck": "tsc --project apps/meetings/tsconfig.json --noEmit",
     "test:contracts": "tsx --test tests/contracts/*.test.ts",

@@ -19,13 +19,16 @@ import uuid
 from pathlib import Path
 from urllib.parse import urlsplit
 try:
-    from . import upstream_broker as authority
+    from . import storage, upstream_broker as authority
 except ImportError:
-    import upstream_broker as authority
+    import storage, upstream_broker as authority
 
 ROLES = {"host", "cohost", "presenter", "participant"}
 MAX_FILE = 25 * 1024 * 1024
 MAX_CHUNK = 256 * 1024
+MAX_WAITING = 50
+MAX_ADMITTED = 200
+MEETING_CODE = re.compile(r"\d{3}(?:-\d{3}){3}", re.ASCII)
 SHA256 = re.compile(r"^[a-f0-9]{64}$")
 DECIMAL = re.compile(r"^(0|[1-9][0-9]{0,19})$")
 MIME_TYPES = {"application/pdf", "image/png", "image/jpeg", "image/webp",
@@ -36,6 +39,8 @@ CREATE TABLE IF NOT EXISTS m_rooms (
  id TEXT PRIMARY KEY, host TEXT NOT NULL, title TEXT NOT NULL, admission TEXT NOT NULL,
  presenter TEXT NOT NULL, epoch INTEGER NOT NULL DEFAULT 1, study_seq TEXT NOT NULL DEFAULT '0',
  snapshot TEXT, created INTEGER NOT NULL, expires INTEGER NOT NULL, ended INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS m_meeting_codes (
+ room TEXT PRIMARY KEY, code TEXT NOT NULL UNIQUE, FOREIGN KEY(room) REFERENCES m_rooms(id));
 CREATE TABLE IF NOT EXISTS m_members (
  room TEXT NOT NULL, identity TEXT NOT NULL, name TEXT NOT NULL, role TEXT NOT NULL,
  status TEXT NOT NULL, created INTEGER NOT NULL, read_seq INTEGER NOT NULL DEFAULT 0,
@@ -74,6 +79,8 @@ CREATE TABLE IF NOT EXISTS m_shares (
  id TEXT PRIMARY KEY, room TEXT NOT NULL, owner TEXT NOT NULL, client_id TEXT NOT NULL,
  payload_hash TEXT NOT NULL, manifest TEXT NOT NULL, file_id TEXT, created INTEGER NOT NULL,
  expires INTEGER NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, UNIQUE(room,owner,client_id));
+CREATE TABLE IF NOT EXISTS m_cards (
+ room TEXT NOT NULL, identity TEXT NOT NULL, items TEXT NOT NULL, PRIMARY KEY(room,identity));
 CREATE TABLE IF NOT EXISTS m_boards (
  room TEXT NOT NULL, board TEXT NOT NULL, snapshot TEXT NOT NULL,
  PRIMARY KEY(room,board));
@@ -318,6 +325,12 @@ def parse_event(raw):
     except (ValueError,TypeError,UnicodeError,KeyError,OverflowError):
         raise APIError(400,"invalid_request") from None
 
+def validate_link(value):
+    text(value,2048)
+    reject(not any(c.isspace() for c in value))
+    url=urlsplit(value)
+    reject(url.scheme=="https" and bool(url.hostname) and url.username is None and url.password is None)
+
 def validate_rights(value):
     exact_keys(value, {"canShare","canCopy","license"}, {"sourceURL"})
     reject(value["canShare"] is True,403,"sharing_not_permitted")
@@ -340,6 +353,9 @@ class Store:
                503,"invalid_configuration")
         self.settings=settings
         self.db_path=Path(db_path)
+        self.room_files=Path(settings["roomFiles"]) if "roomFiles" in settings else None
+        if self.room_files:
+            reject(self.room_files.is_dir() and not self.room_files.is_symlink(),503,"invalid_storage")
         self.storage=Path(storage_path)
         self.storage.mkdir(parents=True,exist_ok=True,mode=0o700)
         reject(not self.storage.is_symlink(),503,"invalid_storage")
@@ -347,30 +363,55 @@ class Store:
         self.moderator=moderator
         self.max_file=min(int(settings.get("maxFileBytes",20*1024*1024)),MAX_FILE)
         self.max_room=min(int(settings.get("maxRoomBytes",100*1024*1024)),250*1024*1024)
+        self.room_budget=self.max_room
+        self.max_site=settings.get("maxSiteBytes",2*1024**3)
+        self.free_floor=settings.get("minFreeBytes",4*1024**3)
+        reject(all(type(v) is int and v>0 for v in (self.max_site,self.free_floor)),503,"invalid_configuration")
         self.room_ttl=min(int(settings.get("roomTTL",86400)),86400)
         reject(self.max_file>0 and self.max_room>=self.max_file and self.room_ttl>=600,
                503,"invalid_configuration")
         with self.db() as db:
             db.execute("PRAGMA journal_mode=WAL")
             db.executescript(SCHEMA)
+            storage.install(db)
         os.chmod(self.db_path,0o600)
 
     def db(self):
         db=authority.connect(self.db_path)
         db.row_factory=sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
+        db.execute("PRAGMA recursive_triggers=ON")
         return contextlib.closing(db)
 
     @contextlib.contextmanager
-    def transaction(self):
+    def transaction(self, new_files=None):
         with self.db() as db:
             db.execute("BEGIN IMMEDIATE")
             try:
+                created=[]
+                before=storage.totals(db)
                 yield db
+                after=storage.totals(db)
+                growing=[room for room in after if after[room]>before.get(room,0)]
+                if growing:
+                    reject(sum(after.values())<=self.max_site and all(after[r]<=self.room_budget for r in growing),
+                           413,"room_storage_limit")
+                    reject(storage.enough_space(self,db,sum(after[r]-before.get(r,0) for r in growing)),
+                           503,"service_unavailable")
+                for path in new_files or ():
+                    os.close(os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600))
+                    created.append(path)
                 db.execute("COMMIT")
             except Exception:
+                for path in created:path.unlink(missing_ok=True)
                 db.execute("ROLLBACK")
                 raise
+
+    def known(self, token):
+        reject(isinstance(token,str) and authority.CODE.fullmatch(token) is not None,401,"session_required")
+        with self.db() as db:
+            reject(db.execute("SELECT 1 FROM m_sessions WHERE hash=? AND expires>?",
+                              (authority.digest(token),self.clock())).fetchone() is not None,401,"session_expired")
 
     def _auth(self, db, token, room_id=None, waiting=False, ended=False):
         reject(isinstance(token,str) and authority.CODE.fullmatch(token) is not None,401,"session_required")
@@ -436,6 +477,10 @@ class Store:
         reject(admission in {"hostApproval","open"})
         # Original authority owns code syntax, one-time consumption and identities.
         with self.db() as db:
+            if role=="host":
+                # The original allows 16 rooms a day. A room that has ended, or that stayed behind when a backup
+                # was restored, no longer takes a place.
+                db.execute("DELETE FROM rooms WHERE id NOT IN (SELECT id FROM m_rooms WHERE ended=0 AND expires>?)",(self.clock(),))
             if role=="guest" and isinstance(code,str) and authority.CODE.fullmatch(code):
                 row=db.execute("SELECT room FROM codes WHERE hash=?",(authority.digest(code),)).fetchone()
                 if row:
@@ -453,6 +498,7 @@ class Store:
                 db.execute("INSERT INTO m_rooms(id,host,title,admission,presenter,created,expires) VALUES(?,?,?,?,?,?,?)",
                            (grant["roomID"],grant["identity"],title,"open" if legacy else admission,
                             grant["identity"],now,now+self.room_ttl))
+                self._new_code(db,grant["roomID"])
             r=db.execute("SELECT * FROM m_rooms WHERE id=?",(grant["roomID"],)).fetchone()
             reject(r is not None and not r["ended"] and r["expires"]>now,403,"room_unavailable")
             status="admitted" if role=="host" or r["admission"]=="open" else "waiting"
@@ -470,6 +516,61 @@ class Store:
                       "admission":status,"role":assigned})
         if status!="admitted": grant["token"]=None
         return grant
+
+    def _new_code(self, db, room):
+        # 12 digits are easy to say and to type on any keyboard. Attempts are limited per visitor, and
+        # by default whoever enters still waits for the host.
+        while True:
+            digits=f"{secrets.randbelow(10**12):012}"
+            code="-".join(digits[i:i+3] for i in range(0,12,3))
+            if db.execute("SELECT 1 FROM m_meeting_codes WHERE code=?",(code,)).fetchone() is None:break
+        db.execute("INSERT OR REPLACE INTO m_meeting_codes VALUES(?,?)",(room,code))
+        return code
+
+    def find_meeting(self, code):
+        reject(isinstance(code,str) and MEETING_CODE.fullmatch(code) is not None,403,"meeting_not_found")
+        with self.db() as db:
+            row=db.execute("SELECT r.id FROM m_meeting_codes c JOIN m_rooms r ON r.id=c.room "
+                           "WHERE c.code=? AND r.ended=0 AND r.expires>?",(code,self.clock())).fetchone()
+        reject(row is not None,403,"meeting_not_found")
+        return row["id"]
+
+    def join_meeting(self, code, display_name):
+        """The same code serves everybody until the room ends or the host replaces it."""
+        room=self.find_meeting(code)
+        name=text(display_name,120)
+        with self.transaction() as db:
+            counts=dict(db.execute("SELECT status,count(*) FROM m_members WHERE room=? GROUP BY status",(room,)).fetchall())
+            reject(counts.get("waiting",0)<MAX_WAITING and counts.get("admitted",0)<MAX_ADMITTED,429,"meeting_full")
+            # Identities still come only from the original authority, through a code used here and now.
+            ticket=authority.fresh()
+            db.execute("INSERT INTO codes SELECT ?,'guest',id,host,? FROM m_rooms WHERE id=?",
+                       (authority.digest(ticket),self.clock()+60,room))
+        return self.redeem(ticket,"guest",name)
+
+    def resume_host(self, room, display_name):
+        """The room's owner comes back as its host. An earlier window of theirs stops working."""
+        name=text(display_name,120).strip()
+        session=authority.fresh()
+        with self.transaction() as db:
+            r=db.execute("SELECT * FROM m_rooms WHERE id=? AND ended=0 AND expires>?",(room,self.clock())).fetchone()
+            reject(r is not None,403,"meeting_not_found")
+            db.execute("DELETE FROM m_sessions WHERE room=? AND identity=?",(room,r["host"]))
+            db.execute("UPDATE m_members SET status='admitted',name=? WHERE room=? AND identity=?",(name,room,r["host"]))
+            db.execute("INSERT INTO m_sessions VALUES(?,?,?,?)",(authority.digest(session),room,r["host"],r["expires"]))
+            self._event(db,room,"member",r["host"],r["host"])
+            member=self._member(db.execute("SELECT * FROM m_members WHERE room=? AND identity=?",(room,r["host"])).fetchone())
+        token=self._named_media_token(authority.jwt(self.settings,room,r["host"],self.clock),member)
+        return {"serverURL":self.settings["url"],"token":token,"roomID":room,"identity":r["host"],"hostIdentity":r["host"],
+                "inviteCode":None,"expiresIn":authority.TTL,"apiVersion":2,"sessionToken":session,
+                "sessionExpiresAt":r["expires"]*1000,"admission":"admitted","role":"host"}
+
+    def meeting_code(self, token, room_id, replace=False):
+        with self.transaction() as db:
+            m,_,_=self._auth(db,token,room_id);self._moderator(m)
+            row=db.execute("SELECT code FROM m_meeting_codes WHERE room=?",(room_id,)).fetchone()
+            # A room opened before this table existed has no code yet.
+            return {"meetingCode":self._new_code(db,room_id) if replace or row is None else row["code"]}
 
     def session(self, token):
         with self.db() as db:
@@ -541,8 +642,11 @@ class Store:
                     reject(self.moderator is not None,503,"media_moderation_unavailable")
                     if pnm_session is None:
                         self.moderator("remove",room_id,target)
+                    # They still know the meeting code, so from now on the host decides who enters.
+                    db.execute("UPDATE m_rooms SET admission='hostApproval' WHERE id=?",(room_id,))
                 db.execute("UPDATE m_members SET status='removed' WHERE room=? AND identity=?",(room_id,target))
                 db.execute("DELETE FROM m_sessions WHERE room=? AND identity=?",(room_id,target))
+                db.execute("DELETE FROM m_cards WHERE room=? AND identity=?",(room_id,target))
                 if r["presenter"]==target:
                     db.execute("UPDATE m_rooms SET presenter=host,epoch=epoch+1,study_seq='0' WHERE id=?",(room_id,))
             else: raise APIError(404,"not_found")
@@ -587,6 +691,7 @@ class Store:
                 self.moderator("leave",room_id,m["identity"])
             db.execute("UPDATE m_members SET status='left' WHERE room=? AND identity=?",(room_id,m["identity"]))
             db.execute("DELETE FROM m_sessions WHERE room=? AND identity=?",(room_id,m["identity"]))
+            db.execute("DELETE FROM m_cards WHERE room=? AND identity=?",(room_id,m["identity"]))
             self._event(db,room_id,"member",m["identity"],m["identity"])
             return {"left":True}
 
@@ -811,6 +916,46 @@ class Store:
             self._event(db,room_id,"share",share_id,m["identity"])
             return {"deleted":True}
 
+    def set_card(self,token,room_id,body):
+        """Replace what this member chose to show on their participant card."""
+        exact_keys(body,{"items"});items=body["items"]
+        reject(isinstance(items,list) and len(items)<=20)
+        with self.transaction() as db:
+            m,_,_=self._auth(db,token,room_id)
+            seen=set()
+            for item in items:
+                reject(isinstance(item,dict))
+                if item.get("kind")=="link":
+                    exact_keys(item,{"kind","url","title"})
+                    validate_link(item["url"]);text(item["title"],240)
+                    key=item["url"]
+                else:
+                    exact_keys(item,{"kind","shareID","anchor"});reject(item["kind"]=="source")
+                    ident(item["shareID"]);validate_anchor(item["anchor"])
+                    # Only sources open to the whole room; a private source never reaches a card.
+                    shared=self._share(db,room_id,item["shareID"])
+                    self._same_content(json.loads(shared["manifest"])["anchor"],item["anchor"])
+                    key=item["shareID"]
+                reject(key not in seen);seen.add(key)
+            if items:db.execute("INSERT OR REPLACE INTO m_cards VALUES(?,?,?)",(room_id,m["identity"],compact(items)))
+            else:db.execute("DELETE FROM m_cards WHERE room=? AND identity=?",(room_id,m["identity"]))
+            return {"items":items}
+
+    def cards(self,token,room_id):
+        with self.db() as db:
+            self._auth(db,token,room_id)
+            rows=db.execute("SELECT m.identity,m.name,c.items FROM m_members m LEFT JOIN m_cards c ON c.room=m.room AND c.identity=m.identity WHERE m.room=? AND m.status='admitted' ORDER BY m.created,m.identity",(room_id,)).fetchall()
+            return {"cards":[{"identity":x["identity"],"displayName":x["name"],
+                    "items":[v for v in (self._card_item(db,room_id,i) for i in json.loads(x["items"] or "[]")) if v]} for x in rows]}
+
+    def _card_item(self,db,room_id,item):
+        if item["kind"]=="link":return item
+        try:manifest=json.loads(self._share(db,room_id,item["shareID"])["manifest"])
+        except APIError:return None  # The source was removed or expired since it was put on the card.
+        place=item["anchor"]["locationID"]
+        excerpt=next((s["text"] for s in manifest.get("segments",[]) if s["locationID"]==place),"")
+        return {**item,"title":manifest["title"],"excerpt":" ".join(excerpt.split())[:120]}
+
     def study(self, token, room_id, body):
         exact_keys(body,{"event","shareID"});event=validate_event(body["event"]);ident(body["shareID"])
         reject(event["roomID"]==room_id,403,"room_forbidden")
@@ -853,7 +998,8 @@ class Store:
         reject(body["mimeType"] in MIME_TYPES);number(body["size"],1,self.max_file)
         reject(isinstance(body["sha256"],str) and SHA256.fullmatch(body["sha256"]) is not None)
         validate_rights(body["rights"]);ttl=body.get("expiresIn",3600);number(ttl,60,86400)
-        with self.transaction() as db:
+        files=[]
+        with self.transaction(files) as db:
             m,r,_=self._auth(db,token,room_id)
             old=db.execute("SELECT * FROM m_uploads WHERE room=? AND owner=? AND client_id=?",(room_id,m["identity"],body["clientID"])).fetchone()
             if old:
@@ -866,7 +1012,7 @@ class Store:
             active=db.execute("SELECT count(*) FROM m_uploads WHERE room=? AND owner=? AND state='uploading' AND expires>?",(room_id,m["identity"],self.clock())).fetchone()[0]
             reject(active<4,429,"upload_limit")
             upload_id=str(uuid.uuid4());path=self._file_path(upload_id)
-            fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);os.close(fd)
+            files.append(path)
             db.execute("INSERT INTO m_uploads VALUES(?,?,?,?,?,?,?,?,0,'uploading',?,?,?)",
                        (upload_id,room_id,m["identity"],body["clientID"],body["filename"],body["mimeType"],body["size"],
                         body["sha256"],compact(body["rights"]),self.clock(),min(self.clock()+ttl,r["expires"])))
@@ -897,6 +1043,7 @@ class Store:
                     f.seek(offset);reject(f.read(len(data))==data,409,"chunk_conflict")
                     return self._upload_view(row)
                 reject(path.stat().st_size>=row["received"],409,"storage_incomplete")
+                reject(storage.enough_space(self,db,0),503,"service_unavailable")
                 f.truncate(row["received"]);f.seek(offset);f.write(data);f.flush();os.fsync(f.fileno())
             db.execute("UPDATE m_uploads SET received=received+? WHERE id=?",(len(data),upload_id))
             return self._upload_view(db.execute("SELECT * FROM m_uploads WHERE id=?",(upload_id,)).fetchone())
@@ -924,13 +1071,14 @@ class Store:
             return {"cancelled":True}
 
     def retry_upload(self,token,room_id,upload_id):
-        with self.transaction() as db:
+        files=[]
+        with self.transaction(files) as db:
             m,_,_=self._auth(db,token,room_id);row=self._upload(db,room_id,upload_id)
             reject(row["owner"]==m["identity"],403,"author_required")
             reject(row["state"]=="cancelled",409,"upload_not_cancelled")
             used=db.execute("SELECT coalesce(sum(size),0) FROM m_uploads WHERE room=? AND state<>'cancelled' AND expires>?",(room_id,self.clock())).fetchone()[0]
             reject(used+row["size"]<=self.max_room,413,"room_storage_limit")
-            fd=os.open(self._file_path(upload_id),os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);os.close(fd)
+            files.append(self._file_path(upload_id))
             db.execute("UPDATE m_uploads SET state='uploading',received=0 WHERE id=?",(upload_id,))
             return self._upload_view(db.execute("SELECT * FROM m_uploads WHERE id=?",(upload_id,)).fetchone())
 
@@ -1183,6 +1331,7 @@ class Store:
     def cleanup(self):
         with self.transaction() as db:
             now=self.clock()
+            storage.sweep_rooms(self,db,now)
             rows=db.execute("SELECT id FROM m_uploads WHERE expires<=? OR state='cancelled'",(now,)).fetchall()
             for row in rows:self._file_path(row["id"]).unlink(missing_ok=True)
             db.execute("UPDATE m_shares SET deleted=1 WHERE expires<=?",(now,))
@@ -1193,7 +1342,12 @@ class Store:
             for room in db.execute("SELECT id FROM m_rooms WHERE expires<=?",(now,)).fetchall():
                 rid=room["id"]
                 db.execute("DELETE FROM m_reactions WHERE message IN (SELECT id FROM m_messages WHERE room=?)",(rid,))
-                for table in ("m_board_assets","m_board_ops","m_boards","m_messages","m_note_receipts","m_notes","m_study_events","m_events","m_shares","m_uploads","m_sessions","m_members"):
+                for table in ("m_meeting_codes","m_cards","m_board_assets","m_board_ops","m_boards","m_messages","m_note_receipts","m_notes","m_study_events","m_events","m_shares","m_uploads","m_sessions","m_members"):
                     db.execute("DELETE FROM "+table+" WHERE room=?",(rid,))
-                db.execute("UPDATE m_rooms SET snapshot=NULL,ended=1 WHERE id=?",(rid,))
+                db.execute("UPDATE m_rooms SET snapshot=NULL,title='',ended=1 WHERE id=?",(rid,))
+            # Nothing ties a finished meeting, or a sign-in that is over, to an account.
+            if db.execute("SELECT 1 FROM sqlite_master WHERE name='m_account_rooms'").fetchone():
+                db.execute("DELETE FROM m_account_rooms WHERE room IN (SELECT id FROM m_rooms WHERE expires<=?)",(now,))
+                for table in ("m_account_logins","m_account_sessions","m_account_erased"):
+                    db.execute("DELETE FROM "+table+" WHERE expires<=?",(now,))
             return {"removedFiles":len(rows)}

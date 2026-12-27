@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# Runs one installation of iTorah Meetings from its release folder.
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")"
+python_image=$(sed -n 's/.*image: \(python:.*\)/\1/p' compose.yaml)
+tool() { docker run --rm --network none -v "$PWD:/site" -e PYTHONPATH=/site/app/python -e PYTHONDONTWRITEBYTECODE=1 "${extra[@]}" "$python_image" python "$@"; }
+extra=()
+certificates() {
+    # A directory bind survives atomic replacement. Never expose staging or CA keys.
+    install -d -o 12001 -g 12001 -m 700 certs/gateway
+    for file in fullchain.pem privkey.pem; do
+        install -o 12001 -g 12001 -m 600 "certs/$file" "certs/gateway/.$file"
+        mv -fT "certs/gateway/.$file" "certs/gateway/$file"
+    done
+}
+prepare_volumes() {
+    local project db nats files key volume owner label
+    label=org.itorah.meetings.installation
+    if ! read -r owner < data/installation-id || [[ ! $owner =~ ^[0-9a-f]{32}$ ]]; then
+        echo "Restore a backup with this release before starting." >&2
+        exit 1
+    fi
+    read -r project db nats files <<< "$1"
+    test -n "$files"
+    extra=()
+    for key in db nats room-files; do
+        case "$key" in db) volume=$db ;; nats) volume=$nats ;; room-files) volume=$files ;; esac
+        if ! docker volume inspect "$volume" >/dev/null 2>&1; then
+            docker volume create --label "$label=$owner" --label "com.docker.compose.project=$project" \
+                --label "com.docker.compose.volume=$key" "$volume" >/dev/null
+        fi
+        if [[ $(docker volume inspect --format "{{index .Labels \"$label\"}}" "$volume") != "$owner" ]]; then
+            echo "Volume $volume belongs to an old or different installation. Keep it. After backup and down, restore with a fresh COMPOSE_PROJECT_NAME in .env." >&2
+            exit 1
+        fi
+        extra+=(-v "$volume:/volumes/$key")
+    done
+    docker run --rm --network none --read-only --cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE \
+        --cap-add FOWNER --security-opt no-new-privileges -v "$PWD/keep.py:/keep.py:ro" \
+        "${extra[@]}" "$python_image" python -B /keep.py volumes
+}
+case "${1:-}" in
+  setup) # <site name> <TURN name> <public IPv4>
+    sha256sum --quiet -c SHA256SUMS
+    mkdir -p certs acme
+    tool /site/configure.py /site "${@:2}" ;;
+  up|restart)
+    test -s certs/fullchain.pem && test -s certs/privkey.pem || { echo "Put fullchain.pem and privkey.pem in certs/"; exit 1; }
+    extra=(-i)
+    volumes=$(docker compose config --format json | tool /site/keep.py check-network)
+    prepare_volumes "$volumes"
+    certificates
+    # A parallel Compose restart can leave peers trying to join a stopped net container.
+    if [[ $1 == restart ]]; then docker compose stop; fi
+    docker compose up -d --wait --wait-timeout 180
+    "$0" check ;;
+  down) docker compose down ;;
+  check)
+    docker compose exec -T broker python - <<'P'
+import json, socket, sys, time, urllib.error, urllib.request
+def get(url):
+    return urllib.request.urlopen(url, timeout=5).read()
+def refused(url):
+    try:
+        get(url)
+    except urllib.error.HTTPError as error:
+        return error.code in (401, 403)
+checks = {
+    "broker": lambda: json.loads(get("http://127.0.0.1:4318/healthz"))["status"] == "ok",
+    # Answers 403 to a stranger. 503 means that a part of the server itself is missing.
+    "permissions": lambda: refused("http://127.0.0.1:4318/internal/pnm-api"),
+    "web": lambda: b"iTorah" in get("http://127.0.0.1:4317/"),
+    "media": lambda: get("http://127.0.0.1:7880/") == b"OK",
+    **{name: (lambda port: lambda: socket.create_connection(("127.0.0.1", port), 3).close() is None)(port)
+       for name, port in {"room": 18080, "uploads": 4332, "gateway": 443, "turn": 5350, "turn-tls": 5349}.items()},
+}
+deadline = time.time() + 60
+while checks:
+    for name, check in list(checks.items()):
+        try:
+            ok = check()
+        except (OSError, ValueError, KeyError):
+            ok = False
+        if ok:
+            print(name, "OK")
+            del checks[name]
+    if checks and time.time() > deadline:
+        sys.exit("NOT READY: " + ", ".join(checks))
+    if checks:
+        time.sleep(1)
+P
+    ;;
+  host-code) # [hours it stays valid]
+    docker compose exec -T broker python /app/server/broker.py --db /data/meetings.sqlite3 issue-owner --output - --hours "${2:-24}" ;;
+  accounts) # <account server address> <audience> <client ID> < public-key.pem
+    extra=(-i); tool /site/keep.py accounts "${@:2}" ;;
+  new-certificate)
+    grep -Fq 'include /etc/nginx/turn-tls.conf;' config/nginx.conf || { echo "Restore this installation with the new release first."; exit 1; }
+    certificates
+    docker compose exec -T gateway nginx -t
+    docker compose exec -T gateway nginx -s reload ;;
+  backup) tool /site/keep.py backup ;;
+  restore) # <backup file>
+    extra=(-v "$(readlink -f "$2"):/backup.tar.gz:ro"); tool /site/keep.py restore /backup.tar.gz ;;
+  *) echo "Usage: $0 setup|up|restart|down|check|accounts|host-code|new-certificate|backup|restore"; exit 1 ;;
+esac

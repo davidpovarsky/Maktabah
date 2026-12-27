@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Run as root with the full chain and private key from the same Certbot lineage.
+set -euo pipefail
+umask 077
+chain=$(realpath -e "$1")
+key=$(realpath -e "$2")
+cd "$(dirname "$(readlink -f "$0")")"
+exec 9>certs/.install.lock
+flock 9
+stage=$(mktemp -d certs/.incoming.XXXXXXXX)
+trap 'rm -rf -- "$stage"' EXIT
+install -m 600 "$chain" "$stage/fullchain.pem"
+install -m 600 "$key" "$stage/privkey.pem"
+for field in DOMAIN TURN_DOMAIN; do
+    name=$(sed -n "s/^${field}=//p" .env)
+    test -n "$name"
+    openssl verify -purpose sslserver -verify_hostname "$name" -untrusted "$stage/fullchain.pem" "$stage/fullchain.pem"
+done
+openssl x509 -in "$stage/fullchain.pem" -noout -pubkey > "$stage/public"
+openssl pkey -in "$stage/privkey.pem" -passin pass: -pubout | cmp -s - "$stage/public"
+if cmp -s "$stage/fullchain.pem" certs/fullchain.pem && cmp -s "$stage/privkey.pem" certs/privkey.pem; then
+    chmod 600 certs/{fullchain,privkey}.pem
+    exit 0
+fi
+renew=no
+if [[ -e certs/fullchain.pem || -e certs/privkey.pem ]]; then
+    renew=yes
+    cp -p certs/fullchain.pem "$stage/previous.pem"
+fi
+# Keep the mounted directory. Readers only reload after both renames.
+mv -fT "$stage/fullchain.pem" certs/fullchain.pem
+if ! mv -fT "$stage/privkey.pem" certs/privkey.pem; then
+    if [[ $renew == yes ]]; then mv -fT "$stage/previous.pem" certs/fullchain.pem; else rm certs/fullchain.pem; fi
+    exit 1
+fi
+if [[ $renew == yes ]]; then ./meetings new-certificate; fi

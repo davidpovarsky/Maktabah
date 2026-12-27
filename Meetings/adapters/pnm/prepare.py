@@ -27,6 +27,7 @@ english['landing'].update({'media-denied':'Camera or microphone permission denie
 ep.write_text(json.dumps(english,ensure_ascii=False,indent=2)+'\n')
 hp.write_text(json.dumps(he,ensure_ascii=False,indent=2)+'\n')
 shutil.copyfile(home/'study.ts',root/'helpers/study.ts')
+shutil.copyfile(home/'cards.ts',root/'helpers/cards.ts')
 shutil.copyfile(home/'../../packages/communication-core/index.ts',root/'helpers/studyCore.ts')
 # This canonical ID validator intentionally rejects C0 controls and DEL.
 core=root/'helpers/studyCore.ts'

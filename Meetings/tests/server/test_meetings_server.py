@@ -9,6 +9,7 @@ import hashlib
 import http.client
 import json
 import pathlib
+import socket
 import sys
 import tempfile
 import threading
@@ -386,6 +387,31 @@ class StoreTests(Fixture):
         self.assertEqual(share["anchor"]["contentHash"],source["contentHash"])
         self.assertNotEqual(share["payloadHash"],source["contentHash"])
 
+class IdleCleanupTests(Fixture):
+    def test_idle_server_removes_expired_content_without_a_request(self):
+        self.message()
+        upload,data=self.upload()
+        self.fill(upload,data)
+        self.time+=86401
+        finished=threading.Event()
+        with Server(("127.0.0.1",0),SETTINGS,self.base/"state.sqlite3",self.base/"files",
+                    clock=lambda:self.time) as server:
+            cleanup=server.store.cleanup
+            def observed():
+                cleanup()
+                finished.set()
+            server.store.cleanup=observed
+            thread=threading.Thread(target=server.serve_forever,daemon=True)
+            thread.start()
+            try:
+                self.assertTrue(finished.wait(5),"no idle cleanup")
+            finally:
+                server.shutdown()
+                thread.join()
+        with self.store.db() as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM m_messages").fetchone()[0],0)
+        self.assertFalse((self.store.storage/(upload["id"]+".part")).exists())
+
 class HTTPTests(Fixture):
     def setUp(self):
         super().setUp()
@@ -393,6 +419,7 @@ class HTTPTests(Fixture):
                            clock=lambda:self.time,moderator=lambda *args:self.calls.append(args))
         self.thread=threading.Thread(target=self.server.serve_forever,daemon=True);self.thread.start()
     def tearDown(self):
+        self.doCleanups()
         self.server.shutdown();self.server.server_close();self.thread.join();super().tearDown()
     def request(self,method,path,data=None,token=None,headers=None):
         c=http.client.HTTPConnection(*self.server.server_address,timeout=5)
@@ -417,7 +444,7 @@ class HTTPTests(Fixture):
             self.store.member_action(self.ht,self.room,guest["identity"],"admit",{})
             status,headers,raw=self.request("POST",path,{},guest["sessionToken"])
             self.assertEqual((status,raw),(200,b'{"ok":true}'))
-            self.assertIn("Secure; SameSite=Strict; Path=/pnm/; Max-Age=120",headers["Set-Cookie"])
+            self.assertIn("Secure; SameSite=Strict; Path=/pnm/; Max-Age=86400",headers["Set-Cookie"])
             user=api.call_args.args[2]["user_info"]
             self.assertEqual(user["user_id"],guest["identity"])
             self.assertFalse(user["is_admin"])
@@ -426,6 +453,165 @@ class HTTPTests(Fixture):
             self.store.member_action(self.ht,self.room,guest["identity"],"remove",{})
             self.denied("membership_revoked",pnm.authorize,self.store,"x"*200)
             self.assertEqual(self.request("POST",path,{},guest["sessionToken"])[0],401)
+
+    def channels(self, people):
+        """Exercise the real broker relay, replacing only the two provider sockets."""
+        self.server.store.settings={**SETTINGS,"pnm":{"studyOrigin":SETTINGS["origins"][0]}}
+        grants=[]
+        for person in people:
+            with patch.object(pnm,"request",return_value={"token":uuid.uuid4().hex}):
+                value,_=pnm.bootstrap(self.server.store,person["sessionToken"],self.room)
+            grants.append((value,self.store.media_token(person["sessionToken"])["token"]))
+
+        connect=socket.create_connection
+        def provider(address,*args,**kwargs):
+            if address not in (("127.0.0.1",8222),("127.0.0.1",7880)):
+                return connect(address,*args,**kwargs)
+            relay,peer=socket.socketpair()
+            self.addCleanup(peer.close)
+            peer.sendall(b"HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\n\r\n")
+            return relay
+        self.enterContext(patch.object(socket,"create_connection",provider))
+        def open_channel(index,media=False,status=101):
+            grant,token=grants[index]
+            path="/internal/media/rtc?access_token="+token if media else "/internal/nats/"
+            client=connect(self.server.server_address,timeout=8)
+            self.addCleanup(client.close)
+            client.sendall((f"GET {path} HTTP/1.1\r\nOrigin: {SETTINGS['origins'][0]}\r\n"
+                            f"Upgrade: websocket\r\nX-Meeting-Grant: {grant}\r\n\r\n").encode())
+            with client.makefile("rb") as response:
+                self.assertEqual(int(response.readline().split()[1]),status)
+                while response.readline() not in (b"\r\n",b""):
+                    pass
+            return client
+        return open_channel
+
+    def test_forty_people_poll_while_eighty_channels_stay_open(self):
+        people=[self.host]+[self.guest() for _ in range(39)]
+        open_channel=self.channels(people)
+        clients=[]
+        for index in range(40):
+            clients.append((open_channel(index),open_channel(index,True)))
+            if index%10==9:
+                self.assertEqual(self.request("GET","/healthz")[0],200)
+
+        start=threading.Barrier(41,timeout=15)
+        def poll(person):
+            start.wait()
+            return self.request("GET","/v2/session",token=person["sessionToken"])[0]
+        with ThreadPoolExecutor(40) as pool:
+            polls=[pool.submit(poll,person) for person in people]
+            start.wait()
+            self.assertEqual(self.request("GET","/healthz")[0],200)
+            self.assertEqual([p.result() for p in polls],[200]*40)
+        self.time+=121
+        for pair in clients:
+            for client in pair:
+                client.setblocking(False)
+                with self.assertRaises(BlockingIOError):
+                    client.recv(1)
+        self.store.member_action(self.ht,self.room,people[-1]["identity"],"remove",{})
+        for client in clients[-1]:
+            client.settimeout(4)
+            self.assertEqual(client.recv(1),b"")
+        self.assertEqual(self.request("GET","/healthz")[0],200)
+
+    def test_channel_limit_is_per_session(self):
+        open_channel=self.channels([self.host,self.guest()])
+        for i in range(4):
+            open_channel(0,i%2)
+        open_channel(0,status=429)
+        open_channel(1)
+        self.assertEqual(self.request("GET","/healthz")[0],200)
+
+    def test_full_channel_pool_preserves_http_and_releases_on_disconnect(self):
+        self.server.channel_limit=1
+        open_channel=self.channels([self.host,self.guest()])
+        first=open_channel(0)
+        open_channel(1,status=503)
+        self.assertEqual(self.request("GET","/healthz")[0],200)
+        first.shutdown(socket.SHUT_WR)
+        self.assertEqual(first.recv(1),b"")
+        for _ in range(200):
+            with self.server.worker_lock:
+                if not self.server.channels:
+                    break
+            threading.Event().wait(.01)
+        self.assertFalse(self.server.channels)
+        open_channel(1)
+
+    def test_direct_address_limits_leave_room_for_other_peers(self):
+        for channel,limit in ((False,24),(True,88)):
+            pool=self.server.channels if channel else self.server.requests
+            pool.update({i:(i,"192.0.2.1") for i in range(limit)})
+            try:
+                with self.assertRaises(APIError) as refused:
+                    self.server.claim_worker(object(),"192.0.2.1","another",channel=channel)
+                self.assertEqual(refused.exception.status,429)
+            finally:
+                pool.clear()
+
+    def test_poll_limit_is_per_session(self):
+        guest=self.guest()
+        occupied=threading.Barrier(9,timeout=10)
+        release=threading.Event()
+        session=self.server.store.session
+        def hold(token):
+            if token==self.ht and not occupied.broken and not ready.is_set():
+                occupied.wait()
+                release.wait(10)
+            return session(token)
+        ready=threading.Event()
+        with patch.object(self.server.store,"session",hold),ThreadPoolExecutor(8) as pool:
+            polls=[pool.submit(self.request,"GET","/v2/session",token=self.ht) for _ in range(8)]
+            try:
+                occupied.wait()
+                ready.set()
+                self.assertEqual(self.request("GET","/v2/session",token=self.ht)[0],429)
+                self.assertEqual(self.request("GET","/v2/session",token=guest["sessionToken"])[0],200)
+            finally:
+                release.set()
+            self.assertEqual([p.result()[0] for p in polls],[200]*8)
+
+    def test_simultaneous_polls_wait_for_a_busy_request_slot(self):
+        # Use a single worker to reproduce the final occupied slot of a busy room.
+        self.server.slots=threading.BoundedSemaphore(1)
+        busy=threading.Event()
+        finish=threading.Event()
+        cleanup=self.server.cleanup_if_due
+        def slow_poll():
+            busy.set()
+            finish.wait(5)
+            cleanup()
+        with patch.object(self.server,"cleanup_if_due",slow_poll),ThreadPoolExecutor(2) as pool:
+            first=pool.submit(self.request,"GET","/healthz")
+            try:
+                self.assertTrue(busy.wait(5))
+                second=pool.submit(self.request,"GET","/healthz")
+                with self.assertRaises(TimeoutError):
+                    second.result(timeout=0.1)
+            finally:
+                finish.set()
+            self.assertEqual(first.result()[0],200)
+            self.assertEqual(second.result()[0],200)
+
+    def test_a_stranger_cannot_use_up_everybody_s_attempts(self):
+        def join(code,address):
+            return self.request("POST","/v2/redeem",{"code":code,"role":"guest","displayName":"Test"},
+                                headers={"X-Real-IP":address})[0]
+        code=self.store.invite(self.ht,self.room)["inviteCode"]
+        tries=[join(authority.fresh(),"198.51.100.9") for _ in range(41)]
+        self.assertEqual(tries,[403]*40+[429])
+        self.assertEqual(join(code,"203.0.113.5"),200)
+        # The addresses of one IPv6 network count as one visitor.
+        tries=[join(authority.fresh(),f"2001:db8::{i:x}") for i in range(41)]
+        self.assertEqual(tries[-1],429)
+
+    def test_invented_sessions_do_not_fill_the_counters(self):
+        for _ in range(20):
+            self.assertEqual(self.request("GET","/v2/session",token=authority.fresh())[0],401)
+        self.assertEqual(self.server.rate_buckets,{})
+        self.assertEqual(self.request("GET","/v2/session",token=self.ht)[0],200)
 
     def test_http_admission_and_session_flow(self):
         code=self.store.invite(self.ht,self.room)["inviteCode"]

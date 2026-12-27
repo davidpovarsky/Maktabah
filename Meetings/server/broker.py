@@ -10,10 +10,13 @@ import base64
 import collections
 import hashlib
 import hmac
+import ipaddress
 import json
 import os
 import pathlib
 import re
+import sqlite3
+import sys
 import threading
 import time
 import urllib.error
@@ -24,10 +27,12 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 try:
     from . import pnm
     from . import upstream_broker as authority
+    from .accounts import Accounts, SESSION, read_cookie
     from .store import APIError, Store, compact, exact_keys, reject
 except ImportError:
     import pnm
     import upstream_broker as authority
+    from accounts import Accounts, SESSION, read_cookie
     from store import APIError, Store, compact, exact_keys, reject
 
 class LiveKitModerator:
@@ -97,6 +102,8 @@ class Server(ThreadingMixIn,authority.Server):
     daemon_threads=True
     block_on_close=True
     allow_reuse_address=True
+    request_queue_size=128
+    channel_limit=96
     def __init__(self,addr,settings,dbpath,storage_path,clock=None,moderator=None):
         self.settings=settings
         self.dbpath=dbpath
@@ -113,15 +120,20 @@ class Server(ThreadingMixIn,authority.Server):
         self.rate_lock=threading.Lock()
         self.rate_buckets={}
         self.cleanup_lock=threading.Lock()
-        self.last_cleanup=0.0
+        self.last_cleanup=float("-inf")
         self.slots=threading.BoundedSemaphore(32)
+        self.worker_lock=threading.Lock()
+        self.requests={}
+        self.channels={}
         if moderator is None and settings.get("adminURL"):
             moderator=LiveKitModerator(settings)
         self.store=Store(dbpath,storage_path,settings,clock=clock,moderator=moderator)
+        self.accounts=Accounts(self.store,settings["accounts"]) if settings.get("accounts") else None
         HTTPServer.__init__(self,addr,Handler)
 
     def process_request(self,request,client_address):
-        if not self.slots.acquire(blocking=False):
+        # Simultaneous study polls can briefly occupy the last HTTP slot.
+        if not self.slots.acquire(timeout=1):
             request.close()
             return
         try:super().process_request(request,client_address)
@@ -131,9 +143,31 @@ class Server(ThreadingMixIn,authority.Server):
 
     def process_request_thread(self,request,client_address):
         try:super().process_request_thread(request,client_address)
-        finally:self.slots.release()
+        finally:
+            with self.worker_lock:
+                self.requests.pop(request,None)
+                if self.channels.pop(request,None) is None:
+                    self.slots.release()
 
-    def rate_limit(self,key,limit):
+    def claim_worker(self,request,address,session,*,channel=False):
+        # The installed proxies share loopback. Only count direct, non-proxy peers by IP.
+        peer=None if ipaddress.ip_address(address).is_loopback else address
+        pool=self.channels if channel else self.requests
+        with self.worker_lock:
+            if session:
+                used=sum(key==session for key,_ in pool.values())
+                reject(used<(4 if channel else 8),429,"try_later")
+            if peer:
+                used=sum(ip==peer for _,ip in pool.values())
+                reject(used<(88 if channel else 24),429,"try_later")
+            if channel:
+                reject(len(pool)<self.channel_limit,503,"service_unavailable")
+                # Only a validated, single-use upgrade can transfer its worker.
+                del self.requests[request]
+                self.slots.release()
+            pool[request]=(session,peer)
+
+    def rate_limit(self,key,limit,count=True):
         now=time.monotonic()
         with self.rate_lock:
             if key not in self.rate_buckets and len(self.rate_buckets)>=4096:
@@ -142,7 +176,24 @@ class Server(ThreadingMixIn,authority.Server):
             bucket=self.rate_buckets.setdefault(key,collections.deque())
             while bucket and bucket[0]<now-60:bucket.popleft()
             reject(len(bucket)<limit,429,"try_later")
-            bucket.append(now)
+            if count:bucket.append(now)
+
+    def serve_forever(self,poll_interval=0.5):
+        # Idle rooms still expire. Keep SQLite and file I/O off the accept loop.
+        stop=threading.Event()
+        def sweep():
+            while not stop.is_set():
+                try:
+                    self.cleanup_if_due()
+                except (OSError,sqlite3.Error):
+                    print("Room cleanup failed",file=sys.stderr)
+                stop.wait(60)
+        worker=threading.Thread(target=sweep,daemon=True)
+        worker.start()
+        try:super().serve_forever(poll_interval)
+        finally:
+            stop.set()
+            worker.join()
 
     def cleanup_if_due(self):
         if time.monotonic()-self.last_cleanup<60:return
@@ -166,6 +217,16 @@ class Handler(authority.Handler):
         origin=values[0] if values else None
         reject(origin is None or origin in self.server.origins,403,"origin_forbidden")
         return origin
+
+    def _client(self):
+        """The visitor's address. Behind the site's own proxies every connection comes from loopback."""
+        address=ipaddress.ip_address(self.client_address[0])
+        if address.is_loopback:
+            values=self.headers.get_all("X-Real-IP",[])
+            try:address=ipaddress.ip_address(values[0]) if len(values)==1 else address
+            except ValueError:pass
+        # One IPv6 visitor holds a whole /64.
+        return str(ipaddress.ip_network((address,64),strict=False) if address.version==6 else address)
 
     def _security_headers(self):
         self.send_header("Cache-Control","no-store")
@@ -233,6 +294,17 @@ class Handler(authority.Handler):
                 value=pnm.media_credential(self.headers.get("X-RTC-URI"),value)
             pnm.check_runtime(self.server.store,value,media=media)
             return {"ok":True}
+        if path=="/internal/pnm-storage" and method=="POST":
+            values=self.headers.get_all("Authorization",[])
+            reject(len(values)==1 and not query,401,"session_required")
+            room,*_=pnm.check_runtime(self.server.store,values[0])
+            command=self._body(512)
+            if "receipt" in command:
+                exact_keys(command,{"receipt"})
+                pnm.settle(self.server.store,room,command["receipt"])
+                return {"ok":True}
+            exact_keys(command,{"kind","size"})
+            return {"receipt":pnm.reserve(self.server.store,room,command["kind"],command["size"])}
         if path=="/internal/pnm-moderation" and method=="POST":
             values=self.headers.get_all("Authorization",[])
             reject(len(values)==1 and not query,401,"session_required")
@@ -251,7 +323,7 @@ class Handler(authority.Handler):
                     "recordingEnabled":False,"canonicalIssuerAccepted":False}
         if path in {"/v1/rooms","/v1/join","/v2/redeem"} and method=="POST":
             reject(not query)
-            self.server.rate_limit("redeem:"+self.client_address[0],40)
+            self.server.rate_limit("redeem:"+self._client(),40)
             body=self._body(1024 if path.startswith("/v1/") else 2048)
             if path.startswith("/v1/"):
                 exact_keys(body,{"code"})
@@ -259,7 +331,17 @@ class Handler(authority.Handler):
             exact_keys(body,{"code","role","displayName"},{"title","admission"})
             return self.server.store.redeem(body["code"],body["role"],body["displayName"],
                        body.get("title","בית המדרש"),body.get("admission","hostApproval"))
+        if path=="/v2/join" and method=="POST":
+            reject(not query)
+            return self._join(self.server.store.join_meeting)
+        if path=="/v2/account" or path.startswith("/v2/account/"):
+            return self._account(method,path[len("/v2/account"):],query)
+        if path in {"/internal/account/data","/internal/account/account"} and method=="DELETE":
+            reject(self.server.accounts is not None and not query,404,"not_found")
+            return self.server.accounts.erase(self.headers)
         token=self._token()
+        # Only a real session gets a counter. Invented ones could fill the table and shut out everybody.
+        self.server.store.known(token)
         self.server.rate_limit("session:"+hashlib.sha256(token.encode()).hexdigest(),360)
         store=self.server.store
         if path=="/v2/session" and method=="GET":
@@ -274,12 +356,12 @@ class Handler(authority.Handler):
         if resource=="pnm" and not tail and method=="POST":
             exact_keys(body,set())
             reject(not query and self._origin() is not None,403,"origin_required")
-            value=pnm.bootstrap(store,token,room)
+            value,lifetime=pnm.bootstrap(store,token,room)
             payload=b'{"ok":true}'
             self.send_response(200)
             self._security_headers()
             self.send_header("Content-Type","application/json")
-            self.send_header("Set-Cookie","pnm_access_token="+value+"; Secure; SameSite=Strict; Path=/pnm/; Max-Age=120")
+            self.send_header("Set-Cookie","pnm_access_token="+value+"; Secure; SameSite=Strict; Path=/pnm/; Max-Age="+str(lifetime))
             self.send_header("Content-Length",str(len(payload)))
             self.end_headers()
             self.wfile.write(payload)
@@ -309,6 +391,9 @@ class Handler(authority.Handler):
         if resource=="invites" and not tail and method=="POST":
             exact_keys(body,set(),{"expiresIn"})
             return store.invite(token,room,body.get("expiresIn",900))
+        if resource=="code" and not tail and method in {"GET","POST"}:
+            exact_keys(body,set());reject(not query)
+            return store.meeting_code(token,room,replace=method=="POST")
         if resource=="end" and not tail and method=="POST":
             exact_keys(body,set());return store.end_room(token,room)
         if resource=="leave" and not tail and method=="POST":
@@ -337,6 +422,9 @@ class Handler(authority.Handler):
                 if len(tail)==2 and method=="GET":return store.notes(token,room,tail[0])
                 if len(tail)==2 and method=="POST":return store.write_note(token,room,tail[0],body)
                 if len(tail)==3 and method=="PATCH":return store.write_note(token,room,tail[0],body,tail[2])
+        if resource=="cards" and not tail:
+            if method=="GET":return store.cards(token,room)
+            if method=="POST":return store.set_card(token,room,body)
         if resource=="study" and not tail and method=="POST":return store.study(token,room,body)
         if resource=="uploads":
             if not tail and method=="POST":return store.create_upload(token,room,body)
@@ -350,6 +438,50 @@ class Handler(authority.Handler):
         if resource=="files" and len(tail)==1 and method=="GET":
             self._download(*store.download(token,room,tail[0]));return None
         raise APIError(404,"not_found")
+
+    def _join(self,enter):
+        client=self._client()
+        self.server.rate_limit("redeem:"+client,40)
+        body=self._body(2048)
+        exact_keys(body,{"code","displayName"})
+        # Meeting codes are short. Whoever keeps guessing waits, even if the next guess is right.
+        self.server.rate_limit("wrong:"+client,10,count=False)
+        try:return enter(body["code"],body["displayName"])
+        except APIError as error:
+            if error.code=="meeting_not_found":self.server.rate_limit("wrong:"+client,10)
+            raise
+
+    def _account(self,method,action,query):
+        accounts=self.server.accounts
+        if (method,action)==("GET",""):
+            return accounts.view(self.headers) if accounts else {"enabled":False,"signedIn":False,"canHost":False}
+        reject(accounts is not None,404,"not_found")
+        if method=="GET" and action in {"/login","/callback"}:
+            self.server.rate_limit("login:"+self._client(),240)
+            location,cookies=accounts.start() if action=="/login" else accounts.finish(query,self.headers)
+            self.send_response(303)
+            self.send_header("Location",location)
+            self._cookies(cookies)
+            return None
+        # The cookie travels by itself, so a page on another site must not be able to use it.
+        reject(method=="POST" and action in {"/logout","/rooms","/join"} and not query,404,"not_found")
+        reject(self._origin() is not None,403,"origin_required")
+        if action=="/join":
+            return self._join(lambda code,name:accounts.join(self.headers,code,name))
+        body=self._body(2048)
+        if action=="/rooms":
+            self.server.rate_limit("redeem:"+self._client(),40)
+            return accounts.open_room(self.headers,body)
+        exact_keys(body,set())
+        self.send_response(204)
+        self._cookies(accounts.logout(self.headers))
+        return None
+
+    def _cookies(self,cookies):
+        self._security_headers()
+        for cookie in cookies:self.send_header("Set-Cookie",cookie)
+        self.send_header("Content-Length","0")
+        self.end_headers()
 
     def _download(self,path,info):
         start,end=0,info["size"]-1
@@ -380,11 +512,16 @@ class Handler(authority.Handler):
 
     def _execute(self):
         try:
+            identity=self.headers.get("Authorization") or read_cookie(self.headers,SESSION)
+            key=hashlib.sha256(identity.encode()).digest() if identity else None
+            self.server.claim_worker(self.connection,self.client_address[0],key)
             if self.command=="GET" and self.path.startswith(("/internal/nats/","/internal/media/")):
                 return pnm.channel(self,self.server.store)
             result=self._route()
             if result is not None:self.reply(200,result)
-        except APIError as exc:self.reply(exc.status,{"error":exc.code})
+        except APIError as exc:
+            code="service_unavailable" if exc.code in {"room_storage_limit","board_log_limit"} else exc.code
+            self.reply(exc.status,{"error":code})
         except (ValueError,TypeError,UnicodeError,KeyError,OverflowError):
             self.reply(400,{"error":"invalid_request"})
         except (BrokenPipeError,ConnectionResetError):
@@ -417,17 +554,24 @@ def main():
     serve.add_argument("--storage",required=True)
     serve.add_argument("--port",type=int,default=18487)
     issue=sub.add_parser("issue-owner")
-    issue.add_argument("--output",required=True)
+    issue.add_argument("--output",required=True,help="new protected file, or - to print")
+    issue.add_argument("--hours",type=float,help="how long the code stays valid, up to 72; the default is 15 minutes")
     cleanup=sub.add_parser("cleanup")
     cleanup.add_argument("--config",required=True)
     cleanup.add_argument("--storage",required=True)
     args=parser.parse_args()
     os.umask(0o077)
     if args.action=="issue-owner":
+        reject(args.hours is None or 0<args.hours<=72)
+        later=0 if args.hours is None else int(args.hours*3600)-authority.INVITE_TTL
+        clock=lambda:int(time.time())+later
+        if args.output=="-":
+            with authority.connect(args.db) as db:print(authority.issue_owner(db,clock))
+            return
         output=pathlib.Path(args.output)
         fd=os.open(output,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
         with os.fdopen(fd,"w") as stream, authority.connect(args.db) as db:
-            stream.write(authority.issue_owner(db)+"\n")
+            stream.write(authority.issue_owner(db,clock)+"\n")
         print("Owner ticket written to protected file.")
         return
     settings=json.loads(pathlib.Path(args.config).read_text())

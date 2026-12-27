@@ -21,4 +21,9 @@ node_modules/.bin/oxlint --config=./.oxlintrc.json src
 node --test "$adapter/test.mjs"
 npx --yes pnpm@10.30.3 run build
 cp "$adapter/config.js" dist/assets/config.js
+mkdir -p dist/assets/itorah
+cp "$adapter/logo-light.svg" "$adapter/logo-dark.svg" dist/assets/itorah/
 cp LICENSE dist/LICENSE
+# The original sound is tagged as a ringtone from another product.
+cp "$adapter/notification.mp3" dist/assets/audio/
+node "$adapter/../../scripts/third-party-notices.mjs" . dist/assets/licenses.txt

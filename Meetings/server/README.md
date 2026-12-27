@@ -16,8 +16,8 @@ with `client_upgrade_required`, before consuming its invitation.
 
 ## Run on an existing authorized host
 
-Requires Python 3.11 or newer with SQLite. No third-party Python dependency is
-added. Use a new isolated staging database; existing production-broker database
+Requires Python 3.11 or newer with SQLite, `PyJWT`, and `cryptography` when
+account sign-in is on (pinned in `../deploy/site/requirements.txt`). Use a new isolated staging database; existing production-broker database
 migration has not been accepted.
 
 Store the configuration, database, uploads and owner tickets outside tracked
@@ -33,7 +33,9 @@ source, with operator-only access. Supply these configuration fields:
 | `allowLocalhost` | Explicitly permits HTTP loopback origins/admin API in isolated tests |
 | `pathPrefix` | Empty, or exactly `/meetings` when a proxy preserves that prefix |
 | `maxFileBytes` | Default 20 MiB; hard maximum 25 MiB |
-| `maxRoomBytes` | Default 100 MiB; hard maximum 250 MiB |
+| `maxRoomBytes` | Total retained content per room, default 100 MiB for standalone use, site installer and hard maximum 250 MiB |
+| `maxSiteBytes` | Total across rooms, default 2 GiB |
+| `minFreeBytes` | Free space floor on storage and database filesystems, default 4 GiB |
 | `roomTTL` | Default and maximum 86400 seconds |
 
 The process always binds loopback. A separately authorized HTTPS reverse proxy
@@ -55,6 +57,33 @@ python3 Meetings/server/broker.py --db /private/staging.sqlite3 issue-owner \
 The ticket is written exclusively to a new mode-0600 file and is not printed.
 Never embed an owner ticket, session credential or signing secret in frontend
 bundles, committed fixtures, logs or screenshots.
+
+## Sign-in with an iTorah account (off by default)
+
+`accounts.py` lets a signed-in person open rooms without a new operator ticket each time. Guests still join by
+invitation and need no account. It follows the account flow of the corrections service: authorization code with PKCE,
+an Ed25519-signed access token of at most 900 seconds, and an opaque `__Host-meetings` cookie for 12 hours. Neither
+the access nor the refresh token is stored; the refresh token is revoked right after the exchange. The database holds
+a keyed hash of the account, never its identifier. It needs the Python package `cryptography`.
+
+Add `accounts` to the protected configuration:
+
+| Field | Meaning |
+| --- | --- |
+| `issuer` | Account server base, for example `https://api.itorah.pp.ua/oauth/meetings` |
+| `resource` | Audience of this service |
+| `callback` | `<web origin>/api/meetings/account/callback` |
+| `clientID` | Public client ID received at registration |
+| `publicKey` or `publicKeyFile` | The account server's Ed25519 public key: the PEM text itself, or a file with it |
+| `secret` | At least 32 characters. Changing it disconnects accounts from their hosting permission |
+| `hosting` | `invited` (default): an account's first room needs an operator ticket. `any`: every iTorah account may host |
+
+An account can have 4 live rooms. On account deletion the account server calls
+`DELETE /internal/account/data` and then `DELETE /internal/account/account` on loopback, with an `account-deletion`
+token. Both end the person's rooms and delete their content. Never proxy `/internal/` publicly.
+
+The live account server does not call these two routes, on purpose: a fault here would then block every account
+deletion. With `hosting: any` nothing about an account outlives its rooms, at most a day, or its 12-hour sign-in.
 
 ## Authorization and durability
 
@@ -227,18 +256,42 @@ use `id,room,share_id,author,body,version,created,updated,deleted`; their
 concurrent comments with revision checking. Collaborative rich-document/Yjs
 editing still needs the Unified Documents SDK owner's contract and acceptance.
 
+## Concurrent website requests
+
+The broker allows 32 ordinary requests at a time. After validation, an RTC or
+NATS WebSocket moves to a separate pool of 96 channels. At two channels per
+person, 40 people leave 16 slots for reconnects. This is a connection budget.
+Camera capacity also depends on the media server, network and client devices.
+
+A session can hold eight simultaneous ordinary requests and four channels.
+For a direct non-loopback peer the corresponding limits are 24 and 88.
+The installed broker sees the local proxies on loopback and does not treat
+that shared address as an individual viewer for concurrency. The existing
+per-minute redemption counter still uses the peer address. Channel membership
+is rechecked every second. A fresh connection needs a valid join grant.
+
 ## Retention, backup and rollback
 
 Room access and all grants expire no later than 24 hours. File/share TTL can
 be shorter. Expired access is denied on every request even if cleanup has not
-yet run. Cleanup occurs opportunistically at request checkpoints and through
-the explicit operator command below. No cron, timer or independent worker is
-installed. An idle service does not promise exact wall-clock physical deletion.
+yet run. While the broker runs, a background thread checks for expired room
+content at startup and at one-minute intervals, including when nobody visits.
+Request checkpoints share the same lock and minimum interval. A busy sweep,
+storage errors or downtime can delay physical deletion. Operators can also
+run the cleanup command below.
 
 ```bash
 python3 Meetings/server/broker.py --db /private/staging.sqlite3 cleanup \
   --config /private/staging-config.json --storage /private/staging-files
 ```
+
+The shared quota reserves whole uploads (including a retry) before creating a
+part. It counts retained UTF-8 data, including revoked shares, notes, chat,
+board snapshots and operations, plus row and file overhead. A quota refusal
+uses HTTP 413 and a free-space refusal uses 503. Both return
+`service_unavailable` for the existing reader. SQLite can reuse freed pages
+without shrinking its database file. Ending a call leaves permitted read-only
+history and boards available until expiry.
 
 Back up the isolated SQLite database using SQLite's online backup API, together
 with the private upload directory and the exact source revision. Preserve the
@@ -284,3 +337,20 @@ Poll `GET /v2/rooms/:room/chat?afterRevision=N&limit=100` for changes. It return
 The revision IDs are durable monotonic event IDs, independent of original message sequence. Exact room and private-recipient filters apply to history, deltas and the initial high-water query. A room/revision index supports bounded keyset polling. The four dedicated delta tests cover old mutations beyond 50 messages, private isolation, edits between pages, and initial snapshot consistency under concurrent writes.
 
 Latest verification: 42 backend unittest methods passed together with ResourceWarning treated as an error; one method consumes all 33 shared Swift/TypeScript wire vectors. The original unmodified producer suite separately passed 7 tests. See `../tests/server/latest_result.json`, `chat_delta_result.json`, `wire_compatibility.json`, and `media-acceptance-summary.md` for exact scopes and hashes.
+
+### Installed room uploads
+
+The site sets `roomFiles` to the broker's mount of the dedicated upload
+volume. The signed create response binds the provider's session UUID to a
+broker room. The loopback guard asks the broker for a durable reservation
+using the same runtime credential it forwards. Never expose
+`/internal/pnm-storage` or forward unknown API paths directly to Fiber.
+Global and per-room totals include unsettled writes and measured directories.
+The guard keeps an uncertain reservation until expiry. End-of-room deletion
+by the provider is backed by the broker's expiry sweep, including late writes.
+
+When changing the pinned server, review its router, asynchronous writers,
+SID format and converter arguments together. The three PATH wrappers stage
+output on tmpfs and check the 96 MiB reservation before copying, allowing
+for concurrent page batches and metadata. Keep this bound synchronized
+with `pnm.reserve`. No room-file code path should write without admission.

@@ -16,20 +16,35 @@ export function isTerminalSessionError(error:unknown):error is ApiError {
  return error instanceof ApiError&&[401,403,410].includes(error.status)&&
   ['session_required','session_expired','room_forbidden','membership_revoked','room_ended','room_expired'].includes(error.code);
 }
+export type Account={enabled:boolean;signedIn:boolean;canHost:boolean};
+export async function accountRequest<T>(action:''|'/rooms'|'/join'|'/logout',body?:unknown):Promise<T>{
+ return call<T>('/api/meetings/account'+action,undefined,body);
+}
+export async function libraryRequest<T>(params:Record<string,string>,token:string,signal?:AbortSignal):Promise<T>{
+ return call<T>('/api/meetings/library?'+new URLSearchParams(params),token,undefined,undefined,signal);
+}
 export async function request<T>(path:string,token:string|undefined,body?:unknown,method?:string,signal?:AbortSignal):Promise<T>{
- const response=await fetch('/api/meetings/v2/'+path,{method:method??(body===undefined?'GET':'POST'),headers:{...(token?{Authorization:'Bearer '+token}:{}),...(body===undefined?{}:{'Content-Type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal,redirect:'error'});
+ return call<T>('/api/meetings/v2/'+path,token,body,method,signal);
+}
+async function call<T>(url:string,token:string|undefined,body?:unknown,method?:string,signal?:AbortSignal):Promise<T>{
+ const response=await fetch(url,{method:method??(body===undefined?'GET':'POST'),headers:{...(token?{Authorization:'Bearer '+token}:{}),...(body===undefined?{}:{'Content-Type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal,redirect:'error'});
+ if(response.status===204)return undefined as T;
  let value:unknown;try{value=await response.json();}catch{throw new ApiError('service_unavailable',response.status);}
  if(!response.ok){const data=value as {error?:string|{code?:string};code?:string};const code=typeof data.error==='string'?data.error:data.error?.code??data.code??'request_failed';throw new ApiError(code,response.status);}
  return value as T;
 }
 export const roomPath=(id:string,suffix:string)=>'rooms/'+encodeURIComponent(id)+'/'+suffix;
 export async function digest(bytes:Uint8Array):Promise<string>{return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes as BufferSource))).map(n=>n.toString(16).padStart(2,'0')).join('');}
+// The room itself runs under /pnm and /study; invitations always open the entry page.
 export function invitationURL(code:string):string{return location.origin+location.pathname+'#invite='+encodeURIComponent(code);}
 export function safeMessage(error:unknown,locale:Locale):string {
  const code=error instanceof ApiError?error.code:'request_failed';
  const messages:Record<string,[string,string]>={
  invalid_code:['ההזמנה אינה תקפה או שכבר מומשה. בקשו קישור חדש מהמארח.','This invitation is invalid or already used. Ask the host for a new link.'],
  invalid_or_expired_invitation:['ההזמנה אינה תקפה או שפג תוקפה. בקשו הזמנה חדשה.','The invitation is invalid or expired. Ask for a new one.'],
+ meeting_not_found:['לא נמצאה פגישה פתוחה עם הקוד הזה. בדקו את הקוד, או בקשו קוד חדש מהמארח.','No open meeting has this code. Check the code, or ask the host for a new one.'],
+ meeting_full:['הפגישה מלאה כרגע. נסו שוב בעוד כמה דקות.','This meeting is full right now. Try again in a few minutes.'],
+ try_later:['היו יותר מדי ניסיונות. חכו דקה ונסו שוב.','Too many attempts. Wait a minute and try again.'],
  invitation_expired:['תוקף ההזמנה הסתיים. בקשו הזמנה חדשה.','This invitation has expired. Ask for a new one.'],
  expired:['תוקף הגישה הסתיים. הצטרפו עם הזמנה חדשה.','Access has expired. Rejoin with a new invitation.'],
  forbidden:['אין לך הרשאה לפעולה הזאת.','You do not have permission for this action.'],
@@ -38,10 +53,17 @@ export function safeMessage(error:unknown,locale:Locale):string {
  conflict:['התוכן השתנה בינתיים. רעננו ונסו שוב.','The content changed. Refresh and try again.'],
  file_too_large:['הקובץ גדול מדי. אפשר לשתף עד 20 MB.','This file is too large. Share up to 20 MB.'],
  service_unavailable:['השירות אינו זמין כרגע. אפשר לנסות שוב.','The service is temporarily unavailable. Please try again.'],
+ sign_in_required:['צריך להיכנס שוב עם חשבון iTorah.','Sign in again with your iTorah account.'],
+ host_code_required:['כדי לפתוח פגישה בפעם הראשונה צריך קוד מארח.','Your first room needs a host code.'],
+ too_many_rooms:['יש כרגע יותר מדי פגישות פתוחות. סיימו פגישה קודמת ונסו שוב.','Too many meetings are open. End an earlier one and try again.'],
  room_ended:['השיחה הסתיימה.','This meeting has ended.'],
  room_expired:['תוקף החדר הסתיים. אפשר להצטרף עם הזמנה חדשה.','This session has expired. Join with a new invitation.'],
  session_expired:['תוקף ההרשאה הסתיים. בקשו הזמנה חדשה מהמארח.','Your access has expired. Ask the host for a new invitation.'],
  membership_revoked:['הגישה שלך לחדר הסתיימה.','Your access to this room has ended.'],
+ book_not_found:['המקום הזה לא נמצא. נסו לבחור ספר מהרשימה, או להוסיף פרק או דף.','This place was not found. Pick a book from the list, or add a chapter or page.'],
+ no_permitted_edition:['אין לספר הזה מהדורה בעברית שמותר לשתף.','This book has no Hebrew edition that may be shared.'],
+ library_busy:['הספרייה עמוסה כרגע. נסו שוב בעוד כמה שניות.','The library is busy. Try again in a few seconds.'],
+ library_unavailable:['הספרייה לא זמינה כרגע. נסו שוב מאוחר יותר.','The library is unavailable right now. Try again later.'],
  request_failed:['הפעולה לא הושלמה. בדקו את החיבור ונסו שוב.','The action did not complete. Check your connection and try again.']
  };
  return (messages[code]??messages.request_failed)[locale==='he'?0:1];
