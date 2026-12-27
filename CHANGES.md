@@ -2,6 +2,7 @@
 
 ## External library metadata (2026-12-27)
 
+- The project and package lock used iTorahAccountKit `f25c8406`. Pin both to `93b94d5e` for the shared revocation and account-switch fixes. Keep the gateway corrections from the previous revision and the existing app screens. The portable pin test checks both files.
 - The native Hanlin connection had no default deployment. It now uses the active shared iTorah account and the original native scene, revalidating identity on every credential request. Keep explicit OAuth deployments, exact-session teardown and account isolation.
 - Siri and Shortcuts can call the same four metadata actions through the existing Hanlin dispatcher. The open-book switch remains local. Do not publish selections, notes or trusted native mutations through this grant.
 - The app SDK had newer presentation fixes and lacked the gateway transport. During Pod preparation, verify the four reviewed bridge sources and compose one ignored SwiftPM tree over the pinned SDK. Preserve all other SDK sources, native inputs and UI. The portable composition controls and OtzariaHanlinBookAccessTests guard these boundaries.

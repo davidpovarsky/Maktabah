@@ -1,4 +1,5 @@
 """Portable controls for the app's immutable Hanlin SDK composition."""
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -38,6 +39,17 @@ class BridgeProjectionTests(unittest.TestCase):
         with patch.object(bridge, 'git', side_effect=[paths, b'changed', b'bad']):
             with self.assertRaisesRegex(RuntimeError, 'Unexpected'):
                 bridge.overlay(None)
+
+    def test_account_revision_matches_project_and_lock(self):
+        project = bridge.ROOT / 'Maktabah.xcodeproj'
+        lock = json.loads((project / 'project.xcworkspace/xcshareddata/swiftpm/Package.resolved').read_bytes())
+        account, = [pin for pin in lock['pins'] if pin['identity'] == 'itorahaccountkit']
+        revision = '93b94d5e8bfc8f7f72095384255ea3820eef64f6'
+        self.assertEqual(account['state'], {'revision': revision})
+        source = (project / 'project.pbxproj').read_text()
+        requirement = source.split(f'repositoryURL = "{account["location"]}";')[1].split('};')[0]
+        self.assertIn('kind = revision;', requirement)
+        self.assertIn(f'revision = {revision};', requirement)
 
     def test_project_and_dependency_pins(self):
         project = (bridge.ROOT / 'Maktabah.xcodeproj/project.pbxproj').read_text()
