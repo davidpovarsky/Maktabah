@@ -33,6 +33,7 @@ class IbarotTextVC: NSViewController {
     let viewModel: ReaderViewModel = .init()
 
     private let defaultFontSize: CGFloat = 18.0
+    private var lastSearchVersion: LibraryTextVersionSelection?
     private var pendingRestoreTask: Task<Void, Never>?
     private var pendingBackendInvocation: ReaderInitialContentRequest?
     private var pendingBackendSelection: NSRange?
@@ -129,6 +130,16 @@ class IbarotTextVC: NSViewController {
     }
 
     private func bindTextViewAnnotationCallbacks() {
+        textView.onMakeAnnotationDraft = { [weak self] range, color, sourceText in
+            do {
+                return try self?.viewModel.makeAnnotationDraft(
+                    in: range, mode: .highlight, sourceText: sourceText, color: color)
+            } catch {
+                Logger.annotations.error("Failed to draft annotation: \(error.localizedDescription, privacy: .public)")
+                return nil
+            }
+        }
+
         textView.onAddAnnotation = { [weak self] range, color, mode, sourceText in
             do {
                 try self?.viewModel.addAnnotation(in: range, mode: mode, sourceText: sourceText, color: color)
@@ -246,6 +257,7 @@ class IbarotTextVC: NSViewController {
             viewModel.resetContentState()
         }
         viewModel.currentBook = book
+        if viewModel.selectedTextVersion == nil { lastSearchVersion = nil }
 
         // Update window title
         viewModel.updateWindowTitle(
@@ -587,11 +599,14 @@ extension IbarotTextVC: OptionSearchDelegate {
                                 query: String, mode: SearchMode?, nearDistance: Int) async {
         guard let locator = result.backendLocator, let work = book.backendLocator,
               locator.backend == work.backend, locator.workKey == work.workKey else { return }
+        let edition = MacReaderSearchEdition(current: currentBook?.backendLocator,
+            selected: viewModel.selectedTextVersion, previousHit: lastSearchVersion,
+            hit: locator, title: result.versionTitle, language: result.resultLanguage)
         cancelPendingBackendPresentation()
         didChangeBook(book: book)
+        lastSearchVersion = edition.hitVersion
         guard let load = viewModel.beginMacBackendContent(book: book, locator: locator,
-            versionIntent: .init(searchBackend: locator.backend,
-                title: result.versionTitle, language: result.resultLanguage, workKey: locator.workKey)) else { return }
+            versionIntent: edition.intent) else { return }
         await awaitBackendPresentation(load, query: query, mode: mode, nearDistance: nearDistance)
     }
 
@@ -781,6 +796,7 @@ extension IbarotTextVC: ReaderStateComponent {
         // A backend book is not owned by the original catalog; its saved
         // locator is authoritative and must be restored before that lookup.
         if stateBook.backendLocator != nil {
+            lastSearchVersion = nil
             cancelPendingBackendPresentation()
             pendingSidebarRestoreState = nil
             libraryVC?.dataVM.viewModel.selectedBookId = stateBook.id

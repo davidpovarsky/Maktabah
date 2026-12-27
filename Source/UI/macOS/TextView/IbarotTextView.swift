@@ -14,6 +14,7 @@ class IbarotTextView: NSTextView {
     let renderer = ArabicTextRenderer()
     var viewModel: ReaderViewModel?
 
+    var onMakeAnnotationDraft: ((NSRange, NSColor, String) -> Annotation?)?
     var onAddAnnotation: ((NSRange, NSColor, AnnotationMode, String) -> Void)?
     var onUpdateAnnotation: ((Annotation) -> Void)?
     var onDeleteAnnotation: ((Int64) -> Void)?
@@ -814,8 +815,8 @@ class IbarotTextView: NSTextView {
         guard selection.location != NSNotFound,
               selection.location >= 0,
               selection.length > 0,
-              let bkId, let contentId,
-              let page, let part
+              bkId != nil, contentId != nil,
+              page != nil, part != nil
         else { return }
 
         let overlapping = annotations.first {
@@ -828,37 +829,9 @@ class IbarotTextView: NSTextView {
             return
         }
 
-        let calculator = ArabicRangeCalculator()
-
-        let ns = sourceTextForAnnotations() as NSString
-        guard selection.location + selection.length <= ns.length else { return }
-        let selectedText = ns.substring(with: selection)
-        let (rangeWithDiacritics, rangeWithoutDiacritics) =
-            calculator.calculateRanges(
-                for: selection,
-                in: sourceTextForAnnotations(),
-                selectedText: selectedText,
-                diacriticsText: diacriticsText,
-                showHarakat: state.showHarakat
-            )
-
-        let ann = Annotation(
-            id: nil,
-            bkId: bkId,
-            contentId: contentId,
-            range: rangeWithoutDiacritics,
-            rangeDiacritics: rangeWithDiacritics,
-            colorHex: state.lastUsedColor(),
-            type: .highlight,
-            note: nil,
-            createdAt: Int64(Date().timeIntervalSince1970),
-            context: ns.substring(with: selection),
-            page: page,
-            part: part,
-            tags: []
-        )
-
-        presentAnnotationEditor(ann, displayedRange: displayedSelection)
+        guard let color = UserDefaults.standard.recentHighlightColors.first,
+              let draft = onMakeAnnotationDraft?(selection, color, sourceTextForAnnotations()) else { return }
+        presentAnnotationEditor(draft, displayedRange: displayedSelection)
     }
 
     func refreshAnnotations() {
@@ -893,10 +866,15 @@ class IbarotTextView: NSTextView {
 
         editor.onSave = { [weak self, weak pop] updated in
             do {
-                if updated.id == nil {
-                    try AnnotationStore.shared.addAnnotation(updated)
+                let store = AnnotationStore.shared
+                if let id = updated.id {
+                    // The store also publishes this value to its cache and CloudKit.
+                    if let stored = try store.repository.loadAnnotationById(id) {
+                        try store.updateAnnotation(CrossBackendAnnotationResolver.preservingCoordinates(
+                            of: stored, in: updated))
+                    }
                 } else {
-                    try AnnotationStore.shared.updateAnnotation(updated)
+                    try store.addAnnotation(updated)
                 }
             } catch {
                 Logger.annotations.error("Gagal menyimpan/update anotasi: \(error.localizedDescription, privacy: .public)")

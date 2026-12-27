@@ -1,5 +1,11 @@
 # Maayanot changes
 
+## Mac reader notes and search (2026-12-27)
+
+- **Before:** new notes lacked a segment, and search could replace the open work’s edition.
+- **Now:** notes use the reader’s draft so the resolver can place them. Edits keep stored ranges. A chosen or restored edition wins for the same backend and work.
+- **Do not break:** keep overlapping marks, other works’ search rules and a later hit’s ability to replace an earlier hit. Tested in `MacReaderEditionTests`.
+
 ## Source and licence in the book's details (2026-12-27)
 
 - **Before:** the details showed no licence, and a source only for books of the Otzaria library.
