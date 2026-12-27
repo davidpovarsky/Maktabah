@@ -5,6 +5,31 @@ cd "$(dirname "$(readlink -f "$0")")"
 python_image=$(sed -n 's/.*image: \(python:.*\)/\1/p' compose.yaml)
 tool() { docker run --rm --network none -v "$PWD:/site" -e PYTHONPATH=/site/app/python -e PYTHONDONTWRITEBYTECODE=1 "${extra[@]}" "$python_image" python "$@"; }
 extra=()
+certificates() {
+    # A directory bind survives atomic replacement. Never expose staging or CA keys.
+    install -d -o 12001 -g 12001 -m 700 certs/gateway
+    for file in fullchain.pem privkey.pem; do
+        install -o 12001 -g 12001 -m 600 "certs/$file" "certs/gateway/.$file"
+        mv -fT "certs/gateway/.$file" "certs/gateway/$file"
+    done
+}
+prepare_volumes() {
+    local project db nats files key volume
+    read -r project db nats files <<< "$1"
+    test -n "$files"
+    extra=()
+    for key in db nats room-files; do
+        case "$key" in db) volume=$db ;; nats) volume=$nats ;; room-files) volume=$files ;; esac
+        if ! docker volume inspect "$volume" >/dev/null 2>&1; then
+            docker volume create --label "com.docker.compose.project=$project" \
+                --label "com.docker.compose.volume=$key" "$volume" >/dev/null
+        fi
+        extra+=(-v "$volume:/volumes/$key")
+    done
+    docker run --rm --network none --read-only --cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE \
+        --cap-add FOWNER --security-opt no-new-privileges -v "$PWD/keep.py:/keep.py:ro" \
+        "${extra[@]}" "$python_image" python -B /keep.py volumes
+}
 case "${1:-}" in
   setup) # <site name> <TURN name> <public IPv4>
     sha256sum --quiet -c SHA256SUMS
@@ -13,7 +38,9 @@ case "${1:-}" in
   up|restart)
     test -s certs/fullchain.pem && test -s certs/privkey.pem || { echo "Put fullchain.pem and privkey.pem in certs/"; exit 1; }
     extra=(-i)
-    docker compose config --format json net | tool /site/keep.py check-network
+    volumes=$(docker compose config --format json | tool /site/keep.py check-network)
+    prepare_volumes "$volumes"
+    certificates
     # A parallel Compose restart can leave peers trying to join a stopped net container.
     if [[ $1 == restart ]]; then docker compose stop; fi
     docker compose up -d --wait --wait-timeout 180
@@ -58,6 +85,7 @@ P
     docker compose exec -T broker python /app/server/broker.py --db /data/meetings.sqlite3 issue-owner --output - --hours "${2:-24}" ;;
   new-certificate)
     grep -Fq 'include /etc/nginx/turn-tls.conf;' config/nginx.conf || { echo "Restore this installation with the new release first."; exit 1; }
+    certificates
     docker compose exec -T gateway nginx -t
     docker compose exec -T gateway nginx -s reload ;;
   backup) tool /site/keep.py backup ;;

@@ -10,7 +10,7 @@ from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
 
-from keep import INTERNAL_IP
+from keep import INTERNAL_IP, secure_config
 
 ACCOUNT, USER, CURVE, SEED = 0, 20 << 3, 23 << 3, 18 << 3
 
@@ -120,17 +120,16 @@ def main(root, domain, turn_domain, public_ip):
     config.mkdir(mode=0o700)
     # The broker does not run as root; it can read its own part only.
     (config / "broker").mkdir()
-    os.chown(config / "broker", 1000, 1000)
     (root / "data").mkdir(exist_ok=True)
     (root / "data/broker").mkdir(exist_ok=True)
-    os.chown(root / "data/broker", 1000, 1000)
+    os.chown(root / "data/broker", 12002, 12002)
     origin = f"https://{domain}"
     write(config / "broker/broker.json", {
         "mode": "private-staging", "key": keys["media"], "secret": keys["mediaSecret"],
         "url": f"wss://{domain}/pnm/livekit", "origins": [origin], "allowLocalhost": True,
         "adminURL": "http://127.0.0.1:7880",
         "pnm": {"origin": "http://127.0.0.1:18080", "key": keys["room"], "secret": keys["roomSecret"],
-                "studyOrigin": origin}}, owner=1000)
+                "studyOrigin": origin}})
     write(config / "room.yaml", room_config(domain, keys, password, user, issuer, curve))
     write(config / "nats.conf", nats_config(user_public, issuer_public, curve_public))
     write(config / "db.env", f"MYSQL_ROOT_PASSWORD={secrets.token_hex(24)}\nMYSQL_DATABASE=plugnmeet\n"
@@ -153,6 +152,7 @@ def main(root, domain, turn_domain, public_ip):
     gateway = (root / "nginx.conf").read_text().replace("TURN_DOMAIN", turn_domain).replace("DOMAIN", domain)
     write(config / "nginx.conf", gateway)
     write(root / ".env", f"DOMAIN={domain}\nTURN_DOMAIN={turn_domain}\nPUBLIC_IP={public_ip}\n")
+    secure_config(root)
 
 
 if __name__ == "__main__":

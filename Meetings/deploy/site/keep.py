@@ -4,6 +4,8 @@ Rooms, messages and files are left out on purpose. They live for a day, and a co
 """
 import json
 import os
+import re
+import secrets
 import sqlite3
 import sys
 import tarfile
@@ -72,6 +74,66 @@ def migrate_turn_tls(turn):
     turn.update(external_tls=True, tls_port=5350)
 
 
+def secure_config(root):
+    config = root / "config"
+    for path in (config, config / "broker", root / "data"):
+        os.chown(path, 0, 0)
+        path.chmod(0o700)
+    room_path, media_path = config / "room.yaml", config / "media.yaml"
+    if room_path.exists():
+        room, media = (json.loads(p.read_text()) for p in (room_path, media_path))
+        password = room["redis_info"]["password"] or secrets.token_hex(32)
+        if not re.fullmatch("[a-f0-9]{64}", password):
+            sys.exit("Custom Valkey credentials. Check the configuration before upgrading.")
+        room["redis_info"]["password"] = media["redis"]["password"] = password
+        for path, data in ((room_path, room), (media_path, media)):
+            path.write_text(json.dumps(data, indent=1) + "\n")
+        (config / "valkey.conf").write_text('bind 127.0.0.1\nsave ""\nrequirepass ' + password + '\n')
+    gateway = config / "nginx.conf"
+    if gateway.exists():
+        original = gateway.read_text()
+        if "proxy_set_header X-Real-IP" not in original:
+            gateway.write_text(original.replace("proxy_set_header Host $http_host;",
+                "proxy_set_header Host $http_host;\n            proxy_set_header X-Real-IP $remote_addr;\n"
+                "            client_max_body_size 4m;"))
+    for name, group in {"nginx.conf": 12001, "broker/broker.json": 12002, "room.yaml": 12003,
+                        "media.yaml": 12004, "valkey.conf": 12005, "nats.conf": 12006,
+                        "db.env": 0, "../.env": 0}.items():
+        path = config / name
+        if path.exists():
+            os.chown(path, 0, group)
+            path.chmod(0o640 if group else 0o600)
+
+
+def public_ca(compose):
+    # Private test CAs used to share a directory with the TLS key.
+    folder = ROOT / "certs/room-ca"
+    folder.mkdir(exist_ok=True)
+    folder.chmod(0o755)
+    source = compose["services"]["room"]["environment"]["SSL_CERT_FILE"]
+    if source.startswith("/certs/"):
+        if not re.fullmatch(r"/certs/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*", source):
+            sys.exit("CA_FILE needs a public certificate directly under certs/")
+        chain = (ROOT / source[1:]).read_bytes()
+        certs = re.findall(rb"-----BEGIN CERTIFICATE-----[a-zA-Z0-9+/=\s]+-----END CERTIFICATE-----", chain)
+        if not certs:
+            sys.exit("No public certificate in CA_FILE")
+        target = folder / Path(source).name
+        target.write_bytes(b"\n".join(certs) + b"\n")
+        target.chmod(0o644)
+
+
+def prepare_volume(path, uid):
+    # Never recursively change a populated volume, particularly one still in use.
+    if any(path.iterdir()):
+        if path.stat().st_uid != uid or any(p.stat().st_uid != uid for p in path.iterdir()):
+            sys.exit(f"Old ownership on {path.name}. Stop the old release after backup, "
+                     "restore into a new folder and use a fresh COMPOSE_PROJECT_NAME. Keep the old volumes.")
+        return
+    os.chown(path, uid, uid)
+    path.chmod(0o700)
+
+
 def restore(source):
     if any(os.path.lexists(ROOT / name) for name in (".env", "config", "data")):
         sys.exit("Restore needs a folder without config and data. Nothing was changed.")
@@ -94,7 +156,8 @@ def restore(source):
             for row in values:
                 db.execute(f"INSERT INTO {table} VALUES ({','.join('?' * len(row))})", row)
     for path in (DATABASE.parent, DATABASE):
-        os.chown(path, 1000, 1000)
+        os.chown(path, 12002, 12002)
+    secure_config(ROOT)
     # Certificates are supplied separately. Leave any staged pair and webroot intact.
     (ROOT / "certs").mkdir(exist_ok=True)
     webroot = ROOT / "acme"
@@ -106,7 +169,15 @@ def restore(source):
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["check-network"]:
-        check_network(json.load(sys.stdin))
+        compose = json.load(sys.stdin)
+        check_network(compose)
+        if not (ROOT / "config/valkey.conf").is_file():
+            sys.exit("Restore a backup with this release before upgrading.")
+        public_ca(compose)
+        print(compose["name"], *(compose["volumes"][key]["name"] for key in ("db", "nats", "room-files")))
+    elif sys.argv[1:] == ["volumes"]:
+        for name, uid in (("db", 999), ("nats", 12006), ("room-files", 12002)):
+            prepare_volume(Path("/volumes") / name, uid)
     elif sys.argv[1:] == ["backup"]:
         backup()
     else:

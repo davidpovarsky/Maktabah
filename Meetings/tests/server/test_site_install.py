@@ -10,6 +10,16 @@ keep = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(keep)
 
 
+def fake_install(root):
+    # Exercise install and atomic renames without requiring root in the test suite.
+    install = root / "install"
+    install.write_text("""#!/bin/sh
+if [ "$1" = -d ]; then shift 5; set -- -d "$@"; else shift 4; fi
+exec /usr/bin/install "$@"
+""")
+    install.chmod(0o700)
+
+
 class Restart(unittest.TestCase):
     def test_restart_waits_for_all_stops_before_starting_in_dependency_order(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -20,10 +30,12 @@ class Restart(unittest.TestCase):
             (root / "certs").mkdir()
             for name in ("fullchain.pem", "privkey.pem"):
                 (root / "certs" / name).write_text("fixture")
+            fake_install(root)
             docker = root / "docker"
             docker.write_text("""#!/bin/sh
 echo "$1 $2" >> calls
 if [ "$1" = run ] || [ "$2" = exec ]; then cat >/dev/null; fi
+case "$*" in *check-network) echo "project db nats room-files" ;; esac
 """)
             docker.chmod(0o700)
             result = subprocess.run(["./meetings", "restart"], cwd=root, capture_output=True,
@@ -40,13 +52,18 @@ class Certificates(unittest.TestCase):
             root = pathlib.Path(folder)
             for name in ("meetings", "compose.yaml"):
                 (root / name).write_bytes((MEETINGS / "deploy/site" / name).read_bytes())
+            (root / "certs").mkdir()
+            for name in ("fullchain.pem", "privkey.pem"):
+                (root / "certs" / name).write_text("fixture")
             (root / "config").mkdir()
             (root / "config/nginx.conf").write_bytes((MEETINGS / "deploy/site/nginx.conf").read_bytes())
+            fake_install(root)
             docker = root / "docker"
             docker.write_text('#!/bin/sh\necho "$@" >> calls\n')
             docker.chmod(0o700)
             subprocess.run(["bash", "./meetings", "new-certificate"], cwd=root, check=True,
                            env={**os.environ, "PATH": folder + ":" + os.environ["PATH"]})
+            self.assertEqual((root / "certs/gateway/privkey.pem").read_text(), "fixture")
             self.assertEqual((root / "calls").read_text().splitlines(),
                              ["compose exec -T gateway nginx -t", "compose exec -T gateway nginx -s reload"])
 
