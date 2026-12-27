@@ -10,6 +10,9 @@ test('only editions that may be shared are offered, the preferred one first',()=
   const editions=[edition('Copyright',"Copyright",5),edition('Torat Emet','CC-BY-NC',3),edition('No derivatives','CC-BY-ND',3),edition('Unknown','unknown',9),edition('Missing',undefined,9),
     edition('Old','PD'),edition('Vilna','Public Domain',2),edition('Yiddish','CC0',8,{actualLanguage:'yi'}),edition('Translation','CC0',8,{isSource:false})];
   assert.deepEqual(permittedEditions(editions).map(e=>e.versionTitle),['Vilna','Old']);
+  const kitzur=[edition('Wikisource Kitzur Shulchan Aruch - Menukad','CC-BY-SA'),edition('On Your Way','Public Domain')];
+  assert.equal(permittedEditions(kitzur,'Kitzur Shulchan Arukh')[0].versionTitle,'On Your Way','the same edition as in the app');
+  assert.equal(permittedEditions([{...kitzur[1],license:'CC-BY-NC'}],'Kitzur Shulchan Arukh').length,0,'a preference never overrides the licence');
   for(const bad of ['CC-BY-NC-SA','cc-by-nc','',null,undefined,'CC'])assert.equal(sharingLicense(bad),undefined);
 });
 test('markup and nested footnotes are removed, text is kept',()=>{

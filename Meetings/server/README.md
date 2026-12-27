@@ -56,6 +56,34 @@ The ticket is written exclusively to a new mode-0600 file and is not printed.
 Never embed an owner ticket, session credential or signing secret in frontend
 bundles, committed fixtures, logs or screenshots.
 
+## Sign-in with an iTorah account (off by default)
+
+`accounts.py` lets a signed-in person open rooms without a new operator ticket each time. Guests still join by
+invitation and need no account. It follows the account flow of the corrections service: authorization code with PKCE,
+an Ed25519-signed access token of at most 900 seconds, and an opaque `__Host-meetings` cookie for 12 hours. Neither
+the access nor the refresh token is stored; the refresh token is revoked right after the exchange. The database holds
+a keyed hash of the account, never its identifier. It needs the Python package `cryptography`.
+
+Add `accounts` to the protected configuration:
+
+| Field | Meaning |
+| --- | --- |
+| `issuer` | Account server base, for example `https://api.itorah.pp.ua/oauth/meetings` |
+| `resource` | Audience of this service |
+| `callback` | `<web origin>/api/meetings/account/callback` |
+| `clientID` | Public client ID received at registration |
+| `publicKeyFile` | The account server's Ed25519 public key, PEM |
+| `secret` | At least 32 characters. Changing it disconnects accounts from their hosting permission |
+| `hosting` | `invited` (default): an account's first room needs an operator ticket. `any`: every iTorah account may host |
+
+An account can have 4 live rooms. On account deletion the account server calls
+`DELETE /internal/account/data` and then `DELETE /internal/account/account` on loopback, with an `account-deletion`
+token. Both end the person's rooms and delete their content. Never proxy `/internal/` publicly.
+
+Not done yet: the account server does not offer `/oauth/meetings`, a client is not registered, and its deletion
+flow does not call this service. All three change a live service and need the owner's approval.
+Checked only against `tests/e2e/fake-account-server.py`.
+
 ## Authorization and durability
 
 After a successful original invitation redemption, the wrapper issues a

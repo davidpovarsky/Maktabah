@@ -39,7 +39,7 @@ export async function readSection(ref:string,fetcher:Fetch=fetch):Promise<Librar
   const whole=!about.sections?.length;
   const sectionRef=whole?about.firstAvailableSectionRef:about.sectionRef;
   if(typeof sectionRef!=='string' || typeof about.indexTitle!=='string')throw new LibraryError('book_not_found',404);
-  const editions=permittedEditions((about.available_versions??[]) as Edition[]);
+  const editions=permittedEditions((about.available_versions??[]) as Edition[],about.indexTitle);
   if(!editions.length)throw new LibraryError('no_permitted_edition',404);
   for(const edition of editions.slice(0,4)){
     const arrived=!whole && about.ref===sectionRef && about.versions?.some((v:Edition)=>v.versionTitle===edition.versionTitle);

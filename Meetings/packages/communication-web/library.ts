@@ -8,9 +8,15 @@ const MAX_SEGMENTS=500,MAX_SEGMENT_BYTES=16384,MAX_BYTES=250*1024;
 const permitted=new Map([['public domain','Public Domain'],['pd','Public Domain'],['cc0','CC0'],['cc-by','CC BY'],['cc-by-sa','CC BY-SA']]);
 /** A missing, unknown, non-commercial or copyrighted licence is never permitted. */
 export const sharingLicense=(license:unknown)=>typeof license==='string'?permitted.get(license.trim().toLowerCase()):undefined;
-export function permittedEditions(versions:Edition[]):Edition[]{
+/** Where Sefaria's order differs from the edition the iTorah catalogue of permitted editions chose for the app. */
+const preferred:Record<string,string>={
+  'Kitzur Shulchan Arukh':'On Your Way',
+  'Mishneh Torah, Prayer and the Priestly Blessing':'Wikisource Mishneh Torah',
+};
+export function permittedEditions(versions:Edition[],bookID=''):Edition[]{
+  const rank=(v:Edition)=>v.versionTitle===preferred[bookID]?Infinity:Number(v.priority)||0;
   return versions.filter(v=>v.isSource && (v.actualLanguage??v.language)==='he' && sharingLicense(v.license))
-    .sort((a,b)=>(Number(b.priority)||0)-(Number(a.priority)||0));
+    .sort((a,b)=>rank(b)===rank(a)?0:rank(b)-rank(a));
 }
 
 const entities:Record<string,string>={nbsp:' ',thinsp:' ',ensp:' ',emsp:' ',amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",lrm:'',rlm:'',zwj:'',zwnj:''};

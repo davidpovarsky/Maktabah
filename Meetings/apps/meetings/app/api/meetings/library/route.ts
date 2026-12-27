@@ -1,5 +1,6 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {LibraryError,readSection,searchBooks} from '@itorah/web/libraryServer';
+import {brokerOrigin} from '../origins';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
 
@@ -11,10 +12,8 @@ const reply=(body:unknown,status=200)=>NextResponse.json(body,{status,headers:{'
 async function admitted(request:NextRequest){
   const auth=request.headers.get('authorization')??'';
   if(!/^Bearer [A-Za-z0-9._~-]{16,4096}$/.test(auth))return 401;
-  const origin=new URL(process.env.MEETINGS_BROKER_ORIGIN??'http://127.0.0.1:4318');
-  if(origin.protocol!=='https:' && !(origin.protocol==='http:' && ['127.0.0.1','localhost','[::1]'].includes(origin.hostname)))return 503;
   try{
-    const res=await fetch(new URL('/v2/session',origin),{headers:{Authorization:auth},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(8000)});
+    const res=await fetch(new URL('/v2/session',brokerOrigin()),{headers:{Authorization:auth},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(8000)});
     if(!res.ok)return res.status===429?429:res.status>=500?503:401;
     const {member}=await res.json();
     return member?.admission==='admitted'?200:403;

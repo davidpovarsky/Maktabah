@@ -24,10 +24,12 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 try:
     from . import pnm
     from . import upstream_broker as authority
+    from .accounts import Accounts
     from .store import APIError, Store, compact, exact_keys, reject
 except ImportError:
     import pnm
     import upstream_broker as authority
+    from accounts import Accounts
     from store import APIError, Store, compact, exact_keys, reject
 
 class LiveKitModerator:
@@ -118,6 +120,7 @@ class Server(ThreadingMixIn,authority.Server):
         if moderator is None and settings.get("adminURL"):
             moderator=LiveKitModerator(settings)
         self.store=Store(dbpath,storage_path,settings,clock=clock,moderator=moderator)
+        self.accounts=Accounts(self.store,settings["accounts"]) if settings.get("accounts") else None
         HTTPServer.__init__(self,addr,Handler)
 
     def process_request(self,request,client_address):
@@ -259,6 +262,11 @@ class Handler(authority.Handler):
             exact_keys(body,{"code","role","displayName"},{"title","admission"})
             return self.server.store.redeem(body["code"],body["role"],body["displayName"],
                        body.get("title","בית המדרש"),body.get("admission","hostApproval"))
+        if path=="/v2/account" or path.startswith("/v2/account/"):
+            return self._account(method,path[len("/v2/account"):],query)
+        if path in {"/internal/account/data","/internal/account/account"} and method=="DELETE":
+            reject(self.server.accounts is not None and not query,404,"not_found")
+            return self.server.accounts.erase(self.headers)
         token=self._token()
         self.server.rate_limit("session:"+hashlib.sha256(token.encode()).hexdigest(),360)
         store=self.server.store
@@ -353,6 +361,36 @@ class Handler(authority.Handler):
         if resource=="files" and len(tail)==1 and method=="GET":
             self._download(*store.download(token,room,tail[0]));return None
         raise APIError(404,"not_found")
+
+    def _account(self,method,action,query):
+        accounts=self.server.accounts
+        if (method,action)==("GET",""):
+            return accounts.view(self.headers) if accounts else {"enabled":False,"signedIn":False,"canHost":False}
+        reject(accounts is not None,404,"not_found")
+        if method=="GET" and action in {"/login","/callback"}:
+            self.server.rate_limit("login",240)
+            location,cookies=accounts.start() if action=="/login" else accounts.finish(query,self.headers)
+            self.send_response(303)
+            self.send_header("Location",location)
+            self._cookies(cookies)
+            return None
+        # The cookie travels by itself, so a page on another site must not be able to use it.
+        reject(method=="POST" and action in {"/logout","/rooms"} and not query,404,"not_found")
+        reject(self._origin() is not None,403,"origin_required")
+        body=self._body(2048)
+        if action=="/rooms":
+            self.server.rate_limit("redeem:"+self.client_address[0],40)
+            return accounts.open_room(self.headers,body)
+        exact_keys(body,set())
+        self.send_response(204)
+        self._cookies(accounts.logout(self.headers))
+        return None
+
+    def _cookies(self,cookies):
+        self._security_headers()
+        for cookie in cookies:self.send_header("Set-Cookie",cookie)
+        self.send_header("Content-Length","0")
+        self.end_headers()
 
     def _download(self,path,info):
         start,end=0,info["size"]-1

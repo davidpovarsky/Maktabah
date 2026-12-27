@@ -16,6 +16,10 @@ export function isTerminalSessionError(error:unknown):error is ApiError {
  return error instanceof ApiError&&[401,403,410].includes(error.status)&&
   ['session_required','session_expired','room_forbidden','membership_revoked','room_ended','room_expired'].includes(error.code);
 }
+export type Account={enabled:boolean;signedIn:boolean;canHost:boolean};
+export async function accountRequest<T>(action:''|'/rooms'|'/logout',body?:unknown):Promise<T>{
+ return call<T>('/api/meetings/account'+action,undefined,body);
+}
 export async function libraryRequest<T>(params:Record<string,string>,token:string,signal?:AbortSignal):Promise<T>{
  return call<T>('/api/meetings/library?'+new URLSearchParams(params),token,undefined,undefined,signal);
 }
@@ -24,6 +28,7 @@ export async function request<T>(path:string,token:string|undefined,body?:unknow
 }
 async function call<T>(url:string,token:string|undefined,body?:unknown,method?:string,signal?:AbortSignal):Promise<T>{
  const response=await fetch(url,{method:method??(body===undefined?'GET':'POST'),headers:{...(token?{Authorization:'Bearer '+token}:{}),...(body===undefined?{}:{'Content-Type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal,redirect:'error'});
+ if(response.status===204)return undefined as T;
  let value:unknown;try{value=await response.json();}catch{throw new ApiError('service_unavailable',response.status);}
  if(!response.ok){const data=value as {error?:string|{code?:string};code?:string};const code=typeof data.error==='string'?data.error:data.error?.code??data.code??'request_failed';throw new ApiError(code,response.status);}
  return value as T;
@@ -46,6 +51,9 @@ export function safeMessage(error:unknown,locale:Locale):string {
  conflict:['התוכן השתנה בינתיים. רעננו ונסו שוב.','The content changed. Refresh and try again.'],
  file_too_large:['הקובץ גדול מדי. אפשר לשתף עד 20 MB.','This file is too large. Share up to 20 MB.'],
  service_unavailable:['השירות אינו זמין כרגע. אפשר לנסות שוב.','The service is temporarily unavailable. Please try again.'],
+ sign_in_required:['צריך להיכנס שוב עם חשבון iTorah.','Sign in again with your iTorah account.'],
+ host_code_required:['כדי לפתוח חדר בפעם הראשונה צריך קוד מארח.','Your first room needs a host code.'],
+ too_many_rooms:['יש כרגע יותר מדי חדרים פתוחים. סיימו חדר קודם ונסו שוב.','Too many rooms are open. End an earlier room and try again.'],
  room_ended:['השיחה הסתיימה.','This meeting has ended.'],
  room_expired:['תוקף החדר הסתיים. אפשר להצטרף עם הזמנה חדשה.','This session has expired. Join with a new invitation.'],
  session_expired:['תוקף ההרשאה הסתיים. בקשו הזמנה חדשה מהמארח.','Your access has expired. Ask the host for a new invitation.'],
