@@ -451,12 +451,14 @@ extension OtzariaMaayanotBridge {
         let headings = (try? withDatabase { db -> [String] in
             guard try OtzariaDatabaseCapabilities(database: db).hasTable(OtzariaSchema.Table.lineTOC) else { return [] }
             return try db.fetch(query: """
-                WITH RECURSIVE path(parentId, textId, level) AS (
-                    SELECT te.parentId, te.textId, te.level FROM line ln
+                -- Visit each heading once, even if imported parent links form a cycle.
+                WITH RECURSIVE path(id, bookId, parentId, textId, level) AS (
+                    SELECT te.id, te.bookId, te.parentId, te.textId, te.level FROM line ln
                     JOIN line_toc lt ON lt.lineId = ln.id JOIN tocEntry te ON te.id = lt.tocEntryId
-                    WHERE ln.bookId = ? AND ln.lineIndex = ?
-                    UNION ALL
-                    SELECT te.parentId, te.textId, te.level FROM tocEntry te JOIN path ON te.id = path.parentId
+                    WHERE ln.bookId = ? AND ln.lineIndex = ? AND te.bookId = ln.bookId
+                    UNION
+                    SELECT te.id, te.bookId, te.parentId, te.textId, te.level FROM tocEntry te
+                    JOIN path ON te.id = path.parentId AND te.bookId = path.bookId
                 )
                 SELECT tt.text FROM path JOIN tocText tt ON tt.id = path.textId ORDER BY path.level LIMIT 12
                 """, parameters: [bookID, lineIndex]) { ($0.string(at: 0) ?? "").otsariaPlainText }

@@ -87,3 +87,7 @@ Open, all older than this fix and accepted for this version (found by reading th
 
 - A segment note could land on unrelated words when the book kept its number and title but the quoted line disappeared or became ambiguous. Require a verified place for segment notes so sync can retry them after the next library change. Keep legacy section coordinates and other backends unchanged. Covered by `testASegmentWaitsWhenOnlyTheBookNumberAndTitleStillMatch`.
 - Adding an imported UTF-16 offset and length could overflow and abort the entire notes import. Check the remaining line length by subtraction so an invalid quote cannot stop the next valid note. Covered by `testAnOverflowingImportedRangeDoesNotStopTheNextNote`.
+
+## Imported search references (2026-12-27)
+
+- Cyclic table-of-contents links blocked search results before the heading limit could apply. A malformed link could also label a hit with another book’s heading. Visit each entry once within the hit’s book, preserving heading order and the existing limit. `Tests/HQ/search/ImportedHeadingTests.swift` runs the query on four synthetic SQLite paths.
