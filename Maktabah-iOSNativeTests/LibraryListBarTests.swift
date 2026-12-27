@@ -48,6 +48,23 @@ final class LibraryListBarTests: XCTestCase {
         ((view as? V).map { [$0] } ?? []) + view.subviews.flatMap { views(type, in: $0) }
     }
 
+    /// In a narrow iPad window the field was wider than its room and lay under Settings and the bar's other buttons.
+    func testTheSearchFieldNeverReachesTheBarsButtons() {
+        typealias Room = LibrarySearchFieldRoom
+        for narrow in [true, false] {
+            for window in stride(from: CGFloat(320), through: 1400, by: 5) {
+                for buttons in 1...5 {
+                    let width = Room.width(window: window, isNarrow: narrow, buttonsBesideMenu: buttons)
+                    let room = window - Room.leadingSide - Room.menu - Room.button * CGFloat(buttons)
+                    XCTAssertTrue(width <= room || width == Room.magnifierOnly, "\(window) pt, \(buttons) buttons: \(width)")
+                }
+            }
+        }
+        // The window in the owner's screenshot: the field was 315 pt wide.
+        XCTAssertLessThan(Room.width(window: 585, isNarrow: true, buttonsBesideMenu: 4), 150)
+        XCTAssertEqual(Room.width(window: 1366, isNarrow: false, buttonsBesideMenu: 1), 440)
+    }
+
     func testTheBarFollowsTheListUnderAMarker() async throws {
         let page = NavigationStack {
             Rows().ignoresSafeArea().markerInFrontOfList { Marker() }

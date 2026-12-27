@@ -92,9 +92,21 @@ struct iPadLayout: View {
         bManager.activeTab == nil ? Color.appBackground : TextViewState.shared.backgroundColor.color
     }
 
-    /// Centred on the window, leaving the buttons their room on both sides.
+    /// The search field gets what the bar's buttons leave, so it never lies under them.
     private var librarySearchWidth: CGFloat {
-        min(440, max(130, windowWidth - (horizontalSizeClass == .compact ? 270 : 360)))
+        let library = bManager.libraryViewModel
+        var buttons = 1 // the assistant
+        if libraryShowsList { buttons += 1 }
+        if bManager.activeTab != nil { buttons += 1 }
+        if !library.searchQuery.isEmpty { buttons += 1 }
+        if library.isSelectionMode {
+            buttons += 1 // Done
+        } else if libraryShowsList || !library.searchQuery.isEmpty {
+            if library.supportsAuthorGrouping { buttons += 1 }
+            if library.supportsDownloadedFilter { buttons += 1 }
+        }
+        return LibrarySearchFieldRoom.width(window: windowWidth, isNarrow: horizontalSizeClass == .compact,
+                                            buttonsBesideMenu: buttons)
     }
 
     /// The reader's bottom bar spans the window, also with the book in place:

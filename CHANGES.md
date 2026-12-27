@@ -1,5 +1,16 @@
 # Maayanot changes
 
+## The library's search field in a narrow iPad window (2026-12-27)
+
+- **Before:** the field's width was the window less a fixed 270 pt. With the list's own buttons on the bar it was wider
+  than its room, and the system drew it under Settings on one side and the assistant on the other.
+- **Now:** the width is what the buttons on the bar leave (`LibrarySearchFieldRoom`). Without room for the words only the
+  magnifier stays; it opens the same search window.
+- **Why:** David's screenshot of a split screen.
+- **Do not break:** a button added to the library's bar must be counted in `iPadLayout.librarySearchWidth`.
+- **Test:** `LibraryListBarTests.testTheSearchFieldNeverReachesTheBarsButtons` checks the widths, not the drawn screen.
+  Not yet built or seen on a device.
+
 ## Embedded Sefaria after a library switch
 
 - **First request.** Delayed cleanup could cancel the first request in the library just chosen. Both switch paths now retire only the library being left. Embedded Sefaria cancels requests from that visit even if the reader switches back immediately. A failed switch must leave current requests alone. The two switch tests in `SefariaLifecycleTests` cover this.
