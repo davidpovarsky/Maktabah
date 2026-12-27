@@ -233,12 +233,26 @@ struct MaayanotHanlinLauncherSettingsRow: View {
         })
     }
 
+    private func title(_ style: HanlinLauncherStyle?) -> String {
+        switch style {
+        case .toolbarCapsule: text("In the Toolbar", "בסרגל הכלים")
+        case .floatingCapsule: text("Floating", "צף")
+        case .quickComposer: text("Question Field", "שורת שאלה")
+        case nil: text("Hidden", "מוסתר")
+        }
+    }
+
     var body: some View {
-        Picker(text("\(MaayanotName.hanlin.english) Button", "הכפתור של \(MaayanotName.hanlin.hebrew)"), icon: .assistant, selection: choice) {
-            Label(text("In the Toolbar", "בסרגל הכלים"), icon: .launcherInToolbar).tag(HanlinLauncherStyle?.some(.toolbarCapsule))
-            Label(text("Floating", "צף"), icon: .launcherFloating).tag(HanlinLauncherStyle?.some(.floatingCapsule))
-            Label(text("Question Field", "שורת שאלה"), icon: .launcherQuestionField).tag(HanlinLauncherStyle?.some(.quickComposer))
-            Label(text("Hidden", "מוסתר"), icon: .hide).tag(HanlinLauncherStyle?.none)
+        Picker(selection: choice) {
+            Label(title(.toolbarCapsule), icon: .launcherInToolbar).tag(HanlinLauncherStyle?.some(.toolbarCapsule))
+            Label(title(.floatingCapsule), icon: .launcherFloating).tag(HanlinLauncherStyle?.some(.floatingCapsule))
+            Label(title(.quickComposer), icon: .launcherQuestionField).tag(HanlinLauncherStyle?.some(.quickComposer))
+            Label(title(nil), icon: .hide).tag(HanlinLauncherStyle?.none)
+        } label: {
+            Label(text("\(MaayanotName.hanlin.english) Button", "הכפתור של \(MaayanotName.hanlin.hebrew)"), icon: .assistant)
+        } currentValueLabel: {
+            // The word alone: the row sets a choice's icon against its word.
+            Text(title(choice.wrappedValue))
         }
         .accessibilityIdentifier("settings-assistant-button")
     }

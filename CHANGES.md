@@ -6,6 +6,7 @@
 - **Buttons on each commentary.** The actions were only inside the menu of the name. Bookmark, copy with source, and fold now have buttons, also when one commentator is shown without its name on the iPhone. Keep the menu too. A folded commentary stays folded in its tab. Guarded by `testAFoldedCommentaryIsKeptWithTheTab`.
 - **A long commentary scrolls in its own box.** It was cut after twelve lines until "Continue Reading". The whole comment is now in a box of that height, and can still be opened in full. The box has no frame, only a fade at its edges. Keep it out of the pane beside the text, which already scrolls. Guarded by `testTheBoxShowsWhatIsHiddenAboveAndBelow`.
 - **Bookmarks of single commentaries.** A favorite holds one star for a whole book and clears the others, so bookmarks have a list of their own, shown in History under Favorites, on this device only. Never write over a list that cannot be read. Guarded by the bookmark tests in `StudyCommentaryToolsTests`.
+- **View Options rows.** The rows for the layout, the text and the assistant's button showed the chosen icon against its word, and at the largest text size the layout's word was cut to "…". They now show the word alone; the open menu keeps its icons. "Commentary Size" stays on one line at ordinary text sizes and may wrap at accessibility sizes. No automated test covers how these rows look.
 
 ## Embedded Sefaria after a library switch
 
