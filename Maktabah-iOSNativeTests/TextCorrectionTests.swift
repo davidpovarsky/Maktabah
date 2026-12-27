@@ -52,8 +52,8 @@ final class TextCorrectionTests: XCTestCase {
         XCTAssertEqual(links, ["correction", "annotation", "correction"])
     }
 
-    /// Trying again can't help an account that was not invited to the closed trial, so it must not be offered.
-    @MainActor func testAnAccountThatWasNotInvitedIsToldSo() {
+    /// Trying again can't help an account that the server does not admit, so it must not be offered.
+    @MainActor func testAnAccountWithoutAccessIsToldSo() {
         let refused = TextCorrections.explanation(NotesSyncError.server(code: "forbidden", status: 403))
         XCTAssertNotEqual(refused, TextCorrections.explanation(NotesSyncError.server(code: "", status: 500)))
     }
