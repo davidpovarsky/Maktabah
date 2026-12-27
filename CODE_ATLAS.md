@@ -57,7 +57,7 @@
   docs/  (2539)
   maktabah_otsaria_phase1.zip
   mkdocs.yml
-  tools/  (174)
+  tools/  (177)
 ```
 
 ### התפלגות נתיבים (codex/maayanot-integration-20261222)

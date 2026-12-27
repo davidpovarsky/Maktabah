@@ -1223,3 +1223,7 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaayanotOpening.swift`; one line in `MaayanotApp.init` and one modifier in `iOSBootstrapView`.
 - **Test:** `MaayanotOpeningTests`. It reads the colours into four variables each: with `&array[i]` four times in one call the
   whole test bundle did not compile (2026-12-27).
+
+### Compare library coverage by work (2026-12-27)
+
+The sealed catalogue can have several editions or hundreds of page records for one work. Count coverage in a separate offline report using publisher identities and title evidence. A filename alone cannot grant distribution rights. Keep ambiguous matches separate and retain publisher review holds. Do not use these groups for navigation, change the internal data or restrict user imports. Rejected comparing file totals because the units differ between publishers. Guarded by `tools/test_library_gap.py`.
