@@ -1115,27 +1115,31 @@ enum EmbeddedHebrewReference {
         }
         guard let best, !ambiguous else { return nil }
         var rest = text.dropFirst(best.title.count).trimmingCharacters(in: .whitespaces)
+        // The app appends ":ג׳" to a section label such as "י״ב ע״ב".
         // Only a tractate's separate amud label means a side. Elsewhere ע״ב is 72.
+        var side: String?
         if best.work.categories.contains("Talmud") {
             if rest.hasPrefix("דף ") { rest = String(rest.dropFirst(3)).trimmingCharacters(in: .whitespaces) }
-            let words = rest.split(whereSeparator: \.isWhitespace)
+            let section = rest.prefix { $0 != ":" }
+            let words = section.split(whereSeparator: \.isWhitespace)
             if words.count == 2 {
                 switch words[1] {
-                case "ע״א", "ע\"א": rest = words[0] + "."
-                case "ע״ב", "ע\"ב": rest = words[0] + ":"
+                case "ע״א", "ע\"א": side = "a"
+                case "ע״ב", "ע\"ב": side = "b"
                 default: break
                 }
+                if side != nil { rest = String(words[0]) + rest.dropFirst(section.count) }
             }
         }
-        guard let address = address(rest) else { return nil }
+        guard let address = address(rest, side: side) else { return nil }
         return best.work.locator.workKey + " " + address
     }
 
     /// "כג:ד" -> "23:4", "כג ד" -> "23:4", "ב." -> "2a", "ב:" -> "2b".
-    static func address(_ text: String) -> String? {
+    static func address(_ text: String, side: String? = nil) -> String? {
         var parts: [String] = []
         var token = ""
-        var amud: String?
+        var amud = side
         func flush() -> Bool {
             guard !token.isEmpty else { return true }
             guard let number = number(token) else { return false }

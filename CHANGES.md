@@ -57,6 +57,25 @@ Open, all older than this fix and accepted for this version (found by reading th
 - **Do not break:** `Scripts/check-icon-literals.py`; `MaayanotIconTests` checks that every icon is a real symbol and
   that options standing side by side do not share one.
 
+## Embedded Hebrew references (2026-12-27)
+
+- A displayed Talmud side became segment 71 or 72, and a segment after a dot disappeared. Read the separate side in a Talmud title’s address and keep the segment. Other works must retain numeric ע״ב.
+- Appending a segment to a displayed side (י״ב ע״ב:ג׳) still read the side as 72. Parse the side on the section alone and retain the segment. Preserve both sides and numbered sections outside the Talmud.
+- An exact Hebrew title shared by different works picked the first catalogue row. Leave that ambiguity to the resolver and keep a unique longer title or repeated rows of one work. Covered in `PassageLookupGuardTests`.
+
+## Hebrew abbreviation highlights (2026-12-27)
+
+- Splitting a marked abbreviation like רש״י sent unrelated fragments to the reader. Keep internal quotes between Hebrew letters, including pointed letters. Preserve maqaf boundaries, outer punctuation and the original UTF-16 span. Covered by `HebrewSnippetTermsTests`.
+
+## Multi-term Sefaria pages (2026-12-27)
+
+- Re-sorting a growing union or intersection could repeat a whole page and hide later hits. Keep returned positions within a search, reset them on a new submission and check cancellation before advancing the streams. Respect reversed relevance and break ties by edition.
+- The intersection dropped the matching version and language, so the reader could open another edition. Carry both through with the locator. Keep partial results on later failure. Covered by the two Boolean page tests in `SefariaTextBeforeContentsTests`.
+
+## Literal Otzaria fallback search (2026-12-27)
+
+- Bound terms containing `%` or `_` still matched unrelated lines in the uncompressed LIKE fallback. Escape both wildcards and the escape character. Keep the surrounding substring match, parameter binding and FTS path. `Tests/HQ/search/OtzariaLiteralLike.sh` checks the generated SQL and values.
+
 ## PR 161 · d5c52dbd..2a1bdb84
 
 ### Notes and test targets
@@ -82,21 +101,3 @@ Open, all older than this fix and accepted for this version (found by reading th
 - **Long passages and study links** (`8675a463`). The line-count fix and the app rename were on separate SDK branches. Pin HanlinSDK `803f167b` to include both. Count lines in the measured height so the last word remains visible, and keep study links on the registered `maayanot://` scheme. No direct app regression test found for either behaviour.
 - **Saved books** (`76a83b56`). A failed restore flashed a server error before the library could confirm the book was missing. Keep loading through the lookup but show connection errors immediately, including the online library's own `unavailableOffline`. Retry after another failure and ignore stale answers. `ReaderLoadingStateTests` checks waiting, retry and offline errors. `MissingBookSwitchTests` guards saved tabs and reading places.
 - **Missing text** (`76a83b56`, corrected after the review of PR 161). The reader page showed HTTP 404. It now says that the text was not found in the library. Only the reader says so (`ReaderViewModel.failureText`): in a search a 404 is a fault of the service, so the shared error keeps its status. `ReaderLoadingStateTests.testASavedBookKeepsLoadingUntilItIsKnownWhetherItIsMissing` and `SearchServerErrorMessageTests` guard the two sides.
-
-## Embedded Hebrew references (2026-12-27)
-
-- A displayed Talmud side became segment 71 or 72, and a segment after a dot disappeared. Read the separate side in a Talmud title’s address and keep the segment. Other works must retain numeric ע״ב.
-- An exact Hebrew title shared by different works picked the first catalogue row. Leave that ambiguity to the resolver and keep a unique longer title or repeated rows of one work. Covered in `PassageLookupGuardTests`.
-
-## Hebrew abbreviation highlights (2026-12-27)
-
-- Splitting a marked abbreviation like רש״י sent unrelated fragments to the reader. Keep internal quotes between Hebrew letters, including pointed letters. Preserve maqaf boundaries, outer punctuation and the original UTF-16 span. Covered by `HebrewSnippetTermsTests`.
-
-## Multi-term Sefaria pages (2026-12-27)
-
-- Re-sorting a growing union or intersection could repeat a whole page and hide later hits. Keep returned positions within a search, reset them on a new submission and check cancellation before advancing the streams. Respect reversed relevance and break ties by edition.
-- The intersection dropped the matching version and language, so the reader could open another edition. Carry both through with the locator. Keep partial results on later failure. Covered by the two Boolean page tests in `SefariaTextBeforeContentsTests`.
-
-## Literal Otzaria fallback search (2026-12-27)
-
-- Bound terms containing `%` or `_` still matched unrelated lines in the uncompressed LIKE fallback. Escape both wildcards and the escape character. Keep the surrounding substring match, parameter binding and FTS path. `Tests/HQ/search/OtzariaLiteralLike.sh` checks the generated SQL and values.

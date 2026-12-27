@@ -1263,3 +1263,6 @@ first compiled and run in the second integration build. Until then they are unpr
 
 ### Literal fallback terms (2026-12-27)
 - Escape LIKE metacharacters in the bound value. Stripping them would lose the literal query, and the fallback must keep its existing case handling.
+
+### Talmud segment references (2026-12-27)
+- Read the separate side before the segment suffix added by `hebrewSegmentRef`. Replacing it with a colon loses side B when another number follows. Covered by `PassageLookupGuardTests`.

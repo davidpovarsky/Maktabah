@@ -216,6 +216,7 @@ final class PassageLookupGuardTests: XCTestCase {
         for page in ["2a", "12b", "15a", "16b", "101a"] {
             let title = TalmudHebrewAddressFormatter.format(address: page)
             XCTAssertEqual(EmbeddedHebrewReference.english("ברכות " + title, works: [work]), "Berakhot " + page)
+            XCTAssertEqual(EmbeddedHebrewReference.english("ברכות " + title + ":ג׳", works: [work]), "Berakhot " + page + ":3")
         }
         XCTAssertEqual(EmbeddedHebrewReference.english("ברכות דף י״ב ע\"ב", works: [work]), "Berakhot 12b")
         XCTAssertEqual(EmbeddedHebrewReference.address("ב. ג"), "2a:3")
