@@ -26,7 +26,7 @@ struct GlobalSearchHistoryContent: View {
                         }
                         .accessibilityIdentifier("global-search-history-\(query)")
                         .swipeActions {
-                            Button("Delete", role: .destructive) { viewModel.removeFromHistory(query) }
+                            Button("Delete", icon: .delete, role: .destructive) { viewModel.removeFromHistory(query) }
                         }
                     }
                 }
@@ -35,7 +35,7 @@ struct GlobalSearchHistoryContent: View {
                     HStack {
                         NativeSearchHistoryHeading()
                         Spacer()
-                        Button("Clear All") {
+                        Button("Clear All", icon: .clearHistory) {
                             for query in viewModel.searchHistory { viewModel.removeFromHistory(query) }
                         }
                         .accessibilityIdentifier("global-search-history-clear")

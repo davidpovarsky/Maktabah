@@ -6,6 +6,20 @@
 - **Returning during a download.** A quick return could leave the old online install running or let an old embedded removal cancel new reads. Cancel the online install at the switch. Finishing a retired embedded operation must leave the new visit alone. `SefariaLifecycleTests` holds a removal open across both switches.
 - **Runtime startup.** Installing the transport late could erase the listener and ready signals. The bridge now processes native calls in order, stops reporting ready while a replacement waits and ignores callbacks from a replaced host. A new host must complete its own handshake within the existing deadline. `SefariaLifecycleTests` delays registration and sends stale callbacks after replacement.
 
+## Icons in every menu (2026-12-27)
+
+- **Before:** many menus, settings rows and search options were words only, beside others that had icons.
+- **Now:** actions, submenus and fixed options in menus, long-press menus, the iPad menu bar, swipe actions, settings
+  and option forms, and "Try Again" style buttons show an icon of the app's family. New meanings are in `MaayanotIcon`.
+  "Close Tab" has one icon everywhere, and the "Models" rows no longer show the assistant's.
+- **Why:** David asked for icons in all menus, end to end.
+- **Selection in a menu:** the search mode, search sort and "Display by" rows are `Toggle`s, so the tick stands
+  beside the row's icon. Do not return them to a `Button` whose icon is the tick.
+- **Words on purpose:** alerts and confirmations (iOS shows no icons there), Cancel, Done, Save and Close in bars
+  (an icon there replaces the word), segmented choices, and rows that are data.
+- **Do not break:** `Scripts/check-icon-literals.py`; `MaayanotIconTests` checks that every icon is a real symbol and
+  that options standing side by side do not share one.
+
 ## PR 161 · d5c52dbd..2a1bdb84
 
 ### Notes and test targets

@@ -11,11 +11,15 @@ struct NotesSyncSettingsRow: View {
             get: { sync.isOn },
             set: { $0 ? sync.turnOn() : sync.turnOff() }
         )) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(.Setting.notesSync)
-                detail
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+            Label {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(.Setting.notesSync)
+                    detail
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            } icon: {
+                Image(icon: .otherComputer)
             }
         }
         .controlSize(.regular)

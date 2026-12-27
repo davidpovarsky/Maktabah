@@ -56,9 +56,13 @@ struct SettingsView: View {
                             showFtsMigrationOverlay = true
                             #endif
                         } label: {
-                            Text(ftsManager.isOptimizationOnly
-                                ? .ftsOptimizationNowCountBtn(ftsManager.totalArchivesToMigrate)
-                                : .ftsMigrationUpdateIndexBtn(ftsManager.totalArchivesToMigrate))
+                            Label {
+                                Text(ftsManager.isOptimizationOnly
+                                    ? .ftsOptimizationNowCountBtn(ftsManager.totalArchivesToMigrate)
+                                    : .ftsMigrationUpdateIndexBtn(ftsManager.totalArchivesToMigrate))
+                            } icon: {
+                                Image(systemName: "arrow.triangle.2.circlepath")
+                            }
                         }
                     }
                 }
@@ -197,11 +201,15 @@ extension SettingsView {
     private var appearanceSection: some View {
         Section {
             Toggle(isOn: $viewModel.useDefaultTheme) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(.Setting.useSystemTheme)
-                    Text(.Setting.useSystemThemeDesc)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(.Setting.useSystemTheme)
+                        Text(.Setting.useSystemThemeDesc)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Image(systemName: "paintpalette")
                 }
             }
             .controlSize(.regular)
@@ -220,12 +228,14 @@ extension SettingsView {
                 NavigationLink {
                     OtzariaHanlinBridgeSettingsProjection(scene: hanlinBridgeScene)
                 } label: {
-                    Text(.Setting.assistantConnection)
+                    Label { Text(.Setting.assistantConnection) } icon: { Image(systemName: "link.circle") }
                 }
                 .accessibilityIdentifier("settings-hanlin-bridge")
             }
-            NavigationLink(MaayanotName.addOns.text) {
+            NavigationLink {
                 OtzariaMiniAppsPreferences()
+            } label: {
+                Label(MaayanotName.addOns.text, systemImage: "square.grid.2x2")
             }
             .accessibilityIdentifier("settings-miniapps-preferences")
             .maayanotSettingsComponent(.miniApps)
@@ -248,7 +258,7 @@ extension SettingsView {
             NavigationLink {
                 ZayitSearchAttributionView()
             } label: {
-                Text(.Setting.credits)
+                Label { Text(.Setting.credits) } icon: { Image(systemName: "doc.plaintext") }
             }
             .maayanotSettingsComponent(.searchCredits)
         }
@@ -276,7 +286,7 @@ extension SettingsView {
                 viewModel.runVacuum()
             }) {
                 HStack {
-                    Text(.Setting.optimizeDatabase)
+                    Label { Text(.Setting.optimizeDatabase) } icon: { Image(systemName: "speedometer") }
                     if viewModel.isVacuuming {
                         Spacer()
                         ProgressView()
@@ -331,7 +341,7 @@ extension SettingsView {
                     Text(backend.maayanotName.text).tag(backend)
                 }
             } label: {
-                Text(.Setting.bookSource)
+                Label { Text(.Setting.bookSource) } icon: { Image(systemName: "books.vertical") }
             }
             .accessibilityIdentifier("settings-library-source-picker")
             .maayanotSettingsComponent(.backend)
@@ -368,8 +378,10 @@ extension SettingsView {
 
             #if os(iOS)
             if backendCoordinator.activeBackendID == .otzaria {
-                NavigationLink("otzaria.update.title") {
+                NavigationLink {
                     OtzariaLibraryUpdateView()
+                } label: {
+                    Label("otzaria.update.title", systemImage: "arrow.triangle.2.circlepath")
                 }
                 .accessibilityIdentifier("settings-otzaria-library-updates")
                 .disabled(backendCoordinator.isTransitioning)
@@ -378,15 +390,20 @@ extension SettingsView {
 
             if backendCoordinator.activeCapabilities.contains(.offlineLibrary),
                backendCoordinator.offlineProvider() != nil {
-                NavigationLink("Manage Offline Library") {
+                NavigationLink {
                     OfflineLibraryManagementView()
+                } label: {
+                    // Not the drive: the search data row below has it.
+                    Label("Manage Offline Library", systemImage: "arrow.down.circle")
                 }
                 .maayanotSettingsComponent(.offline)
             }
 
             #if os(iOS)
-            NavigationLink(MaayanotName.searchData.text) {
+            NavigationLink {
                 SearchDataView(showsCloseButton: false)
+            } label: {
+                Label(MaayanotName.searchData.text, systemImage: "internaldrive")
             }
             .accessibilityIdentifier("settings-component-search-data")
             .maayanotSettingsComponent(.searchData)
@@ -404,11 +421,15 @@ extension SettingsView {
                 get: { viewModel.isBundleMode },
                 set: { viewModel.setBundleMode($0) }
             )) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(.Setting.bundleMode)
-                    Text(.Setting.bundleModeDesc)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(.Setting.bundleMode)
+                        Text(.Setting.bundleModeDesc)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Image(systemName: "shippingbox")
                 }
             }.controlSize(.regular)
             .maayanotSettingsComponent(.databaseMode)
@@ -420,11 +441,15 @@ extension SettingsView {
     private var searchSection: some View {
         Section {
             Toggle(isOn: $viewModel.recordSearchHistory) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(.Setting.readingHistory)
-                    Text(.Setting.readingHistoryDesc)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(.Setting.readingHistory)
+                        Text(.Setting.readingHistoryDesc)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Image(systemName: "clock")
                 }
             }
             .controlSize(.regular)
@@ -438,8 +463,8 @@ extension SettingsView {
     private var libraryStorageSection: some View {
         Section {
             if !viewModel.isBundleMode {
-                PathRow(label: .Setting.databaseFiles, path: viewModel.databaseFilesPath)
-                PathRow(label: .Setting.archiveFiles, path: viewModel.archiveFilesPath)
+                PathRow(label: .Setting.databaseFiles, path: viewModel.databaseFilesPath, systemImage: "externaldrive")
+                PathRow(label: .Setting.archiveFiles, path: viewModel.archiveFilesPath, systemImage: "books.vertical")
             }
 
             #if os(macOS)
@@ -453,7 +478,7 @@ extension SettingsView {
                     Button {
                         viewModel.cleanupBundledData()
                     } label: {
-                        Text(.Setting.cleanupDownloadedDataBundleMode)
+                        Label { Text(.Setting.cleanupDownloadedDataBundleMode) } icon: { Image(systemName: "trash") }
                     }
                     .foregroundColor(.red)
 
@@ -473,11 +498,15 @@ extension SettingsView {
                 get: { viewModel.useICloud },
                 set: { viewModel.setICloud($0) }
             )) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(.Setting.useCloudKit)
-                    Text(.Setting.useCloudKitDesc)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(.Setting.useCloudKit)
+                        Text(.Setting.useCloudKitDesc)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Image(systemName: "icloud")
                 }
             }
             .controlSize(.regular)
@@ -490,11 +519,15 @@ extension SettingsView {
             #endif
 
             Toggle(isOn: $viewModel.hideMissingBookAnnotations) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(.Setting.hideMissingBookAnnotations)
-                    Text(.Setting.hideMissingBookAnnotationsDesc)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(.Setting.hideMissingBookAnnotations)
+                        Text(.Setting.hideMissingBookAnnotationsDesc)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Image(systemName: "eye.slash")
                 }
             }
             .controlSize(.regular)
@@ -505,7 +538,7 @@ extension SettingsView {
             if viewModel.useICloud {
                 crossPlatformSyncToggle
             } else {
-                PathRow(label: .Setting.currentPath, path: viewModel.annotationsPath)
+                PathRow(label: .Setting.currentPath, path: viewModel.annotationsPath, systemImage: "externaldrive")
             }
             HStack {
                 chooseAnnotationsFolderButton
@@ -517,7 +550,7 @@ extension SettingsView {
             if viewModel.useICloud {
                 resynchroniseButton
             } else {
-                PathRow(label: .Setting.currentPath, path: viewModel.annotationsPath)
+                PathRow(label: .Setting.currentPath, path: viewModel.annotationsPath, systemImage: "externaldrive")
                 chooseAnnotationsFolderButton
             }
             #endif
@@ -550,14 +583,14 @@ extension SettingsView {
         Button {
             viewModel.chooseLibraryFolder()
         } label: {
-            Text(.Setting.chooseLibraryFolder)
+            Label { Text(.Setting.chooseLibraryFolder) } icon: { Image(systemName: "folder") }
         }
         .maayanotSettingsComponent(.storage)
 
         Button {
             viewModel.setBundleMode(true)
         } label: {
-            Text(.Setting.switchToBundleMode)
+            Label { Text(.Setting.switchToBundleMode) } icon: { Image(systemName: "shippingbox") }
         }
         .disabled(viewModel.isBundleMode)
     }
@@ -566,7 +599,7 @@ extension SettingsView {
         Button {
             viewModel.chooseAnnotationsFolder()
         } label: {
-            Text(.Setting.chooseAnnotationsFolder)
+            Label { Text(.Setting.chooseAnnotationsFolder) } icon: { Image(systemName: "folder") }
         }
         .disabled(viewModel.useICloud)
     }
@@ -575,7 +608,7 @@ extension SettingsView {
         Button {
             viewModel.resetCloudKitToken()
         } label: {
-            Text(.Setting.reSynchroniseAllData)
+            Label { Text(.Setting.reSynchroniseAllData) } icon: { Image(systemName: "arrow.counterclockwise.icloud") }
         }
         // It fetches everything again and deletes nothing, so it is not shown as destructive.
         .disabled(!viewModel.useICloud)
@@ -629,14 +662,18 @@ extension SettingsView {
                     get: { viewModel.enableAutoCoreVersionCheck },
                     set: { viewModel.setEnableAutoCoreVersionCheck($0) }
                 )) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(.Setting.libraryUpdate)
-                        Text(.Setting.semiAnnualCheck)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                        Text(.Setting.biAnnualRoutineCheckDesc)
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(.Setting.libraryUpdate)
+                            Text(.Setting.semiAnnualCheck)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            Text(.Setting.biAnnualRoutineCheckDesc)
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                        }
+                    } icon: {
+                        Image(systemName: "arrow.triangle.2.circlepath")
                     }
                 }
                 .controlSize(.regular)
@@ -653,7 +690,7 @@ extension SettingsView {
                 Button {
                     viewModel.openFullLibraryDownload()
                 } label: {
-                    Text(.Setting.downloadFullLibraryGoogleDrive)
+                    Label { Text(.Setting.downloadFullLibraryGoogleDrive) } icon: { Image(systemName: "icloud.and.arrow.down") }
                 }
                 .maayanotSettingsComponent(.downloads)
                 #if os(macOS)
@@ -698,17 +735,22 @@ private struct SettingsPageStyle: ViewModifier {
 private struct PathRow: View {
     let label: LocalizedStringResource
     let path: String
+    let systemImage: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(label)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            Text(path)
-                .font(.footnote)
-                .monospaced()
-                .textSelection(.enabled)
-                .foregroundStyle(path == "N/A" ? .tertiary : .primary)
+        Label {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(label)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Text(path)
+                    .font(.footnote)
+                    .monospaced()
+                    .textSelection(.enabled)
+                    .foregroundStyle(path == "N/A" ? .tertiary : .primary)
+            }
+        } icon: {
+            Image(systemName: systemImage)
         }
     }
 }

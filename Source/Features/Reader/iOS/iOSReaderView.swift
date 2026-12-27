@@ -137,18 +137,22 @@ struct iOSReaderView: View {
         }
     }
 
+    private func displayUnitSymbol(_ mode: OtzariaUnitMode) -> String {
+        switch mode {
+        case .line: "text.line.first.and.arrowtriangle.forward"
+        case .paragraph: "paragraphsign"
+        case .chapter: "text.book.closed.fill"
+        }
+    }
+
     private var displayUnitMenu: some View {
         Menu {
             ForEach(viewModel.otzariaAvailableUnitModes) { option in
-                Button {
-                    viewModel.setOtzariaUnitMode(option.mode)
-                } label: {
-                    if option.mode == viewModel.otzariaUnitMode {
-                        Label(displayUnitTitle(option.mode), systemImage: "checkmark")
-                    } else {
-                        Text(displayUnitTitle(option.mode))
-                    }
-                }
+                // A switch shows its tick beside the icon; the tick as the row's own icon would hide it.
+                Toggle(displayUnitTitle(option.mode), systemImage: displayUnitSymbol(option.mode), isOn: Binding(
+                    get: { option.mode == viewModel.otzariaUnitMode },
+                    set: { _ in viewModel.setOtzariaUnitMode(option.mode) }
+                ))
                 .accessibilityIdentifier("reader-display-unit-\(option.mode.storageValue)")
             }
         } label: {
@@ -635,7 +639,7 @@ struct ReaderLoadingOverlay: View {
                 VStack(spacing: 12) {
                     Text(text("The text could not be loaded", "לא הצלחנו לטעון את הטקסט")).font(.headline)
                     Text(message).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                    Button(text("Try Again", "ניסיון נוסף")) { retry() }
+                    Button(text("Try Again", "ניסיון נוסף"), systemImage: "arrow.clockwise") { retry() }
                         .buttonStyle(.bordered)
                         .accessibilityIdentifier("reader-load-retry")
                 }
