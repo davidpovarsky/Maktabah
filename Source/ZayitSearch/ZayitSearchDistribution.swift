@@ -1,3 +1,4 @@
+import CoreFoundation
 import CryptoKit
 import Foundation
 
@@ -234,8 +235,9 @@ enum ZayitSearchArtifactValidation: Sendable {
         var documents: UInt64 = 0
         for segment in segments {
             guard let id = segment["segment_id"] as? String, !id.isEmpty,
-                  segmentIDs.insert(id).inserted,
-                  let count = segment["max_doc"] as? UInt32,
+                  segmentIDs.insert(id.lowercased().replacingOccurrences(of: "-", with: "")).inserted,
+                  let number = segment["max_doc"] as? NSNumber,
+                  CFGetTypeID(number) != CFBooleanGetTypeID(), let count = number as? UInt32,
                   segment["deletes"] == nil || segment["deletes"] is NSNull else {
                 throw ZayitSearchDistributionError.validationFailed("invalid Tantivy index metadata")
             }

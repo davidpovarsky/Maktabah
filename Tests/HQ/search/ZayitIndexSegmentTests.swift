@@ -9,7 +9,9 @@ struct ZayitIndexSegmentTests {
         defer { try? fm.removeItem(at: root) }
 
         let meta = root.appendingPathComponent("meta.json")
-        let valid = #"{"schema":[{"name":"text"}],"segments":[{"segment_id":"a","max_doc":4},{"segment_id":"b","max_doc":6}]}"#
+        let first = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+        let second = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+        let valid = #"{"schema":[{"name":"text"}],"segments":[{"segment_id":"\#(first)","max_doc":1   },{"segment_id":"\#(second)","max_doc":9}]}"#
         let metadata = #"{"schema_version":3,"database_sha256":"test","index_documents":10}"#
         try Data(metadata.utf8).write(to: root.appendingPathComponent("zayit-index-metadata.json"))
         func part(_ name: String, _ text: String) -> ZayitSearchArtifactManifest.Part {
@@ -31,8 +33,10 @@ struct ZayitIndexSegmentTests {
 
         // Keep both file sizes and the package counts unchanged.
         var accepted = 0
-        for damaged in [valid.replacingOccurrences(of: ":6", with: ":0"),
-                        valid.replacingOccurrences(of: #""b""#, with: #""a""#)] {
+        for damaged in [valid.replacingOccurrences(of: ":9", with: ":0"),
+                        valid.replacingOccurrences(of: second, with: first),
+                        valid.replacingOccurrences(of: second, with: first.uppercased()),
+                        valid.replacingOccurrences(of: "1   ", with: "true")] {
             try Data(damaged.utf8).write(to: meta)
             do {
                 try ZayitSearchArtifactValidation.validate(root, manifest: manifest)

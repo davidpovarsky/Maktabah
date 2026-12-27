@@ -71,6 +71,20 @@ Open, all older than this fix and accepted for this version (found by reading th
 - **Do not break:** `Scripts/check-icon-literals.py`; `MaayanotIconTests` checks that every icon is a real symbol and
   that options standing side by side do not share one.
 
+## Zayit index metadata errors (2026-12-27)
+
+- A broken metadata file was reported as an outdated schema. The Swift folder validator now distinguishes damaged metadata from an incompatible version so callers can tell these failures apart. Keep the existing message, bounded reads and schema 3 requirement. Covered by `ZayitIndexAdmissionTests`.
+
+## Zayit package segment inventory (2026-12-27)
+
+- The installed-package check accepted a nonempty but incomplete or repeated Tantivy segment list even if it omitted indexed documents. Check unique segment IDs and total documents against the manifest before readiness. The original builder creates a fresh index without deletions. Preserve multi-segment indexes and count title and split documents, not just lines. Covered by `ZayitIndexSegmentTests`.
+
+- Review found that two spellings of one segment UUID counted twice and JSON `true` counted as one document. Compare UUIDs without case or hyphens and exclude booleans before converting counts. Keep valid one-document segments and reject same-size corruption in `ZayitIndexSegmentTests`.
+
+## Zayit native search failures (2026-12-27)
+
+- Swift callers received one generic engine error for unrelated failures. The bridge now distinguishes a missing, incompatible or unreadable index, a different or changed database, and an empty query using the current Rust ABI's message-only diagnostics. Keep the original message, unknown-error fallback, genuine zero pages, and cancellation/reset behavior. Recheck the diagnostic prefixes if Rust changes. Tested in `ZayitRepositoryStateAcceptance` with its C fixture.
+
 ## PR 161 · d5c52dbd..2a1bdb84
 
 ### Notes and test targets
@@ -96,15 +110,3 @@ Open, all older than this fix and accepted for this version (found by reading th
 - **Long passages and study links** (`8675a463`). The line-count fix and the app rename were on separate SDK branches. Pin HanlinSDK `803f167b` to include both. Count lines in the measured height so the last word remains visible, and keep study links on the registered `maayanot://` scheme. No direct app regression test found for either behaviour.
 - **Saved books** (`76a83b56`). A failed restore flashed a server error before the library could confirm the book was missing. Keep loading through the lookup but show connection errors immediately, including the online library's own `unavailableOffline`. Retry after another failure and ignore stale answers. `ReaderLoadingStateTests` checks waiting, retry and offline errors. `MissingBookSwitchTests` guards saved tabs and reading places.
 - **Missing text** (`76a83b56`, corrected after the review of PR 161). The reader page showed HTTP 404. It now says that the text was not found in the library. Only the reader says so (`ReaderViewModel.failureText`): in a search a 404 is a fault of the service, so the shared error keeps its status. `ReaderLoadingStateTests.testASavedBookKeepsLoadingUntilItIsKnownWhetherItIsMissing` and `SearchServerErrorMessageTests` guard the two sides.
-
-## Zayit index metadata errors (2026-12-27)
-
-- A broken metadata file was reported as an outdated schema. The Swift folder validator now distinguishes damaged metadata from an incompatible version so callers can tell these failures apart. Keep the existing message, bounded reads and schema 3 requirement. Covered by `ZayitIndexAdmissionTests`.
-
-## Zayit package segment inventory (2026-12-27)
-
-- The installed-package check accepted a nonempty but incomplete or repeated Tantivy segment list even if it omitted indexed documents. Check unique segment IDs and total documents against the manifest before readiness. The original builder creates a fresh index without deletions. Preserve multi-segment indexes and count title and split documents, not just lines. Covered by `ZayitIndexSegmentTests`.
-
-## Zayit native search failures (2026-12-27)
-
-- Swift callers received one generic engine error for unrelated failures. The bridge now distinguishes a missing, incompatible or unreadable index, a different or changed database, and an empty query using the current Rust ABI's message-only diagnostics. Keep the original message, unknown-error fallback, genuine zero pages, and cancellation/reset behavior. Recheck the diagnostic prefixes if Rust changes. Tested in `ZayitRepositoryStateAcceptance` with its C fixture.

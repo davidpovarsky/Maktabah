@@ -1259,3 +1259,6 @@ Check the read-only package's Tantivy segment list against the builder's documen
 
 ### 2026-12-27 · Zayit bridge diagnostics
 Classify known message-only responses at the Swift ABI boundary so callers can distinguish index and source failures without parsing displayed text themselves. Unrecognized diagnostics remain errors. Stable native codes would remove the dependency on Rust's current messages.
+
+### 2026-12-27 · Zayit segment identity and counts
+Compare Tantivy UUIDs independent of case and hyphens. Raw strings can identify the same segment twice. Exclude JSON booleans because Foundation bridges them to integer counts of zero or one.
