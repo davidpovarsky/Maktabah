@@ -97,6 +97,8 @@ final class CatalogSQLiteWriter: Sendable {
     }
 
     func withReadOnlyDatabase<T>(at path: String, _ work: (OpaquePointer) throws -> T) throws -> T {
+        // Author and version probes can resume independently of the update list.
+        if configProvider is LiveConfigurationProvider { try MaayanotBookUpdateSafety.requireCurrent() }
         var db: OpaquePointer?
         let flags = SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX
         guard sqlite3_open_v2(path, &db, flags, nil) == SQLITE_OK, let validDb = db else {
@@ -541,6 +543,8 @@ final class CatalogSQLiteWriter: Sendable {
 
     private func openDatabase(path: String) throws -> OpaquePointer {
         var db: OpaquePointer?
+        // Deletion and rollback also reach this open without going through upsert.
+        try requireUpdateTarget(path)
         // The catalog must already exist; never create an empty main/special database.
         let flags = SQLITE_OPEN_READWRITE | SQLITE_OPEN_FULLMUTEX
         guard sqlite3_open_v2(path, &db, flags, nil) == SQLITE_OK, let validDb = db else {

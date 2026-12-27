@@ -108,3 +108,9 @@ Open, all older than this fix and accepted for this version (found by reading th
 - A failed replacement could leave the previous book without its index. Deleting new FTS rows also deleted the old search data.
 - In upstream `ArchiveSQLiteEngine.swift`, build the attached index in the existing SQLite transaction with both table copies. Only this session owns the connection and knows when both inputs are ready. Keep the checkpoint and recovery-file handling after commit.
 - After a merge run `Tests/HQ/updates/storage/run-linux.sh`. A blocked TOC copy must preserve both files byte for byte and allow retry. This covers the attached databases, not separately committed catalog writes.
+
+## Legacy download and delayed work (2026-12-27)
+
+- Cached book numbers, bulk retries, queued updates and deferred maintenance could reach another source's files, create a missing archive or publish a stale result.
+- Upstream hooks needed at the entry points that own the work: `BookDownloadManager.swift` before a cache hit, `BookMutationEngine.swift` before bundle integration, lease callbacks, finalization and deferred vacuum, `CatalogSQLiteWriter.swift` before opening catalogs, and `ArchiveSQLiteEngine.swift` before creating, removing or vacuuming archive data.
+- Preserve isolated storage configurations. After merging, run `Tests/HQ/updates/storage/run-linux.sh` and verify that no real backend accepts a legacy retry, changes files, loses pending work or publishes a stale receipt.

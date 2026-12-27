@@ -49,3 +49,52 @@ extension FileManager {
   func removeDatabaseSidecars(atPath p: String) {}
 }
 func autoreleasepool<T>(_ work: () throws -> T) rethrows -> T { try work() }
+
+struct BooksData: Sendable {
+    let id, archive: Int
+    let backendLocator: String?
+    let compressedDownloadSize: Int64? = nil
+}
+
+struct BundleEntry {
+    let configProvider: any ConfigurationProviding = LiveConfigurationProvider()
+    let archiveEngine = ArchiveSQLiteEngine(persistVacuumState: false)
+    let writeCoordinator = ArchiveWriteCoordinator.shared
+    func resolveValidSourceURL(book: BooksData, onProgress: (@Sendable (Int64, Int64) -> Void)?) async throws -> URL {
+        throw CocoaError(.fileReadUnknown)
+    }
+}
+
+struct DownloadEntry {
+    struct Flight {
+        func run(key: Int, _ action: () async throws -> URL) async throws -> URL { try await action() }
+    }
+    let singleFlight = Flight()
+    func localBookURL(bookId: Int) -> URL? { URL(fileURLWithPath: fixtureCorePath!) }
+    func performDownload(bookId: Int, expectedSize: Int64?, onProgress: (@Sendable (Int64, Int64) -> Void)?) async throws -> URL {
+        fatalError("Unexpected download")
+    }
+}
+
+struct BookCacheInvalidationPlan {
+    struct ArchiveChange {
+        let bookId: Int
+        let oldArchiveId: Int?
+        let newArchiveId: Int
+    }
+    let archiveChanges: [ArchiveChange]
+    let invalidatedBookIds, invalidatedArchiveIds: Set<Int>
+    let resetAll: Bool
+}
+enum Event {
+    case updated(bookIds: Set<Int>, oldArchiveIds: Set<Int>, newArchiveIds: Set<Int>)
+    case integrated(bookIds: Set<Int>, archiveIds: Set<Int>, insertedByCategory: [Int: [Int]])
+}
+extension BundleEntry {
+    var cacheCoordinator: Self { self }
+    var catalogStore: Self { self }
+    var insertedBooks: [(categoryId: Int, book: BooksData)] { [] }
+    func invalidateSynchronously(plan: BookCacheInvalidationPlan) {}
+    func applyBookUpdatesToMemory(_ results: [BookUpdateResult]) async throws -> Self { self }
+    func emitLifecycleEvent(_ event: Event) async { fixtureMarkedCurrent = true }
+}

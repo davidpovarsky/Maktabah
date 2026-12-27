@@ -42,6 +42,50 @@ import SQLite3
         try verify(fts, "SELECT 1 FROM b7_fts WHERE b7_fts MATCH 'replacement'")
         try verify(archive, "SELECT 1 FROM b7 WHERE typeof(nass)='blob'")
         print("PASS retry replaces both book and search index")
+        let bundle = BundleEntry()
+        let main = root.appendingPathComponent("main.sqlite")
+        let special = root.appendingPathComponent("special.sqlite")
+        create(main, "CREATE TABLE '0bok'(bkid, bver); INSERT INTO '0bok' VALUES(7,1)")
+        create(special, "CREATE TABLE Auth(authid, oVer); INSERT INTO Auth VALUES(1,1)")
+        let catalog = CatalogSQLiteWriter()
+        var bypasses = [String]()
+        for active in BackendID.allCases {
+            BackendCoordinator.shared.activeBackendID = active
+            fixturePersistedBackend = active.rawValue
+            if (try? await DownloadEntry().ensureBookDownloaded(bookId: 7)) != nil { bypasses.append("cache") }
+            let book = BooksData(id: 7, archive: 1, backendLocator: nil)
+            if (try? await bundle.writeBundleBookToArchive(book, callbacks: .init())) != nil { bypasses.append("bundle") }
+            if (try? catalog.fetchAllBookVersions()) != nil { bypasses.append("catalog") }
+            if (try? catalog.authorNeedsUpdate(authId: 1, newVersion: 2)) != nil { bypasses.append("author") }
+            if (try? catalog.bookNeedsUpdate(id: 7, newVersion: 2)) != nil { bypasses.append("version") }
+        }
+        let stale = StagedOnlineApplyReceipt(result: .init(bookId: 7, catId: 1, action: .updated),
+                                             oldArchiveId: 1, newArchiveId: 1)
+        BackendCoordinator.shared.activeBackendID = .otzaria
+        try? await bundle.finalizeBatchOnlineUpdates([stale])
+        if fixtureMarkedCurrent { bypasses.append("published stale receipt") }
+        bundle.archiveEngine.markPendingVacuum(archiveId: 1)
+        await bundle.vacuumPendingArchives()
+        if bundle.archiveEngine.pendingVacuumArchiveIdsSnapshot().isEmpty { bypasses.append("lost pending vacuum") }
+        let missing = root.appendingPathComponent("2.sqlite")
+        do {
+            try await ArchiveWriteCoordinator.shared.withWriteLease(archiveIds: [2], bookIds: [7]) { lease in
+                try await bundle.archiveEngine.integrateDownloadedBook(bookId: 7, archiveId: 2, sourceURL: source, lease: lease)
+            }
+        } catch MaayanotBookUpdateSafety.Failure.unsupportedBackend { }
+        if FileManager.default.fileExists(atPath: missing.path) { bypasses.append("created archive") }
+        let files = [archive, fts, main, special]
+        let baseline = try files.map { try Data(contentsOf: $0) }
+        if (try? catalog.deleteBook(id: 7)) != nil { bypasses.append("delete") }
+        try await ArchiveWriteCoordinator.shared.withWriteLease(archiveIds: [1], bookIds: [7]) { lease in
+            bundle.archiveEngine.vacuumArchive(archiveId: 1, lease: lease)
+            try? bundle.archiveEngine.removeBookTables(bookId: 7, archiveId: 1, markVacuum: false, lease: lease)
+        }
+        for (url, data) in zip(files, baseline) where (try? Data(contentsOf: url)) != data {
+            bypasses.append(url.lastPathComponent)
+        }
+        precondition(bypasses.isEmpty, "Foreign paths reached: \(bypasses)")
+        print("PASS stale cache, bundle integration, missing archive and version reads blocked on all sources")
 
         let values = root.appendingPathComponent("values.sqlite")
         create(values, """

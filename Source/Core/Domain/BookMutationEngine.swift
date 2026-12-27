@@ -406,6 +406,8 @@ final class BookMutationEngine: BookMutationExecuting, Sendable {
     func finalizeBatchOnlineUpdates(_ receipts: [StagedOnlineApplyReceipt]) async throws {
         let applied = receipts.filter { $0.result.action != .skipped }
         guard !applied.isEmpty else { return }
+        // A queued receipt cannot authorize SQL against a newly selected library.
+        _ = try await safetyPreflight()
 
         let archiveChanges = applied.map {
             BookCacheInvalidationPlan.ArchiveChange(
@@ -665,6 +667,9 @@ final class BookMutationEngine: BookMutationExecuting, Sendable {
         callbacks: BundleIntegrationCallbacks
     ) async throws -> Bool {
         guard configProvider.isUsingBundleMode else { return false }
+        // Bulk retries and cached IDs can outlive the selection that started them.
+        let context = try await safetyPreflight()
+        guard book.backendLocator == nil else { throw MaayanotBookUpdateSafety.Failure.unsupportedBackend }
         guard book.archive > 0 else { throw BookArchiveIntegrateError.invalidArchiveId(book.archive) }
 
         if archiveEngine.isBookIntegratedOnDisk(archiveId: book.archive, bookId: book.id) {
@@ -680,6 +685,7 @@ final class BookMutationEngine: BookMutationExecuting, Sendable {
             archiveId: book.archive,
             bookId: book.id,
             prepareBeforeLease: { () -> URL? in
+                try await self.revalidate(context)
                 if self.archiveEngine.isBookIntegratedOnDisk(archiveId: book.archive, bookId: book.id) {
                     return nil
                 }
@@ -701,6 +707,7 @@ final class BookMutationEngine: BookMutationExecuting, Sendable {
                         FileManager.default.removeDatabaseAndSidecars(at: compressedStagingURL)
                     }
                 }
+                try await self.revalidate(context)
                 guard let compressedStagingURL,
                       !self.archiveEngine.isBookIntegratedOnDisk(archiveId: book.archive, bookId: book.id)
                 else {
@@ -790,6 +797,8 @@ final class BookMutationEngine: BookMutationExecuting, Sendable {
     func vacuumPendingArchives() async {
         let archiveIds = archiveEngine.pendingVacuumArchiveIdsSnapshot().sorted()
         guard !archiveIds.isEmpty else { return }
+        // Keep deferred work pending while its library is unavailable.
+        if configProvider is LiveConfigurationProvider, (try? await safetyPreflight()) == nil { return }
 
         for archiveId in archiveIds {
             try? await writeCoordinator.withWriteLease(archiveIds: [archiveId], bookIds: []) { lease in

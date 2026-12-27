@@ -88,6 +88,8 @@ final class BookDownloadManager: Sendable {
         expectedSize: Int64? = nil,
         onProgress: (@Sendable (_ bytesWritten: Int64, _ totalBytes: Int64) -> Void)? = nil
     ) async throws -> URL {
+        // A bulk retry can reach the download cache without going through the updater.
+        _ = try await MaayanotBookUpdateSafety.preflight()
         if let existing = localBookURL(bookId: bookId) {
             return existing
         }

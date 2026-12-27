@@ -247,6 +247,8 @@ final class ArchiveSQLiteEngine: Sendable {
         markVacuum: Bool = true,
         lease _: ArchiveWriteLease
     ) throws {
+        // An old book ID cannot authorize removal in the new source.
+        if configProvider is LiveConfigurationProvider { try MaayanotBookUpdateSafety.requireCurrent() }
         guard archiveId >= 0 else { return }
         let (archiveDbPath, ftsDbPath) = databasePaths(archiveId: archiveId)
 
@@ -400,6 +402,8 @@ final class ArchiveSQLiteEngine: Sendable {
     // MARK: - 5. Vacuum
 
     func vacuumArchive(archiveId: Int, lease _: ArchiveWriteLease) {
+        // Deferred archive IDs may belong to a previous selection.
+        if configProvider is LiveConfigurationProvider, (try? MaayanotBookUpdateSafety.requireCurrent()) == nil { return }
         guard archiveId > 0 else { return }
         guard let (archiveDbPath, ftsDbPath) = requiredDatabasePaths(archiveId: archiveId)
         else {
@@ -557,6 +561,8 @@ final class ArchiveSQLiteEngine: Sendable {
         archiveId: Int,
         ftsSourceURL: URL
     ) throws -> ArchiveWriteSession {
+        // Recheck at the shared write boundary before opening or creating either file.
+        if configProvider is LiveConfigurationProvider { try MaayanotBookUpdateSafety.requireArchive(archiveId) }
         guard archiveId > 0 else { throw BookArchiveIntegrateError.invalidArchiveId(archiveId) }
         guard let (archiveDbPath, ftsDbPath) = requiredDatabasePaths(archiveId: archiveId)
         else {

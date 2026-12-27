@@ -1256,3 +1256,6 @@ Use the same backend gate for core version checks and alert callbacks as for boo
 
 ### 2026-12-27 · Archive replacement
 Share the archive transaction with the attached search index. Deleting index rows on copy failure cannot restore the previous index. Build it after staging so no write transaction spans a progress callback.
+
+### 2026-12-27 · Delayed legacy work
+Check ownership again at the download cache, archive lease, catalog open and publication boundaries. An existing book number and the bundle preference cannot identify the source. Preserve explicit isolated storage tests.
