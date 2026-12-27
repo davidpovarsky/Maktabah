@@ -255,13 +255,29 @@ use `id,room,share_id,author,body,version,created,updated,deleted`; their
 concurrent comments with revision checking. Collaborative rich-document/Yjs
 editing still needs the Unified Documents SDK owner's contract and acceptance.
 
+## Concurrent website requests
+
+The broker allows 32 ordinary requests at a time. After validation, an RTC or
+NATS WebSocket moves to a separate pool of 96 channels. At two channels per
+person, 40 people leave 16 slots for reconnects. This is a connection budget.
+Camera capacity also depends on the media server, network and client devices.
+
+A session can hold eight simultaneous ordinary requests and four channels.
+For a direct non-loopback peer the corresponding limits are 24 and 88.
+The installed broker sees the local proxies on loopback and does not treat
+that shared address as an individual viewer for concurrency. The existing
+per-minute redemption counter still uses the peer address. Channel membership
+is rechecked every second. A fresh connection needs a valid join grant.
+
 ## Retention, backup and rollback
 
 Room access and all grants expire no later than 24 hours. File/share TTL can
 be shorter. Expired access is denied on every request even if cleanup has not
-yet run. Cleanup occurs opportunistically at request checkpoints and through
-the explicit operator command below. No cron, timer or independent worker is
-installed. An idle service does not promise exact wall-clock physical deletion.
+yet run. While the broker runs, a background thread checks for expired room
+content at startup and at one-minute intervals, including when nobody visits.
+Request checkpoints share the same lock and minimum interval. A busy sweep,
+storage errors or downtime can delay physical deletion. Operators can also
+run the cleanup command below.
 
 ```bash
 python3 Meetings/server/broker.py --db /private/staging.sqlite3 cleanup \
