@@ -243,6 +243,8 @@ final class TextCorrections {
         case "slow_down": return words("That was a lot in a short time. Try again in a minute.", "שלחתם הרבה תיקונים בזמן קצר. נסו שוב בעוד דקה.")
         case "invalid_photo", "photo_too_large", "too_big": return words("The photo can't be sent. Try another one.", "אי אפשר לשלוח את הצילום. נסו צילום אחר.")
         case "invalid_fields": return words("This change can't be sent. Try changing one word.", "אי אפשר לשלוח את השינוי הזה. נסו לשנות מילה אחת.")
+        // In the closed trial the server refuses every request of an account that was not invited.
+        case "forbidden": return words("Corrections are open to invited people only for now.", "התיקונים פתוחים כרגע למוזמנים בלבד.")
         case "access_denied", "expired_token": return words("The sign-in was not completed.", "הכניסה לא הושלמה.")
         default: return words("Something went wrong. Try again in a moment.", "משהו לא עבד. נסו שוב בעוד רגע.")
         }

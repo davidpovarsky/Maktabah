@@ -1232,6 +1232,8 @@ first compiled and run in the second integration build. Until then they are unpr
 - **State:** hidden everywhere. `TextCorrections.serverURL` is nil until the owner approves opening the service, and then
   neither the menu, the marks nor the settings row exist. The simulator can be given an address with
   `MAAYANOT_CORRECTIONS_SERVER`.
+- **Closed trial:** the server answers 403 to an account that was not invited. The app then says that corrections are open to
+  invited people only, and does not suggest trying again.
 - **Must not break:** the text shown is the text of the library file. Approved corrections are not applied here: notes and
   highlights are counted in its letters, and would move. What a proposal contains (whole words, the words around, one
   proposal for each change) is the same as on the website; change both together, or the same mistake is counted twice.

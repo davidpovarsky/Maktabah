@@ -52,6 +52,12 @@ final class TextCorrectionTests: XCTestCase {
         XCTAssertEqual(links, ["correction", "annotation", "correction"])
     }
 
+    /// Trying again can't help an account that was not invited to the closed trial, so it must not be offered.
+    @MainActor func testAnAccountThatWasNotInvitedIsToldSo() {
+        let refused = TextCorrections.explanation(NotesSyncError.server(code: "forbidden", status: 403))
+        XCTAssertNotEqual(refused, TextCorrections.explanation(NotesSyncError.server(code: "", status: 500)))
+    }
+
     /// The server refuses more than two megabytes.
     func testAPhotoOfAPageIsMadeSmallEnoughToSend() throws {
         let format = UIGraphicsImageRendererFormat()
