@@ -19,9 +19,9 @@ import uuid
 from pathlib import Path
 from urllib.parse import urlsplit
 try:
-    from . import upstream_broker as authority
+    from . import storage, upstream_broker as authority
 except ImportError:
-    import upstream_broker as authority
+    import storage, upstream_broker as authority
 
 ROLES = {"host", "cohost", "presenter", "participant"}
 MAX_FILE = 25 * 1024 * 1024
@@ -355,28 +355,47 @@ class Store:
         self.moderator=moderator
         self.max_file=min(int(settings.get("maxFileBytes",20*1024*1024)),MAX_FILE)
         self.max_room=min(int(settings.get("maxRoomBytes",100*1024*1024)),250*1024*1024)
+        self.room_budget=self.max_room
+        self.max_site=settings.get("maxSiteBytes",2*1024**3)
+        self.free_floor=settings.get("minFreeBytes",4*1024**3)
+        reject(all(type(v) is int and v>0 for v in (self.max_site,self.free_floor)),503,"invalid_configuration")
         self.room_ttl=min(int(settings.get("roomTTL",86400)),86400)
         reject(self.max_file>0 and self.max_room>=self.max_file and self.room_ttl>=600,
                503,"invalid_configuration")
         with self.db() as db:
             db.execute("PRAGMA journal_mode=WAL")
             db.executescript(SCHEMA)
+            storage.install(db)
         os.chmod(self.db_path,0o600)
 
     def db(self):
         db=authority.connect(self.db_path)
         db.row_factory=sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
+        db.execute("PRAGMA recursive_triggers=ON")
         return contextlib.closing(db)
 
     @contextlib.contextmanager
-    def transaction(self):
+    def transaction(self, new_files=None):
         with self.db() as db:
             db.execute("BEGIN IMMEDIATE")
             try:
+                created=[]
+                before=storage.totals(db)
                 yield db
+                after=storage.totals(db)
+                growing=[room for room in after if after[room]>before.get(room,0)]
+                if growing:
+                    reject(sum(after.values())<=self.max_site and all(after[r]<=self.room_budget for r in growing),
+                           413,"room_storage_limit")
+                    reject(storage.enough_space(self,db,sum(after[r]-before.get(r,0) for r in growing)),
+                           503,"service_unavailable")
+                for path in new_files or ():
+                    os.close(os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600))
+                    created.append(path)
                 db.execute("COMMIT")
             except Exception:
+                for path in created:path.unlink(missing_ok=True)
                 db.execute("ROLLBACK")
                 raise
 
@@ -909,7 +928,8 @@ class Store:
         reject(body["mimeType"] in MIME_TYPES);number(body["size"],1,self.max_file)
         reject(isinstance(body["sha256"],str) and SHA256.fullmatch(body["sha256"]) is not None)
         validate_rights(body["rights"]);ttl=body.get("expiresIn",3600);number(ttl,60,86400)
-        with self.transaction() as db:
+        files=[]
+        with self.transaction(files) as db:
             m,r,_=self._auth(db,token,room_id)
             old=db.execute("SELECT * FROM m_uploads WHERE room=? AND owner=? AND client_id=?",(room_id,m["identity"],body["clientID"])).fetchone()
             if old:
@@ -922,7 +942,7 @@ class Store:
             active=db.execute("SELECT count(*) FROM m_uploads WHERE room=? AND owner=? AND state='uploading' AND expires>?",(room_id,m["identity"],self.clock())).fetchone()[0]
             reject(active<4,429,"upload_limit")
             upload_id=str(uuid.uuid4());path=self._file_path(upload_id)
-            fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);os.close(fd)
+            files.append(path)
             db.execute("INSERT INTO m_uploads VALUES(?,?,?,?,?,?,?,?,0,'uploading',?,?,?)",
                        (upload_id,room_id,m["identity"],body["clientID"],body["filename"],body["mimeType"],body["size"],
                         body["sha256"],compact(body["rights"]),self.clock(),min(self.clock()+ttl,r["expires"])))
@@ -953,6 +973,7 @@ class Store:
                     f.seek(offset);reject(f.read(len(data))==data,409,"chunk_conflict")
                     return self._upload_view(row)
                 reject(path.stat().st_size>=row["received"],409,"storage_incomplete")
+                reject(storage.enough_space(self,db,0),503,"service_unavailable")
                 f.truncate(row["received"]);f.seek(offset);f.write(data);f.flush();os.fsync(f.fileno())
             db.execute("UPDATE m_uploads SET received=received+? WHERE id=?",(len(data),upload_id))
             return self._upload_view(db.execute("SELECT * FROM m_uploads WHERE id=?",(upload_id,)).fetchone())
@@ -980,13 +1001,14 @@ class Store:
             return {"cancelled":True}
 
     def retry_upload(self,token,room_id,upload_id):
-        with self.transaction() as db:
+        files=[]
+        with self.transaction(files) as db:
             m,_,_=self._auth(db,token,room_id);row=self._upload(db,room_id,upload_id)
             reject(row["owner"]==m["identity"],403,"author_required")
             reject(row["state"]=="cancelled",409,"upload_not_cancelled")
             used=db.execute("SELECT coalesce(sum(size),0) FROM m_uploads WHERE room=? AND state<>'cancelled' AND expires>?",(room_id,self.clock())).fetchone()[0]
             reject(used+row["size"]<=self.max_room,413,"room_storage_limit")
-            fd=os.open(self._file_path(upload_id),os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);os.close(fd)
+            files.append(self._file_path(upload_id))
             db.execute("UPDATE m_uploads SET state='uploading',received=0 WHERE id=?",(upload_id,))
             return self._upload_view(db.execute("SELECT * FROM m_uploads WHERE id=?",(upload_id,)).fetchone())
 

@@ -488,7 +488,9 @@ class Handler(authority.Handler):
                 return pnm.channel(self,self.server.store)
             result=self._route()
             if result is not None:self.reply(200,result)
-        except APIError as exc:self.reply(exc.status,{"error":exc.code})
+        except APIError as exc:
+            code="service_unavailable" if exc.code in {"room_storage_limit","board_log_limit"} else exc.code
+            self.reply(exc.status,{"error":code})
         except (ValueError,TypeError,UnicodeError,KeyError,OverflowError):
             self.reply(400,{"error":"invalid_request"})
         except (BrokenPipeError,ConnectionResetError):

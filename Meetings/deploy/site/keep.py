@@ -89,6 +89,12 @@ def secure_config(root):
         for path, data in ((room_path, room), (media_path, media)):
             path.write_text(json.dumps(data, indent=1) + "\n")
         (config / "valkey.conf").write_text('bind 127.0.0.1\nsave ""\nrequirepass ' + password + '\n')
+    broker = config / "broker/broker.json"
+    settings = json.loads(broker.read_text())
+    settings.setdefault("maxRoomBytes", 250 * 1024**2)
+    settings.setdefault("maxSiteBytes", 2 * 1024**3)
+    settings.setdefault("minFreeBytes", 4 * 1024**3)
+    broker.write_text(json.dumps(settings, indent=1) + "\n")
     gateway = config / "nginx.conf"
     if gateway.exists():
         original = gateway.read_text()

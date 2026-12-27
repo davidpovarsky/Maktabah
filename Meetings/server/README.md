@@ -33,7 +33,9 @@ source, with operator-only access. Supply these configuration fields:
 | `allowLocalhost` | Explicitly permits HTTP loopback origins/admin API in isolated tests |
 | `pathPrefix` | Empty, or exactly `/meetings` when a proxy preserves that prefix |
 | `maxFileBytes` | Default 20 MiB; hard maximum 25 MiB |
-| `maxRoomBytes` | Default 100 MiB; hard maximum 250 MiB |
+| `maxRoomBytes` | Total retained content per room, default 100 MiB for standalone use, site installer and hard maximum 250 MiB |
+| `maxSiteBytes` | Total across rooms, default 2 GiB |
+| `minFreeBytes` | Free space floor on storage and database filesystems, default 4 GiB |
 | `roomTTL` | Default and maximum 86400 seconds |
 
 The process always binds loopback. A separately authorized HTTPS reverse proxy
@@ -283,6 +285,14 @@ run the cleanup command below.
 python3 Meetings/server/broker.py --db /private/staging.sqlite3 cleanup \
   --config /private/staging-config.json --storage /private/staging-files
 ```
+
+The shared quota reserves whole uploads (including a retry) before creating a
+part. It counts retained UTF-8 data, including revoked shares, notes, chat,
+board snapshots and operations, plus row and file overhead. A quota refusal
+uses HTTP 413 and a free-space refusal uses 503. Both return
+`service_unavailable` for the existing reader. SQLite can reuse freed pages
+without shrinking its database file. Ending a call leaves permitted read-only
+history and boards available until expiry.
 
 Back up the isolated SQLite database using SQLite's online backup API, together
 with the private upload directory and the exact source revision. Preserve the
