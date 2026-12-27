@@ -516,10 +516,12 @@ private enum EmbeddedActionRPC {
     static func catalog(invocation: ActionPortInvocation) async throws -> [LibraryCatalogNode] {
         let body = try await response(method: "catalog.toc", params: [:], invocation: invocation)
         let entries = try EmbeddedActionResponseProof.catalogEntries(body, invocation: invocation)
+        let metadata = SefariaEmbeddedCatalogAdapter.bundledEditionMetadata()
         return try entries.map { entry in
             let locator = try ActionAppIdentityBridge.appLocator(.init(backend: entry.workRef.backend,
                 workKey: entry.workRef.workKey, position: .canonicalRef(entry.workRef.workKey)))
-            let work = LibraryWork(locator: locator, title: entry.title, heTitle: entry.aliases.first, categories: [], description: nil)
+            let work = LibraryWork(locator: locator, title: entry.title, heTitle: entry.aliases.first,
+                                   categories: metadata[entry.title]?.categories ?? [], description: nil)
             return .init(id: locator.persistenceKey, kind: .work, title: work.title, heTitle: work.heTitle, work: work, children: [])
         }
     }

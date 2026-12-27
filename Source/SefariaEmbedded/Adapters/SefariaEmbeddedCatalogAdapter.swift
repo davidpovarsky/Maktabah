@@ -16,6 +16,31 @@ actor SefariaEmbeddedCatalogAdapter: LibraryCatalogProviding, LibraryWorkMetadat
 
     private init() {}
 
+    // Original Sefaria-Mobile ios/sources/toc.json copied by
+    // Scripts/copy-sefaria-bundle-resources.sh. No runtime or network bootstrap.
+    private static let editionMetadata: [String: (heTitle: String?, categories: [String])] = {
+        guard let url = Bundle.main.url(forResource: "toc", withExtension: "json", subdirectory: "sources"),
+              let data = try? Data(contentsOf: url),
+              let roots = try? JSONDecoder().decode([SefariaTOCEntryDTO].self, from: data) else { return [:] }
+        var metadata = [String: (heTitle: String?, categories: [String])]()
+        func visit(_ entries: [SefariaTOCEntryDTO], path: [String]) {
+            for entry in entries {
+                if let title = entry.title {
+                    metadata[title] = (entry.heTitle, path)
+                } else if let category = entry.category {
+                    visit(entry.contents, path: path + [category])
+                }
+            }
+        }
+        visit(roots, path: [])
+        return metadata
+    }()
+
+    static func bundledEditionMetadata() -> [String: (heTitle: String?, categories: [String])] {
+        editionMetadata
+    }
+
+
     // MARK: - LibraryCatalogProviding
 
     func catalog(forceRefresh: Bool) async throws -> [LibraryCatalogNode] {

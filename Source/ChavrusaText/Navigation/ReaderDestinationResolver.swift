@@ -59,6 +59,15 @@ enum ReaderDestinationResolver: Sendable {
                 )
             }
 
+            // A signed archive row is already a bounded reading unit. Its
+            // ordinal authenticates this exact ref, not the parent chapter.
+            if locator.backend == .sefariaEmbedded, locator.archiveSelection != nil {
+                return ResolvedReaderDestination(
+                    destination: LibraryReaderDestination(sectionLocator: locator, focusLocator: locator),
+                    isSegmentLevelFocus: true
+                )
+            }
+
             // Only the last level is a line. Cutting more ("15b") would name a
             // whole page, and an engine then opens that page's first comment.
             let start = SefariaRef.rangeStart(rawRef)
@@ -116,6 +125,8 @@ enum ReaderDestinationResolver: Sendable {
         load: @MainActor (TextLocator) async throws -> LibraryTextSection
     ) async throws -> LibraryTextSection {
         let section = destination.sectionLocator
+        // A commentary fallback constructs an unqualified locator. Never drop a signed edition.
+        if section.archiveSelection != nil { return try await load(section) }
         guard section.backend != .otzaria, let focus = destination.focusLocator,
               case .canonicalRef(let ref) = focus.position else { return try await load(section) }
         let start = SefariaRef.rangeStart(ref)

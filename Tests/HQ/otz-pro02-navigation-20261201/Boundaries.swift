@@ -37,6 +37,15 @@ enum RegressionStorage {
     func getBook(_ ids: [Int]) -> [BooksData] { books.filter { ids.contains($0.id) } }
 }
 struct LibraryTextSection: Sendable {
+    var segments: [QualifiedEntry] {
+        guard case .canonicalRef(let ref) = locator.position, locator.archiveSelection == nil else {
+            return [QualifiedEntry(locator: locator)]
+        }
+        return (1...10).map { index in
+            QualifiedEntry(locator: TextLocator(backend: locator.backend, workKey: locator.workKey,
+                                                position: .canonicalRef(ref + ":" + String(index))))
+        }
+    }
     let locator: TextLocator
     let body: String
 }
@@ -89,15 +98,15 @@ actor HeldSectionBoundary {
         [LibraryNavigationItem(locator: work.locator, title: work.title, index: 0)]
     }
 }
-@MainActor enum MaktabahBackendAdapter {
+@MainActor enum MaayanotBackendAdapter {
     static func resolveBook(for locator: TextLocator, in manager: LibraryDataManager) -> BooksData? {
         manager.books.first { $0.backendLocator?.backend == locator.backend && $0.backendLocator?.workKey == locator.workKey }
     }
     static func preparedRenderModel(from section: LibraryTextSection) async throws -> LibraryReaderRenderModel {
         LibraryReaderRenderModel(body: section.body)
     }
-    static func content(from section: LibraryTextSection, renderModel: LibraryReaderRenderModel) -> BookContent {
-        BookContent(id: LegacyIdentityRegistry.shared.id(for: section.locator), nash: renderModel.body, backendLocator: section.locator)
+    static func content(from section: LibraryTextSection, renderModel: LibraryReaderRenderModel) throws -> BookContent {
+        BookContent(id: try LegacyIdentityRegistry.shared.id(for: section.locator), nash: renderModel.body, backendLocator: section.locator)
     }
 }
 @MainActor final class BookPageCache {
@@ -119,6 +128,8 @@ struct LegacyConnectionBoundary {
 }
 @MainActor @Observable final class ReaderViewModel {
     var currentBook: BooksData?
+    var selectedTextVersion: String?
+    let tocViewModel = TOCBoundary()
     var currentDestination: LibraryReaderDestination?
     var selectedSegmentLocator: TextLocator?
     var navigationItems: [LibraryNavigationItem] = []
@@ -157,17 +168,19 @@ struct LegacyConnectionBoundary {
         let nearDistance: Int
         let highlightTerms: [String]?
     }
+    var readerSourceRow: String?
     var calls: [OpenCall] = []
     func openBook(_ book: BooksData, initialContentId: Int? = nil, searchText: String? = nil,
                   searchMode: SearchMode? = nil, nearDistance: Int = 10,
-                  recordHistory: Bool = true, highlightTerms: [String]? = nil) {
+                  recordHistory: Bool = true, highlightTerms: [String]? = nil,
+                  searchPassage: String?, textVersionIntent: LibraryTextVersionIntent, presentingMode: Presentation) {
         calls.append(OpenCall(book: book, contentID: initialContentId, searchText: searchText,
                               searchMode: searchMode, nearDistance: nearDistance, highlightTerms: highlightTerms))
     }
 }
 struct ZayitHit: Sendable {}
 @MainActor enum ZayitSearchReaderNavigationAdapter {
-    static func open(_ hit: ZayitHit, using manager: iOSNavigationManager) {}
+    static func open(_ hit: ZayitHit, query: String, passage: String?, using manager: iOSNavigationManager, presentingMode: Presentation) { fatalError() }
 }
 @MainActor enum OtzariaSearchResultResolver {
     static func resolveBook(from item: SearchResultItem, libraryDataManager: LibraryDataManager) -> BooksData? {
@@ -176,6 +189,7 @@ struct ZayitHit: Sendable {}
 }
 @MainActor final class UnifiedSearchSessionController {
     enum Scope { case advanced, zayit }
+    let searchGeneration = 1, requestConfiguration = 1
     var resultsAreDirty = false
     var wasCancelled = false
     var scope: Scope = .advanced
@@ -184,4 +198,48 @@ struct ZayitHit: Sendable {}
     var query = "original-query"
     var searchModeForReader: SearchMode = .phrase
     var nearDistanceForReader = 7
+}
+
+// This harness deliberately uses the isolated UserDefaults registry.
+final class LegacyIdentitySharedDatabase {
+    init(url: URL, mayMigrate: Bool, map: [String: Int], reverse: [Int: TextLocator],
+         titles: [String: String]) throws { fatalError() }
+    func id(for locator: TextLocator, title: String?) throws -> Int { fatalError() }
+    func register(title: String, for locator: TextLocator) throws { fatalError() }
+    func title(for locator: TextLocator) throws -> String? { fatalError() }
+    func title(for id: Int) throws -> String? { fatalError() }
+    func locator(for id: Int) throws -> TextLocator? { fatalError() }
+}
+
+typealias LibraryCatalogStore = LibraryDataManager
+enum Presentation { case search }
+struct OtzariaReaderSourceAnchor {}
+enum OtzariaReaderSourceAnchorError: Error { case unresolved }
+enum OtzariaDataProfileRegistry { static let activeProfileID = 1 }
+struct LibraryTextVersionIntent {
+    init(searchBackend: BackendID?, title: String?, language: String?) {}
+}
+enum MaayanotName {
+    case zayit
+    var hebrew: String { fatalError() }
+}
+extension SearchResultItem {
+    func foundPassage(query: String) -> String? { nil }
+}
+struct TOCBoundary {
+    func ensureTOC(book: BooksData) {}
+    func hasCurrentNavigationStructure(for book: BooksData) -> Bool { true }
+}
+extension BackendCoordinator {
+    func firstReadingUnit(for work: LibraryWork) async throws -> TextLocator { work.locator }
+    func section(at locator: TextLocator, version: String) async throws -> LibraryTextSection { fatalError() }
+}
+extension LibraryReaderRenderModel {
+    var renderedSegments: [QualifiedEntry] { [] }
+    func renderedSegment(for locator: TextLocator) -> QualifiedEntry? { nil }
+}
+extension ReaderViewModel {
+    func retainBackendContent(_ content: BookContent, version: String?, token: ReaderContentRequestToken) -> Bool {
+        contentLoadCoordinator.isTokenActive(token)
+    }
 }

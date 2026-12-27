@@ -7,7 +7,7 @@ struct NavigationFocusRegression {
         let passed: Bool
         let detail: String
     }
-    @MainActor static func main() async {
+    @MainActor static func main() async throws {
         let coordinator = BackendCoordinator.shared
         let boundary = coordinator.boundary
         var checks: [Check] = []
@@ -84,7 +84,7 @@ struct NavigationFocusRegression {
                 && directRequests == [expected.sectionLocator], detail(direct))
 
         let (_, initial) = await prepare(hit)
-        let exactID = LegacyIdentityRegistry.shared.id(for: hit)
+        let exactID = try LegacyIdentityRegistry.shared.id(for: hit)
         initial.loadInitialContent(initialContentId: exactID)
         let initialFinished = await settle(initial)
         let initialRequests = await boundary.requests
@@ -107,6 +107,26 @@ struct NavigationFocusRegression {
               embeddedFinished && embedded.currentDestination == expectedEmbedded && embedded.selectedSegmentLocator == embeddedHit,
               detail(embedded))
 
+        for (title, address) in [("Genesis", "3:5"), ("Berakhot", "2a:1"), ("Mishnah Berakhot", "1:2"), ("Comment on Book", "1:2")] {
+            let key = "sefaria:" + title
+            let source = LibrarySearchHit.ArchiveSource(catalogSHA256: "catalog", editionID: "edition",
+                segmentsSHA256: "segments", revision: "revision", title: title, ordinal: 42)
+            var row = ref(title + " " + address, backend: .sefariaEmbedded, work: key)
+            row.archiveSelection = .init(source: source, versionTitle: "edition", language: "he")
+            let book = ref(key, backend: .sefariaEmbedded, work: key)
+            let resolved = ReaderDestinationResolver.resolve(contentID: -42, in: book, registeredLocator: row)
+            let reloaded = resolved.map { ReaderDestinationResolver.resolve(locator: $0.sectionLocator) }
+            var loads = [TextLocator]()
+            let opened = try await ReaderDestinationResolver.loadSection(for: reloaded!.destination) { target in
+                loads.append(target)
+                return LibraryTextSection(locator: target, body: "fixture")
+            }
+            check("signed_archive_only_loads_selected_edition_" + title, loads == [row] && opened.locator == row)
+            check("signed_archive_row_and_focus_" + title,
+                  resolved?.sectionLocator == row && resolved?.focusLocator == row
+                    && resolved?.isSegmentLevelFocus == true && reloaded == resolved)
+        }
+
         let commentary = ref("Rashi on Berakhot 15b:3:1", work: "Rashi on Berakhot")
         let (_, nested) = await prepare(commentary)
         let expectedNested = ReaderDestinationResolver.resolve(locator: commentary).destination
@@ -119,7 +139,7 @@ struct NavigationFocusRegression {
         let (_, sectionReader) = await prepare(section)
         sectionReader.currentDestination = expected
         sectionReader.selectedSegmentLocator = hit
-        sectionReader.loadInitialContent(initialContentId: LegacyIdentityRegistry.shared.id(for: section))
+        sectionReader.loadInitialContent(initialContentId: try LegacyIdentityRegistry.shared.id(for: section))
         let sectionFinished = await settle(sectionReader)
         check("section_request_does_not_inherit_previous_segment_focus",
               sectionFinished && sectionReader.currentDestination == LibraryReaderDestination(sectionLocator: section, focusLocator: nil)
@@ -149,7 +169,7 @@ struct NavigationFocusRegression {
         await boundary.waitUntilHeld()
         let oldTask = replaced.backendLoadTask!
         let replacementHit = ref("Genesis 1:8")
-        let replacementID = LegacyIdentityRegistry.shared.id(for: replacementHit)
+        let replacementID = try LegacyIdentityRegistry.shared.id(for: replacementHit)
         replaced.loadInitialContent(initialContentId: replacementID)
         let replacementFinished = await settle(replaced)
         await boundary.releaseHeld()
@@ -175,7 +195,7 @@ struct NavigationFocusRegression {
         check("backend_generation_change_rejects_pending_content", staleBackend.publishedBodies.isEmpty)
 
         let (_, foreign) = await prepare(hit)
-        let foreignID = LegacyIdentityRegistry.shared.id(for: ref("Exodus 1:2", work: "Exodus"))
+        let foreignID = try LegacyIdentityRegistry.shared.id(for: ref("Exodus 1:2", work: "Exodus"))
         foreign.loadInitialContent(initialContentId: foreignID)
         await foreign.backendLoadTask?.value
         let foreignRequests = await boundary.requests

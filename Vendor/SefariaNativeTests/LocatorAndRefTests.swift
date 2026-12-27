@@ -1,6 +1,28 @@
 import Foundation
 
 func runLocatorAndRefTests() throws {
+    for backend in [BackendID.sefaria, .sefariaEmbedded] {
+        func book(_ title: String, _ hebrew: String, _ categories: [String]) -> LibraryWork {
+            LibraryWork(locator: TextLocator(backend: backend, workKey: title, position: .canonicalRef(title)),
+                        title: title, heTitle: hebrew, categories: categories, description: nil)
+        }
+        let works = [book("Genesis", "בראשית", ["Tanakh", "Torah"]),
+                     book("Mishnah Berakhot", "משנה ברכות", ["Mishnah", "Seder Zeraim"]),
+                     book("Berakhot", "ברכות", ["Talmud", "Bavli", "Seder Zeraim"])]
+        for (input, work, ref) in [("בראשית ג ה", "Genesis", "Genesis 3:5"),
+                                   ("ברכות ב א", "Berakhot", "Berakhot 2a"),
+                                   ("משנה ברכות א ב", "Mishnah Berakhot", "Mishnah Berakhot 1:2"),
+                                   ("ברכות יב ב ג", "Berakhot", "Berakhot 12b:3"),
+                                   ("בראשית ט״ו ה׳", "Genesis", "Genesis 15:5"),
+                                   ("Genesis.3.5", "Genesis", "Genesis 3:5")] {
+            let expected = TextLocator(backend: backend, workKey: work, position: .canonicalRef(ref))
+            try expect(SefariaRef.localReference(input, works: works) == expected, "local reference \(input)")
+        }
+        try expect(SefariaRef.localReference("ברכות ב ג", works: works) == nil, "invalid amud")
+        try expect(SefariaRef.localReference("לא קיים א ב", works: works) == nil, "unknown work")
+        try expect(SefariaRef.localReference("בראשית ג ה", works: works + [book("Other", "בראשית", [])]) == nil,
+                   "ambiguous alias cannot select a work")
+    }
     let sefaria = TextLocator(backend: .sefaria, workKey: "Genesis", position: .canonicalRef("Genesis 1:1"))
     let otzaria = TextLocator(backend: .otzaria, workKey: "42", position: .legacyLine(7))
     let sefariaRoundTrip = try JSONDecoder().decode(TextLocator.self, from: JSONEncoder().encode(sefaria))

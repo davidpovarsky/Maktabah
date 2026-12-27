@@ -415,3 +415,26 @@ enum SefariaOfflineNavigationBuilder {
         return result
     }
 }
+
+/// Approved publisher compDate intervals, keyed by the stable work ID across
+/// editions. Never infer these from a title, publication date or edition date.
+struct SefariaCompositionDate: Sendable {
+    let publisherTitle: String
+    let years: ClosedRange<Int>
+    let schemaSHA256: String
+
+    // batch10-schema-pilot/evidence.jsonl and its publisher_schema snapshots.
+    static let evidenceSHA256 = "2dd49fa35d64ba71386c5a858aa70a89c5acedd73d96de5614a3cf4b2c3a65d5"
+    private static let approved: [String: Self] = [
+        "sefaria:midrash-aggadah": .init(publisherTitle: "Midrash Aggadah", years: 1020...1220,
+            schemaSHA256: "e1ed03d1dc228c96c510be2d430378eb6ab1d7134724620dc07649d6303115f9"),
+        "sefaria:maadaney-yom-tov-on-menachot": .init(publisherTitle: "Maadaney Yom Tov on Menachot", years: 1590...1650,
+            schemaSHA256: "d9cccf1968d08673f1fbd15ce9f8cf62c7d926c25c9995a80b1fd54adb451085"),
+        "sefaria:otzar-midrashim": .init(publisherTitle: "Otzar Midrashim", years: 1915...1915,
+            schemaSHA256: "b62d572e990ffb99358e389f28f345b5b71e83d7dccad985f9fc3f0eaaf50b77")
+    ]
+
+    static func lookup(workID: String?) -> Self? {
+        workID.flatMap { approved[$0] }
+    }
+}

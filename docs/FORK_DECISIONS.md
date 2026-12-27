@@ -1231,3 +1231,9 @@ Graph v2 cannot express a user choice between multiple installed editions at the
 ## 2026-12-27 · Keep outbound destinations distinct from library links
 
 Restore the separate external provider from fe32b3856 because provider routes and feed items have no local text identity. Accept only an active Sefaria backend and matching canonical work for automatic route construction. Reject URL-derived local locators, implicit feed lookups and cross-backend matches. Keep the RSS request explicit and Apple-only, with the same bounded XML parser exercised on Linux. No rights approval, UI registration or content cache follows from this engine port.
+
+## 2026-12-27 · Preserve source addresses through signed edition reads
+
+The older delta branch predates batch study reads and the current shared-storage and reader contracts. Reuse its engine under the optional native module, with the existing host choosing admission and a separate staged generation before activation. Keep the module off by default. A main-app fallback may use the original library, while an extension must use prepared shared storage. Preserve current network defaults and the existing Otzaria import path. No simulator library override, automatic topic attachment, legacy package replacement or UI port.
+
+A signed archive row is already a bounded destination. A regression showed that retrying a commentary as an ordinary canonical reference discarded its edition. Load the original selection directly. For study reads, revalidate graph coverage and read targets in batches per edition. The work and reference identify the destination. Use the revision and ordinal only to prove the same authenticated row. Reject stale, missing and foreign selections. Preserve prior content on failed admission and retain the ordinary unsigned reader's fallback behavior.

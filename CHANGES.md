@@ -38,3 +38,7 @@ The installed graph had no explicit way to review ambiguous publisher addresses 
 ## 2026-12-27 · Outbound study links
 
 The current base lacked the external routes from ed6df06e. Ported the fe32b3856 provider and coordinator hooks, target registration and offline route/feed tests. Linux uses FoundationXML for the bounded parser and declines live requests where the Apple byte stream is unavailable. Keep canonical work checks, explicit YUTorah filters and provider attribution. Do not infer reader destinations from URLs or add automatic network activity.
+
+## 2026-12-27 · Signed edition reader and delta host
+
+The current base lacked the 259b288c archive and delta host. Ported its signed catalog, work links, graph index, local reference and literal search, optional vector and dictionary engines, shared storage lookup, generation replacement and tests. Adapted study reads to the current batch protocol and kept the current coverage index. The commentary retry could discard an archive selection. Signed rows now load directly and retain their original edition and reference. Updated the navigation harness for the throwing registry and current app boundaries, preserving its historical baseline. Keep unsigned data out of active storage, validate before publishing, retain the previous generation, and preserve legacy reader and import behavior.

@@ -39,7 +39,7 @@ def stage(repo, out, variant):
         lambda b: b"import Foundation\nimport Observation\n\n" + only_slice(b, b"extension ReaderViewModel {", b"    func loadTOC(book:") + b"}\n",
         "Exact complete original extension methods from makeInitialContentRequest through loadBackendContentInternal; explicit imports and closing shell only.")
     add(SEARCH, "OriginalSearchMethods.swift",
-        lambda b: b"import Foundation\n\n@MainActor\nextension UnifiedSearchSessionController {\n" + only_slice(b, b"    func openResult(_ item:", b"    func clearResults()") + b"}\n",
+        lambda b: b"import Foundation\n\n@MainActor\nextension UnifiedSearchSessionController {\n" + only_slice(b, b"    func openResult(_ item:", b"    func clearResults()" if variant == "baseline" else b"    func showSavedResults(") + b"}\n",
         "Exact complete original openResult and resolveBook methods; explicit extension shell.")
     add("Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift", "ReaderDestinationResolver.swift")
     add("Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift", "ReaderInitialContentRequest.swift")
@@ -56,6 +56,14 @@ def stage(repo, out, variant):
     add("Source/Sefaria/Domain/SefariaModels.swift", "OriginalSefariaRef.swift",
         lambda b: b"import Foundation\n\n" + b[b.index(b"enum SefariaRef {"):],
         "Exact complete original SefariaRef declaration.")
+    if variant == "candidate":
+        add("Source/LibraryBackend/LibraryBackendModels.swift", "OriginalSearchHit.swift",
+            lambda b: b"import Foundation\n" + only_slice(b, b"struct LibrarySearchHit:", b"struct LibrarySearchPage:"),
+            "Complete search hit, including the archive identity used by TextLocator.")
+        add("Source/Sefaria/Domain/SefariaNavigationParser.swift", "OriginalNumeral.swift",
+            lambda b: b"enum SefariaNavigationParser {\n" + only_slice(b, b"    static func hebrewNumeral(",
+                b"    static func schemaTitle(from schema:") + b"}\n",
+            "Original Hebrew numeral renderer used by local reference parsing.")
     def registry(b):
         prefix = b[:b.index(b"/// Canonical book IDs shared by backend-specific locators.")]
         old = b"static let shared = LegacyIdentityRegistry()"
@@ -67,7 +75,9 @@ def stage(repo, out, variant):
     add("Source/Features/Search/Models/SearchResultItem.swift", "SearchResultItem.swift")
     add("Source/Core/SearchEngine/SearchMode.swift", "SearchMode.swift")
     for name in ("Boundaries.swift", "RegressionMain.swift"):
-        data = (HERE / name).read_bytes()
+        # Replay the old nonthrowing registry with its original test boundaries.
+        data = (subprocess.check_output(["git", "show", "2b12e74c:Tests/HQ/otz-pro02-navigation-20261201/" + name],
+                                        cwd=repo) if variant == "baseline" else (HERE / name).read_bytes())
         (destination / name).write_bytes(data)
         manifest["inputs"].append({"source": "Tests/HQ/otz-pro02-navigation-20261201/" + name,
             "staged": variant + "/" + name, "sha256": digest(data), "bytes": len(data),

@@ -78,6 +78,16 @@ enum SefariaEmbeddedSharedStorage {
         state.configuration = Configuration(libraryDirectory: library, expansionDirectory: expansion)
     }
 
+    static func searchDirectory() throws -> URL {
+        try prepareForRuntime()
+        guard let config = currentConfiguration else { throw LibraryBackendError.unavailableOffline }
+        if let url = config.libraryDirectory { return url }
+        guard !isExtension,
+              let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
+        else { throw LibraryBackendError.unavailableOffline }
+        return documents.appendingPathComponent("library", isDirectory: true)
+    }
+
     /// A current native host must observe the current source bundle's actual
     /// original DownloadControl directory. A stale historical bundle fails here.
     static func verifyRuntimePaths() async throws {

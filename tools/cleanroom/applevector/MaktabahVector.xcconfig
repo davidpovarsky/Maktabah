@@ -1,0 +1,10 @@
+// Optional arm64 SDK. Include in app/extension target base configuration.
+MAKTABAH_VECTOR_ENABLED = NO
+MAKTABAH_VECTOR_SDK_ROOT = $(SRCROOT)/.build/maktabah-vector-sdk
+MKT_VECTOR_SLICE = $(MAKTABAH_VECTOR_SDK_ROOT)/$(PLATFORM_NAME)
+MKT_VECTOR_IMPORTS_YES = "$(MKT_VECTOR_SLICE)/Modules"
+MKT_VECTOR_LIBDIR_YES = "$(MKT_VECTOR_SLICE)/Libraries"
+MKT_VECTOR_LINK_YES = -L"$(MKT_VECTOR_SLICE)/Libraries" -lMaktabahVector -lc++ -lsqlite3 -framework CoreML -framework Accelerate
+SWIFT_INCLUDE_PATHS[sdk=iphone*][arch=arm64] = $(inherited) $(MKT_VECTOR_IMPORTS_$(MAKTABAH_VECTOR_ENABLED))
+LIBRARY_SEARCH_PATHS[sdk=iphone*][arch=arm64] = $(inherited) $(MKT_VECTOR_LIBDIR_$(MAKTABAH_VECTOR_ENABLED))
+OTHER_LDFLAGS[sdk=iphone*][arch=arm64] = $(inherited) $(MKT_VECTOR_LINK_$(MAKTABAH_VECTOR_ENABLED))
