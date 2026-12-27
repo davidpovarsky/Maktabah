@@ -7,6 +7,20 @@
 - **A long commentary scrolls in its own box.** It was cut after twelve lines until "Continue Reading". The whole comment is now in a box of that height, and can still be opened in full. The box has no frame, only a fade at its edges. Keep it out of the pane beside the text, which already scrolls. Guarded by `testTheBoxShowsWhatIsHiddenAboveAndBelow`.
 - **Bookmarks of single commentaries.** A favorite holds one star for a whole book and clears the others, so bookmarks have a list of their own, shown in History under Favorites, on this device only. Never write over a list that cannot be read. Guarded by the bookmark tests in `StudyCommentaryToolsTests`.
 - **View Options rows.** The rows for the layout, the text and the assistant's button showed the chosen icon against its word, and at the largest text size the layout's word was cut to "…". They now show the word alone; the open menu keeps its icons. "Commentary Size" stays on one line at ordinary text sizes and may wrap at accessibility sizes. No automated test covers how these rows look.
+## The library in a narrow iPad window has the iPhone's bar (2026-12-27)
+
+- **Before:** the field was a button in the bar, the window's width less a fixed 270 pt. With the list's buttons beside
+  it, the system drew it under Settings on one side and the assistant on the other.
+- **Now, narrow window:** as on iPhone. Settings alone on one side; the assistant, the filter and "…" on the other; the
+  search field on its own line below the title, filtering the list. "Show Shelves" is in "…". The button back to the
+  book shows only while a book is open.
+- **Now, wide window:** the same buttons. The field takes only what they leave (`LibrarySearchFieldRoom`); without room
+  for the words, only its magnifier stays.
+- **Why:** David's screenshot of a split screen; he chose the iPhone's present bar (2026-12-27), not Settings as a tab.
+- **Do not break:** the iPhone's bar and the tabs are unchanged. A button added to the wide library bar must be counted
+  in `iPadLayout.librarySearchWidth`.
+- **Test:** `LibraryListBarTests.testTheSearchFieldNeverReachesTheBarsButtons` checks the wide field's widths. The
+  narrow bar has no automated test. Not yet built or seen on screen.
 
 ## Embedded Sefaria after a library switch
 
