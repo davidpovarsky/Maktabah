@@ -1223,3 +1223,10 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `MaayanotOpening.swift`; one line in `MaayanotApp.init` and one modifier in `iOSBootstrapView`.
 - **Test:** `MaayanotOpeningTests`. It reads the colours into four variables each: with `&array[i]` four times in one call the
   whole test bundle did not compile (2026-12-27).
+
+### Read link hints from imported catalogs (2026-12-27)
+
+- The catalog required all five legacy flags even though link hints also live in the CleanRoom reader's
+  `book_has_links`. Use existing schema discovery and combine the available flags in the catalog SELECT.
+- Avoid a migration or a scan of actual links per book. Missing hints must never prevent reading a book.
+  The hint does not authorize a link or change source resolution. `ImportedCatalogTests` covers four layouts.

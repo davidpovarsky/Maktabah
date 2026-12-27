@@ -40,19 +40,28 @@ final class OtzariaSQLiteLibraryRepository: OtzariaLibraryRepository {
         return categories
     }
 
+    // Imported catalogs can carry link hints on the book, in a summary table, or both.
+    private static func linkPredicate(_ schema: OtzariaDatabaseCapabilities) -> String {
+        let flags = ["hasTargumConnection", "hasReferenceConnection", "hasSourceConnection",
+                     "hasCommentaryConnection", "hasOtherConnection"]
+        var conditions = flags.filter { schema.hasColumn($0, in: OtzariaSchema.Table.book) }
+            .map { "b.\($0) = 1" }
+        let summary = OtzariaSchema.Table.bookHasLinks
+        let directions = ["hasSourceLinks", "hasTargetLinks"].filter { schema.hasColumn($0, in: summary) }
+        if schema.hasColumn("bookId", in: summary), !directions.isEmpty {
+            let linked = directions.map { "\($0) = 1" }.joined(separator: " OR ")
+            conditions.append("b.id IN (SELECT bookId FROM \(summary) WHERE \(linked))")
+        }
+        return conditions.isEmpty ? "0" : conditions.joined(separator: " OR ")
+    }
+
     private static func fetchBooks(_ db: OpaquePointer) throws -> [OtzariaBook] {
         let schema = try OtzariaBookSchemaCompatibility.projection(in: db)
+        let links = linkPredicate(try OtzariaDatabaseCapabilities(database: db))
         let statement = try OtzariaSQLiteStatement(database: db, sql: """
             SELECT b.id, b.title, b.categoryId, b.orderIndex, b.totalLines, b.heShortDesc,
                    \(schema.filePath), \(schema.fileType), \(schema.isBaseBook), \(schema.hasTeamim), \(schema.hasNekudot),
-                   CASE
-                       WHEN b.hasTargumConnection = 1
-                         OR b.hasReferenceConnection = 1
-                         OR b.hasSourceConnection = 1
-                         OR b.hasCommentaryConnection = 1
-                         OR b.hasOtherConnection = 1 THEN 1
-                       ELSE 0
-                   END AS hasLinks
+                   CASE WHEN \(links) THEN 1 ELSE 0 END AS hasLinks
             FROM book b
             WHERE \(schema.eligiblePredicate)
             ORDER BY b.orderIndex, b.title
