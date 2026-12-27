@@ -2,7 +2,7 @@ set -o pipefail
 A=$1; SC=AI_HLY; [ $A = miniapps ] && { A=navon; SC=HanlinMiniApps; }; T=$PWD/.github/tmp-check
 X=$(ls -d /Applications/Xcode_27*.app | grep -E '/Xcode_27([._][0-9]+)*\.app$' | sort -V | tail -1); [ -n "$X" ] || X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); ls -d /Applications/Xcode*; export DEVELOPER_DIR="$X/Contents/Developer"; xcodebuild -version
 case $A in cherri) R=cherri;; pureline) R=htrail;; onebusaway) R=onebusaway-ios;; niv) R=iikb;; machberet) R=notebook-hebrew;; navon) R=hanlin-ai;; esac
-W=$RUNNER_TEMP/app; git clone -q --depth 1 -b claude/$A-opening-20261225 https://github.com/davidpovarsky/$R.git $W && cd $W && git log -1 --format='BUILDING %H %s' || exit 1
+W=$RUNNER_TEMP/app; BR=claude/$A-opening-20261225; [ $A = navon ] && BR=claude/navon-opening-next-20261227; git clone -q --depth 1 -b $BR https://github.com/davidpovarsky/$R.git $W && cd $W && git log -1 --format='BUILDING %H %s' || exit 1
 export GITHUB_WORKSPACE=$W; L=$RUNNER_TEMP/build.log
 prep() { echo "[$(date +%T)] $*"; "$@" > $RUNNER_TEMP/step.log 2>&1 || { echo "STEP FAILED: $*"; tail -40 $RUNNER_TEMP/step.log; return 1; }; }
 xb() { xcodebuild "$@" -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath $RUNNER_TEMP/dd -skipPackagePluginValidation -skipMacroValidation ONLY_ACTIVE_ARCH=YES ARCHS=$(uname -m) CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -IDEBuildingContinueBuildingAfterErrors=YES build > $L 2>&1; }
