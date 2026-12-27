@@ -10,6 +10,30 @@ keep = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(keep)
 
 
+class Restart(unittest.TestCase):
+    def test_restart_waits_for_all_stops_before_starting_in_dependency_order(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder)
+            for name in ("meetings", "compose.yaml"):
+                (root / name).write_bytes((MEETINGS / "deploy/site" / name).read_bytes())
+            (root / "meetings").chmod(0o700)
+            (root / "certs").mkdir()
+            for name in ("fullchain.pem", "privkey.pem"):
+                (root / "certs" / name).write_text("fixture")
+            docker = root / "docker"
+            docker.write_text("""#!/bin/sh
+echo "$1 $2" >> calls
+if [ "$1" = run ] || [ "$2" = exec ]; then cat >/dev/null; fi
+""")
+            docker.chmod(0o700)
+            result = subprocess.run(["./meetings", "restart"], cwd=root, capture_output=True,
+                                    env={**os.environ, "PATH": folder + ":" + os.environ["PATH"]})
+            self.assertEqual(result.returncode, 0)
+            calls = (root / "calls").read_text().splitlines()
+            self.assertEqual([line for line in calls if line.startswith("compose ")],
+                             ["compose config", "compose stop", "compose up", "compose exec"])
+
+
 class Certificates(unittest.TestCase):
     def test_first_issue_then_only_reload_for_a_matching_changed_pair(self):
         with tempfile.TemporaryDirectory() as folder:

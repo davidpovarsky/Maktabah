@@ -10,10 +10,12 @@ case "${1:-}" in
     sha256sum --quiet -c SHA256SUMS
     mkdir -p certs acme
     tool /site/configure.py /site "${@:2}" ;;
-  up)
+  up|restart)
     test -s certs/fullchain.pem && test -s certs/privkey.pem || { echo "Put fullchain.pem and privkey.pem in certs/"; exit 1; }
     extra=(-i)
     docker compose config --format json net | tool /site/keep.py check-network
+    # A parallel Compose restart can leave peers trying to join a stopped net container.
+    if [[ $1 == restart ]]; then docker compose stop; fi
     docker compose up -d --wait --wait-timeout 180
     "$0" check ;;
   down) docker compose down ;;
