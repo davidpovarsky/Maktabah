@@ -1,5 +1,12 @@
 # Maayanot changes
 
+## The contents of a book can be released on any thread (2026-12-27)
+
+- **Before:** `BookTOCViewModel` cleaned up in a `deinit` that stopped the app unless it ran on the main thread. The last reference may go away on another thread. Found when `BookTOCViewModelTests` crashed on the Mac; not seen in ordinary use.
+- **Now:** it has no `deinit`. A load that runs keeps the object alive, and one that has not begun ends by itself.
+- **Do not break:** `cleanUp()` stays for closing a book. Do not bring back a `deinit` with `MainActor.assumeIsolated`.
+- **Test:** `ReaderLoadingStateTests.testTheContentsCanBeReleasedOffTheMainThread`.
+
 ## A private kit in the public project (2026-12-27)
 
 - **Before:** the source hygiene check forbade iTorahShortcutsKit in the project file. The note button needs that kit, so the check failed on every new pull request.

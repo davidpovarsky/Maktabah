@@ -463,9 +463,6 @@ class BookTOCViewModel {
         }
     }
 
-    deinit {
-        MainActor.assumeIsolated {
-            cleanUp()
-        }
-    }
+    // No deinit that needs the main thread: the last reference can go away on any thread. A running load keeps this
+    // object alive, and one that has not begun holds it weakly and ends by itself, so nothing is left to stop.
 }
