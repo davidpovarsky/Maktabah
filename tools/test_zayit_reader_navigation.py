@@ -40,10 +40,11 @@ with tempfile.TemporaryDirectory(prefix='zayit-reader-navigation-') as directory
     print('Actual adapter SHA256:', hashlib.sha256(adapter.encode()).hexdigest(), flush=True)
     print('Actual Reader ID hook SHA256:', hashlib.sha256(hook.encode()).hexdigest(), flush=True)
     executable = temp / ('reader-navigation.exe' if os.name == 'nt' else 'reader-navigation')
-    command = ['swiftc', '-swift-version', '6', '-strict-concurrency=complete', '-parse-as-library',
+    command = ['swiftc', '-j', '1', '-swift-version', '6', '-strict-concurrency=complete', '-parse-as-library',
                str(temp / 'Locators.swift'), str(temp / 'Registry.swift'), str(temp / 'ReaderHook.swift'),
                str(temp / 'Adapter.swift'), str(ROOT / 'Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift'),
                str(ROOT / 'Source/Features/Reader/Models/OpenBookOptions.swift'),
+               str(ROOT / 'Source/Otzaria/Domain/OtzariaCorpusIdentity.swift'),
                str(ROOT / 'Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift'),
                str(ROOT / 'Tests/HQ/search/ZayitReaderNavigationFixtures.swift'), '-o', str(executable)]
     subprocess.run(command, check=True, cwd=temp)

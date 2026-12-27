@@ -92,3 +92,7 @@ Open, all older than this fix and accepted for this version (found by reading th
 
 - Cyclic table-of-contents links blocked search results before the heading limit could apply. A malformed link could also label a hit with another book’s heading. Visit each entry once within the hit’s book, preserving heading order and the existing limit. `Tests/HQ/search/ImportedHeadingTests.swift` runs the query on four synthetic SQLite paths.
 - A nonnumeric or oversized imported line index could send the single-book search cursor back to the same page forever. Read only integer positions that the reader can address. Preserve sparse lines, the last signed 32-bit index and ordinary 500-row batches. Covered by `ImportedSearchPageTests.swift`.
+
+## Zayit results after a book replacement (2026-12-27)
+
+- Registering every hit under a numeric key made the reader reject books identified by path. The resolver could also return a replacement under a reused number. Check the index’s stable key against the current book and register the line under the reader’s own work key. Preserve numeric-only books, typed search text and matched terms. Updated the portable `ZayitReaderNavigationFixtures` and its runner for the current adapter and registry.

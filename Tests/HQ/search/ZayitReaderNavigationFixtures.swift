@@ -3,15 +3,34 @@ import Foundation
 // Portable boundaries only. The actual adapter, registry, locator resolver,
 // OpenBookOptions and fetchContentById body are compiled by the fixture runner.
 // No UIKit, SQLite fixture, search engine or native Reader is substituted as PASS.
+enum AppMode { case viewer }
+enum LibraryTextVersionIntent { case preserve }
+enum MaayanotName: String { case zayit, searchData; var english: String { rawValue } }
+#if os(Linux)
+extension String { init(localized key: String) { self = key } }
+#endif
+
+// The fixture uses the registry's isolated defaults, never the app group.
+struct LegacyIdentitySharedDatabase {
+    init(url: URL, mayMigrate: Bool, map: [String: Int], reverse: [Int: TextLocator], titles: [String: String]) throws { fatalError() }
+    func id(for locator: TextLocator, title: String?) throws -> Int { fatalError() }
+    func register(title: String, for locator: TextLocator) throws { fatalError() }
+    func title<T>(for key: T) throws -> String? { fatalError() }
+    func locator(for id: Int) throws -> TextLocator? { fatalError() }
+}
+struct LibraryTextSection { let locator: TextLocator; let segments: [LibraryTextSection] }
+enum LibraryCanonicalAddress { static func index(of ref: String, in lines: [String]) -> Int? { fatalError() } }
 struct ReaderHighlightEvent {}
 struct ReaderAnnotationEvent {}
 struct Annotation {}
 enum SearchMode { case contains }
 enum SefariaRef {
+    static func rangeStart(_ ref: String) -> String { ref }
+    static func addressDepth(of ref: String) -> Int { 0 }
     static func canonicalInput(_ value: String) -> String { value }
     static func sectionAncestors(of value: String) -> [String] { [value] }
 }
-struct BooksData { let id: Int; let backendLocator: TextLocator? }
+struct BooksData { let id: Int; let backendLocator: TextLocator?; var backendSearchPath: String? = nil }
 struct BookContent { let id: Int }
 
 @MainActor enum OtzariaDatabaseManagerAdapter {
@@ -68,10 +87,10 @@ struct BookContent { let id: Int }
         let manager = iOSNavigationManager()
         let terms = ["בראשית", "אמר", "בראשית"]
         for line in [0, 252, 1175] {
-            let hit = ZayitSearchHit(bookId: 103, stableBookKey: "original-stable-book-key", bookTitle: "ברכות",
+            let hit = ZayitSearchHit(bookId: 103, stableBookKey: "book:103", bookTitle: "ברכות",
                                      lineId: Int64(6200228 + line), lineIndex: line, reference: "original reference",
                                      snippetHtml: "original snippet", matchedTerms: terms, score: 1, isBaseBook: true)
-            try require(ZayitSearchReaderNavigationAdapter.open(hit, using: manager), "Resolved original hit must open")
+            try require(ZayitSearchReaderNavigationAdapter.open(hit, query: terms.joined(separator: " "), using: manager), "Resolved original hit must open")
             let options = manager.calls.last!.1
             let expected = TextLocator(backend: .otzaria, workKey: "book:103", position: .legacyLine(line))
             try require(options.contentId != nil && options.contentId! < 0, "Raw SQL line index is not a qualified Reader content ID")
@@ -87,20 +106,40 @@ struct BookContent { let id: Int }
                         "An existing Reader must load and focus the later-page source")
             try require(existing.bookConnection.calls == 0, "Canonical Reader navigation must not query legacy SQL")
         }
-        let empty = ZayitSearchHit(bookId: 103, stableBookKey: "original-stable-book-key", bookTitle: "ברכות",
+        let empty = ZayitSearchHit(bookId: 103, stableBookKey: "book:103", bookTitle: "ברכות",
                                    lineId: 1, lineIndex: 0, reference: "", snippetHtml: "", matchedTerms: [], score: 1, isBaseBook: true)
-        try require(ZayitSearchReaderNavigationAdapter.open(empty, using: manager), "Empty provider terms do not change source identity")
+        try require(ZayitSearchReaderNavigationAdapter.open(empty, query: "", using: manager), "Empty provider terms do not change source identity")
         try require(manager.calls.last!.1.highlightTerms == [] && manager.calls.last!.1.searchText == "",
                     "Empty terms clear old transient search state without inventing highlights")
+        let path = "library/berakhot"
+        let root = TextLocator(backend: .otzaria, workKey: path, position: .legacyLine(0))
+        let fileBook = BooksData(id: 103, backendLocator: root, backendSearchPath: path)
+        OtzariaDatabaseManagerAdapter.book = fileBook
+        let hit = ZayitSearchHit(bookId: 103, stableBookKey: path, bookTitle: "ברכות", lineId: 20,
+                                 lineIndex: 9, reference: "", snippetHtml: "", matchedTerms: terms, score: 1, isBaseBook: true)
+        try require(ZayitSearchReaderNavigationAdapter.open(hit, query: "אמר", using: manager), "Path hit must open")
+        let fileReader = FixtureReaderModel()
+        fileReader.currentBook = fileBook
+        fileReader.fetchContentById(manager.calls.last!.1.contentId!)
+        let position = TextLocator(backend: .otzaria, workKey: path, position: .legacyLine(9))
+        let reachedLine = fileReader.destinations.first?.focusLocator == position
+
+        // The resolver's expected-ID fallback can return a replacement book.
+        OtzariaDatabaseManagerAdapter.book = book
+        let before = manager.calls.count
+        let acceptedStale = ZayitSearchReaderNavigationAdapter.open(hit, query: "אמר", using: manager)
+        print("Reached path line: \(reachedLine), accepted reused ID: \(acceptedStale)")
+        try require(reachedLine, "The registered locator must belong to the path-based reader")
+        try require(!acceptedStale && manager.calls.count == before, "A reused number cannot identify a missing work")
         OtzariaDatabaseManagerAdapter.book = nil
         let count = manager.calls.count
-        try require(!ZayitSearchReaderNavigationAdapter.open(empty, using: manager), "An unresolved original book must refuse")
+        try require(!ZayitSearchReaderNavigationAdapter.open(empty, query: "", using: manager), "An unresolved original book must refuse")
         try require(manager.calls.count == count && manager.alertMessage != nil, "Refusal must not navigate")
         let existing = FixtureReaderModel(); existing.currentBook = book
         let foreign = [TextLocator(backend: .otzaria, workKey: "book:1", position: .legacyLine(1175)),
                        TextLocator(backend: .sefariaEmbedded, workKey: "book:103", position: .legacyLine(1175))]
         for locator in foreign {
-            existing.fetchContentById(LegacyIdentityRegistry.shared.id(for: locator))
+            existing.fetchContentById(try LegacyIdentityRegistry.shared.id(for: locator))
             try require(existing.destinations.isEmpty && existing.bookConnection.calls == 0,
                         "A qualified ID from another Reader owner must refuse")
         }

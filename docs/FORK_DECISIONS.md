@@ -1258,3 +1258,6 @@ first compiled and run in the second integration build. Until then they are unpr
 ### Imported heading paths (2026-12-27)
 - In `readableReference`, restrict both joins to the selected book and use recursive UNION with entry identity. A final LIMIT cannot stop a cycle while SQLite sorts the path. Preserve distinct entries with equal labels and the existing reference fallback.
 - Filter invalid line positions before paging single-book results. Breaking out after a wrapped cursor would already have published hits for unrelated lines. Keep all positions representable by the reader’s SQLite column accessor.
+
+### Zayit results and reader identity (2026-12-27)
+- Verify the current book with the index builder’s stable-key rule, then use its reader locator for the hit. The resolver’s expected-number fallback alone can accept a different book, and forcing a numeric locator fails the reader’s same-work check for paths. Keep both checks intact.
