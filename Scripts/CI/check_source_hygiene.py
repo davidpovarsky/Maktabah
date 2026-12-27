@@ -20,12 +20,12 @@ import re
 import subprocess
 import sys
 
+# iTorahShortcutsKit is private too, but the app uses it by the owner's decision (CHANGES.md, 2026-12-27).
 PRIVATE_REPOS: tuple[str, ...] = (
     "hanlin-ai-private",
     "lorvex-private",
     "task-visualization-kit",
     "Zmanim-iOS",
-    "iTorahShortcutsKit",
     "israel-transit-mcp",
     "iTorahPush",
 )

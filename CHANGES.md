@@ -1,5 +1,12 @@
 # Maayanot changes
 
+## A private kit in the public project (2026-12-27)
+
+- **Before:** the source hygiene check forbade iTorahShortcutsKit in the project file. The note button needs that kit, so the check failed on every new pull request.
+- **Now:** the check allows iTorahShortcutsKit and still forbids the other private repositories on its list.
+- **Why:** David chose to keep the kit private and make this one exception. Other people cannot build the app from the public code alone.
+- **Do not break:** add no other private repository without David's decision. `Scripts/CI/check_source_hygiene.py` holds the list.
+
 ## A note in the learner's own notes app (2026-12-27)
 
 - **Before:** a note could be written only inside Maayanot. The app did not tell Shortcuts where its iPad window is.
