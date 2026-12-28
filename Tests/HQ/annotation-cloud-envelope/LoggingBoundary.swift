@@ -3,6 +3,7 @@
 public struct Logger: Sendable {
     public init(subsystem: String, category: String) {}
     public func debug(_ value: Message) {}
+    public func error(_ value: Message) {}
     public struct Message: ExpressibleByStringLiteral, ExpressibleByStringInterpolation, Sendable {
         public init(stringLiteral value: String) {}
         public init(stringInterpolation: StringInterpolation) {}

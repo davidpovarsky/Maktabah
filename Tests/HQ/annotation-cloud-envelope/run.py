@@ -14,6 +14,7 @@ import time
 
 SOURCES = [
     'Source/Features/Annotations/Models/Annotation.swift',
+    'Source/ChavrusaText/NotesSync/AnnotationSyncQueue.swift',
     'Source/Features/Annotations/Database/AnnotationRepository.swift',
     'Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift',
     'Source/Core/Database/SQLiteDatabase.swift',
@@ -82,7 +83,7 @@ def main():
         else:
             raise RuntimeError('Installed Linux or Apple Swift toolchain required')
         dependencies.append('.product(name: "OtzariaActionCore", package: "actions")')
-        targets.append('.executableTarget(name: "Acceptance", dependencies: [' + ','.join(dependencies) + '], swiftSettings: [.unsafeFlags(["-strict-concurrency=complete"])], linkerSettings: [.linkedLibrary("sqlite3")])')
+        targets.append('.executableTarget(name: "Acceptance", dependencies: [' + ','.join(dependencies) + '], swiftSettings: [.define("ANNOTATION_OPENSSL_CONTROLS", .when(platforms: [.linux])), .unsafeFlags(["-strict-concurrency=complete"])], linkerSettings: [.linkedLibrary("sqlite3")])')
         manifest = '// swift-tools-version: 6.0\nimport PackageDescription\nlet package = Package(name: "CloudEnvelopeControls", platforms: [.macOS(.v15)], dependencies: [.package(path: ' + json.dumps(str(core)) + ')], targets: [' + ','.join(targets) + '], swiftLanguageModes: [.v6])\n'
         (package / 'Package.swift').write_text(manifest)
         swift = shutil.which('swift')

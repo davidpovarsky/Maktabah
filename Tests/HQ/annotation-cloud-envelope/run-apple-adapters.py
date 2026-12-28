@@ -33,6 +33,7 @@ PARSE = [BASE + name for name in (
 PARSE += [
     "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift",
     "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift",
+    "Source/ChavrusaText/NotesSync/AnnotationSyncQueue.swift",
     "Source/Features/Annotations/Database/AnnotationRepository.swift",
     "Source/Features/Annotations/Database/AnnotationStore.swift",
     "Source/Core/Database/CloudKitSyncManager.swift",

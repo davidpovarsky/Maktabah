@@ -19,6 +19,7 @@ SOURCES = [
     "Source/Features/Annotations/Models/AnnotationNode.swift",
     "Source/Features/Annotations/Models/AnnotationChangeTypes.swift",
     "Source/Features/Annotations/Models/AnnotationEvent.swift",
+    "Source/ChavrusaText/NotesSync/AnnotationSyncQueue.swift",
     "Source/Features/Annotations/Database/AnnotationRepository.swift",
     "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift",
     "Source/Features/Annotations/Database/AnnotationStore.swift",

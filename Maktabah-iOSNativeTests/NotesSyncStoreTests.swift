@@ -28,6 +28,7 @@ final class NotesSyncStoreTests: XCTestCase {
         init(_ folder: URL) throws {
             store = AnnotationStore(repository: repository)
             _ = try repository.setupAnnotationsDatabase(at: folder)
+            try AnnotationSyncQueue(db: XCTUnwrap(repository.db)).configure(account: "fixture", cloud: false)
         }
 
         func sync(_ server: Server) async throws {
@@ -39,15 +40,19 @@ final class NotesSyncStoreTests: XCTestCase {
 
     private var folders: [URL] = []
     private var wasOn = false
+    private var usedCloud = false
 
     override func setUp() {
         // The changes of the test must not go to iCloud.
+        usedCloud = AppConfig.useICloud
+        AppConfig.useICloud = false
         wasOn = AppConfig.syncsNotesWithITorah
-        AppConfig.syncsNotesWithITorah = true
+        AppConfig.syncsNotesWithITorah = false
     }
 
     override func tearDown() {
         AppConfig.syncsNotesWithITorah = wasOn
+        AppConfig.useICloud = usedCloud
         folders.forEach { try? FileManager.default.removeItem(at: $0) }
     }
 
@@ -69,7 +74,8 @@ final class NotesSyncStoreTests: XCTestCase {
         let server = Server(), one = try makeDevice(), two = try makeDevice()
         let id = try one.store.addAnnotation(makeNote())
         try await one.sync(server)
-        XCTAssertTrue(one.repository.fetchPendingSync(operation: "upload").isEmpty)
+        XCTAssertTrue(try NotesSyncAppStore(store: one.store).queue(.upload).isEmpty)
+        XCTAssertEqual(one.repository.fetchPendingSync(operation: "upload").count, 1)
 
         try await two.sync(server)
         let copy = try XCTUnwrap(two.repository.loadAllAnnotations().first)
@@ -77,14 +83,14 @@ final class NotesSyncStoreTests: XCTestCase {
         XCTAssertEqual(copy.tags, ["עיון"])
         XCTAssertEqual(copy.type, .underline)
         XCTAssertEqual(copy.rangeDiacritics, NSRange(location: 1, length: 6))
-        // What came isn't a change of this device.
-        XCTAssertTrue(two.repository.fetchPendingSync(operation: "upload").isEmpty)
+        XCTAssertTrue(try NotesSyncAppStore(store: two.store).queue(.upload).isEmpty)
+        XCTAssertEqual(two.repository.fetchPendingSync(operation: "upload"), [try XCTUnwrap(copy.ckRecordId)])
 
         try one.store.deleteAnnotation(id: id)
         try await one.sync(server)
         try await two.sync(server)
         XCTAssertTrue(try two.repository.loadAllAnnotations().isEmpty)
-        XCTAssertEqual(two.state.deleted.count, 1)
+        XCTAssertEqual(two.repository.fetchPendingSync(operation: "delete"), [try XCTUnwrap(copy.ckRecordId)])
     }
 
     /// Closed notes look empty, and that must not be taken for notes that are gone.
@@ -130,8 +136,12 @@ final class NotesSyncStoreTests: XCTestCase {
         XCTAssertLessThan(waiting, original.count / 10, "only words that open several lines may wait")
     }
 
-    func testOneChannelAtATime() {
+    func testCloudAndAccountSwitchesAreIndependent() {
+        AppConfig.syncsNotesWithITorah = true
         XCTAssertFalse(AppConfig.syncsNotesWithICloud)
+        AppConfig.useICloud = true
+        XCTAssertTrue(AppConfig.syncsNotesWithITorah)
+        XCTAssertTrue(AppConfig.syncsNotesWithICloud)
         AppConfig.syncsNotesWithITorah = false
         XCTAssertEqual(AppConfig.syncsNotesWithICloud, AppConfig.useICloud)
     }

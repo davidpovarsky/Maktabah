@@ -1477,6 +1477,11 @@
 		F5B7AD9BDB9271AFAEEC9A48 /* MaayanotLibraryHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06D1264C7AD26F7B3D61F9F8 /* MaayanotLibraryHomeView.swift */; };
 		5CA2D1220000000000000B01 /* LibraryPlacePath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1220000000000000A01 /* LibraryPlacePath.swift */; };
 		5CA2D1241224000000000B00 /* AnnotationBookResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241224000000000A00 /* AnnotationBookResolver.swift */; };
+		5CA2D1271224000000000B00 /* AnnotationSyncQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1271224000000000A01 /* AnnotationSyncQueue.swift */; };
+		5CA2D1271224000000000B01 /* AnnotationSyncQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1271224000000000A01 /* AnnotationSyncQueue.swift */; };
+		5CA2D1271224000000000B02 /* AnnotationSyncQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1271224000000000A01 /* AnnotationSyncQueue.swift */; };
+		5CA2D1271224000000000B03 /* AnnotationSyncQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1271224000000000A01 /* AnnotationSyncQueue.swift */; };
+		5CA2D1271224000000000B04 /* AnnotationSyncQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1271224000000000A01 /* AnnotationSyncQueue.swift */; };
 		5CA2D1241224000000000B01 /* NotesSyncEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241224000000000A01 /* NotesSyncEngine.swift */; };
 		5CA2D1241224000000000B02 /* NotesSyncClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241224000000000A02 /* NotesSyncClient.swift */; };
 		5CA2D1241224000000000B03 /* NotesSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA2D1241224000000000A03 /* NotesSync.swift */; };
@@ -6518,6 +6523,7 @@
 		06D1264C7AD26F7B3D61F9F8 /* MaayanotLibraryHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/Library/MaayanotLibraryHomeView.swift; sourceTree = SOURCE_ROOT; };
 		5CA2D1220000000000000A01 /* LibraryPlacePath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LibraryPlacePath.swift; path = Source/ChavrusaText/Library/LibraryPlacePath.swift; sourceTree = SOURCE_ROOT; };
 		5CA2D1241224000000000A00 /* AnnotationBookResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AnnotationBookResolver.swift; path = Source/ChavrusaText/NotesSync/AnnotationBookResolver.swift; sourceTree = SOURCE_ROOT; };
+		5CA2D1271224000000000A01 /* AnnotationSyncQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AnnotationSyncQueue.swift; path = Source/ChavrusaText/NotesSync/AnnotationSyncQueue.swift; sourceTree = SOURCE_ROOT; };
 		5CA2D1241224000000000A01 /* NotesSyncEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NotesSyncEngine.swift; path = Source/ChavrusaText/NotesSync/NotesSyncEngine.swift; sourceTree = SOURCE_ROOT; };
 		5CA2D1241224000000000A02 /* NotesSyncClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NotesSyncClient.swift; path = Source/ChavrusaText/NotesSync/NotesSyncClient.swift; sourceTree = SOURCE_ROOT; };
 		5CA2D1241224000000000A03 /* NotesSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NotesSync.swift; path = Source/ChavrusaText/NotesSync/NotesSync.swift; sourceTree = SOURCE_ROOT; };
@@ -10215,6 +10221,7 @@
 				06D1264C7AD26F7B3D61F9F8 /* MaayanotLibraryHomeView.swift */,
 				5CA2D1220000000000000A01 /* LibraryPlacePath.swift */,
 				5CA2D1241224000000000A00 /* AnnotationBookResolver.swift */,
+				5CA2D1271224000000000A01 /* AnnotationSyncQueue.swift */,
 				5CA2D1241224000000000A01 /* NotesSyncEngine.swift */,
 				5CA2D1241224000000000A02 /* NotesSyncClient.swift */,
 				5CA2D1241224000000000A03 /* NotesSync.swift */,
@@ -11620,6 +11627,7 @@
 				F365E713304F65CD009FF69C /* AnnotationEvent.swift in Sources */,
 				F319965D3068C5D0005013F8 /* SearchResultBuffer.swift in Sources */,
 				F365E70C304F6513009FF69C /* AnnotationTreeBuilder.swift in Sources */,
+				5CA2D1271224000000000B00 /* AnnotationSyncQueue.swift in Sources */,
 				F365E70D304F6513009FF69C /* AnnotationRepository.swift in Sources */,
 				F365E70E304F6513009FF69C /* AnnotationStore.swift in Sources */,
 				F3F3FEA83035E85B00507E9A /* RTLScrollView.swift in Sources */,
@@ -11920,6 +11928,7 @@
 				4B7C90AC2F83494200454BE1 /* SavedResults.swift in Sources */,
 				4B7C90AD2F83494200454BE1 /* ResultsViewManager.swift in Sources */,
 				F365E709304F6513009FF69C /* AnnotationTreeBuilder.swift in Sources */,
+				5CA2D1271224000000000B01 /* AnnotationSyncQueue.swift in Sources */,
 				F365E70A304F6513009FF69C /* AnnotationRepository.swift in Sources */,
 				F365E70B304F6513009FF69C /* AnnotationStore.swift in Sources */,
 				F34D9FCB303D664A0000FB79 /* AnnotationsOutlineDelegate.swift in Sources */,
@@ -12668,6 +12677,7 @@
 				F3D02D5E2FE05A650054807F /* LibraryViewModel.swift in Sources */,
 				F365E714304F65CD009FF69C /* AnnotationEvent.swift in Sources */,
 				F365E70F304F6513009FF69C /* AnnotationTreeBuilder.swift in Sources */,
+				5CA2D1271224000000000B02 /* AnnotationSyncQueue.swift in Sources */,
 				F365E710304F6513009FF69C /* AnnotationRepository.swift in Sources */,
 				F365E711304F6513009FF69C /* AnnotationStore.swift in Sources */,
 				F3E900042FC0000100000001 /* AnnotationJsonSerializer.swift in Sources */,
@@ -13047,6 +13057,7 @@
 				3C0E1C6DEBDC827F72134C40 /* PlatformColor+Hex.swift in Sources */,
 				B39A68D98858AEE179A117A0 /* RandomAccessCollection+Insertion.swift in Sources */,
 				6643B089A68C4E90C03CD7B5 /* AnnotationCoordinator.swift in Sources */,
+				5CA2D1271224000000000B03 /* AnnotationSyncQueue.swift in Sources */,
 				D42F1FB8DF9A534948347A0A /* AnnotationRepository.swift in Sources */,
 				0371552A7F60F45E6C760D68 /* AnnotationStore.swift in Sources */,
 				F54CCB54DEA9848BDEA55BF4 /* Annotation.swift in Sources */,
@@ -13639,6 +13650,7 @@
 				370ABEAA635B9E13BA6D08CB /* PlatformColor+Hex.swift in Sources */,
 				4A9BC8306BE88580C9FB76E2 /* RandomAccessCollection+Insertion.swift in Sources */,
 				9FEE2EC67338D1ECE4805679 /* AnnotationCoordinator.swift in Sources */,
+				5CA2D1271224000000000B04 /* AnnotationSyncQueue.swift in Sources */,
 				5ED75D6E1FDCBDEC3FA7B65E /* AnnotationRepository.swift in Sources */,
 				F15D6C2AD1C15D5B085BEB30 /* AnnotationStore.swift in Sources */,
 				1DBF0C52F196FAE71F3FF71B /* Annotation.swift in Sources */,

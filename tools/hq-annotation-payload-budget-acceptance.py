@@ -18,7 +18,8 @@ product=[
 'Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift',
 'Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift']
 test=repo/'Tests/HQ/annotation-payload-budget'
-paths=product+['Source/Core/Database/SQLiteDatabase.swift','Source/Core/CloudKit/SyncPendingStore.swift',
+identity='Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift'
+paths=product+[identity]+['Source/Core/Database/SQLiteDatabase.swift','Source/Core/CloudKit/SyncPendingStore.swift',
 'Tests/HQ/sqlite/UnusedZstdBoundary.swift']+[str(p.relative_to(repo)) for p in test.glob('*.swift')]
 before={p:{'bytes':len((repo/p).read_bytes()),'sha256':sha((repo/p).read_bytes())} for p in paths}
 (evidence/'SOURCE_BEFORE.json').write_text(json.dumps(before,indent=2)+'\n')
@@ -31,6 +32,8 @@ for target,entry in [('LegacySeed','LegacySeeder.swift'),('BudgetAccept','Budget
   (targetdir/pathlib.Path(path).name).write_bytes((repo/path).read_bytes())
  for name in ['BudgetOpenSSLDigest.swift','BudgetDatabaseEvidence.swift','PortableOriginalTestSupport.swift',entry]:
   (targetdir/name).write_bytes((test/name).read_bytes())
+ if target=='BudgetAccept':
+  (targetdir/'AnnotationExchangeIdentity.swift').write_bytes((repo/identity).read_bytes())
  for path in product[1:3]:
   data=git('show',base+':'+path) if target=='LegacySeed' else (repo/path).read_bytes()
   (targetdir/pathlib.Path(path).name).write_bytes(data)

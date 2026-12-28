@@ -555,9 +555,8 @@ final class CloudKitSyncManager: Sendable {
         retryCount: Int = 0,
         completion: SyncProgress = nil
     ) {
-        // Their queue stays for the iTorah sync.
-        let isOfOtherChannel = target == .annotation && AppConfig.syncsNotesWithITorah
-        guard AppConfig.useICloud, !isOfOtherChannel, !ckRecordIds.isEmpty else {
+        // Annotation deletes now have independent CloudKit work.
+        guard AppConfig.useICloud, !ckRecordIds.isEmpty else {
             completion?(.success(()))
             return
         }
@@ -621,6 +620,16 @@ final class CloudKitSyncManager: Sendable {
         target: SyncTarget?,
         retryCount: Int
     ) async -> Result<Void, any Error> {
+        // A forwarded deletion must first check for a newer CloudKit edit.
+        if target == .annotation {
+            do {
+                try await AnnotationCloudEnvelopeCloudKit.deleteAnnotations(batch, core: core)
+                return .success(())
+            } catch {
+                handleCloudKitError(error, operationType: .delete, retryCount: retryCount)
+                return .failure(error)
+            }
+        }
         let batchStrIds = batch.map(\.recordName)
         return await withCheckedContinuation { continuation in
             core.delete(recordIds: batch) { [weak self] result in
@@ -701,7 +710,10 @@ final class CloudKitSyncManager: Sendable {
 
         let annotationOwner = try? await AnnotationCloudImportOwner.capture(repository: .shared, zone: core.zoneId)
 
-        var currentToken = core.loadToken()
+        // Commit the one-time rewind only after the last page was applied. A crash replays it safely.
+        let queue = annotationOwner.map { AnnotationSyncQueue(db: $0.store.connection.database) }
+        let rewind = (try? queue?.needsFetch) == true
+        var currentToken = rewind ? nil : core.loadToken()
         var hasMore = true
 
         while hasMore {
@@ -734,6 +746,11 @@ final class CloudKitSyncManager: Sendable {
                 if let token = finalToken, applySuccess {
                     core.saveToken(token)
                     currentToken = token
+                    // Leave the replay pending if any page fails.
+                    if rewind, !moreComing {
+                        try queue?.fetched()
+                        retryAllPendingOperations()
+                    }
                 }
 
                 if !applySuccess { break }
@@ -786,7 +803,6 @@ final class CloudKitSyncManager: Sendable {
         let idsToDelete = recordIDsToDelete.map(\.recordName)
         var success = true
 
-        // Everything is asked again when the notes return to iCloud (NotesSync.turnOff).
         if AppConfig.syncsNotesWithICloud,
            recordsToSave.contains(where: { $0.recordType == AnnotationSyncHandler.recordType }) || !idsToDelete.isEmpty {
             guard let annotationOwner else { return false }
