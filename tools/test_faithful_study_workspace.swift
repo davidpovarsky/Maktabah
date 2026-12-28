@@ -211,6 +211,14 @@ struct FaithfulStudyWorkspaceTests {
         try expect(ReaderNavigationDisplayPolicy.title(workTitle: "שבת", navigationUnitTitle: "ג:", explicitSelectionRef: "שבת ג: פסקה ב") == "שבת ג: פסקה ב", "Only explicit selection may expose paragraph position")
         try expect(ReaderNavigationDisplayPolicy.title(workTitle: "שבת", navigationUnitTitle: nil, explicitSelectionRef: nil) == "שבת", "Missing unit never fabricates a paragraph")
         try expect(ReaderNavigationDisplayPolicy.title(workTitle: "תהילים", navigationUnitTitle: "פרק א", explicitSelectionRef: nil) == "תהילים, פרק א", "Book-specific unit titles are used without forcing Talmud structure")
+        let barLabel = { (unit: String?, chosen: String?, fallback: String?, work: Bool) in
+            ReaderNavigationDisplayPolicy.label(workTitle: "ברכות", navigationUnitTitle: unit,
+                explicitSelectionRef: chosen, emptyFallback: fallback, showsWorkTitle: work)
+        }
+        try expect(barLabel("דף ב.", nil, "ברכות, ב., א", true) == "ברכות, דף ב.", "The first line's paragraph is not shown when none was chosen")
+        try expect(barLabel("דף ב.", nil, "ברכות, ב., א", false) == "דף ב.", "The short label names the page alone")
+        try expect(barLabel("דף ב:", "ברכות, ב:, ב", "ברכות, ב., א", false) == "ב:, ב", "A chosen paragraph is shown in the short label too")
+        try expect(barLabel(nil, nil, "ברכות, ב., א", true) == "ברכות, ב., א", "Contents without units keep the place")
         let ancestry: [ReaderNavigationDisplayPolicy.Entry] = [
             .init(id: 1, parentID: nil, title: "שבת"),
             .init(id: 2, parentID: 1, title: "פרק ראשון"),

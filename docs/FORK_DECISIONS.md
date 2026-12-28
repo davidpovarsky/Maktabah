@@ -515,6 +515,20 @@ first compiled and run in the second integration build. Until then they are unpr
 - **Where:** `iOSReaderBottomToolbarView.placeLabel`, `MaayanotHanlinReaderMenuRow`, `iOSReaderView.moreActionsMenu`.
 - **Test:** `ReaderBottomBarTests` (runs on an iPhone simulator only).
 
+### The bottom bar and its slider name a paragraph only when one was chosen
+- **What:** In an Otzaria book the place label of the bottom bar and of the slider's popover shows the page or
+  chapter ("ברכות, דף ב."). A paragraph appears only while text is selected. Now on the iPhone too, and in the short
+  label. A book whose contents name no page or chapter keeps the line's own reference.
+- **Was:** The iPad had this rule since 60cc8583e; the iPhone showed the reference of the page's first line, such as
+  "ברכות, ב., א", as if paragraph א had been chosen.
+- **Why:** The owner asked for it on 2026-11-02 (Asana 1220120627071765); the bug check of 2026-12-27 found it still
+  there on the iPhone.
+- **Not changed:** the line under the book's name at the top still shows the full place.
+- **Do not break:** VoiceOver reads the full label with the book's name, also where the short one is drawn.
+- **Where:** `ReaderNavigationDisplayPolicy.label`, `ReaderNavigationDisplayLabel`,
+  `iOSReaderBottomToolbarView.placeLabel`.
+- **Test:** `ReaderBottomBarTests.testTheBarNamesAParagraphOnlyWhenOneWasChosen`. Not yet seen on screen.
+
 ### Library place lookup ends within a limit, even when nothing answers
 - **What:** The place lookup behind the library search (iPhone row and iPad window) gives the local library 8 s,
   the online one 8 s, and the row a total of 12 s per attempt; after that it says "לא הצלחנו לבדוק עכשיו" and

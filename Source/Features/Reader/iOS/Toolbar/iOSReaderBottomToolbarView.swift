@@ -119,8 +119,7 @@ struct iOSReaderBottomToolbarView: View {
         }
         .frame(maxWidth: Self.labelWidth(reader: readerWidth, isPhone: isPhone,
                                          largeText: dynamicTypeSize > .large))
-        .accessibilityElement(children: isPhone ? .ignore : .combine)
-        .accessibilityLabel(status, isEnabled: isPhone)
+        .accessibilityElement(children: .combine)
     }
 
     /// What the buttons with their groups, gaps and the bar's own margins leave. The iPhone's four were measured
