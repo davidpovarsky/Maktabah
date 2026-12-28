@@ -1,5 +1,36 @@
 # Maayanot changes
 
+## Ask, task and more actions for selected words, still hidden (2026-12-27)
+
+- **Before:** the iTorah shortcut could be asked only for a note.
+- **Now:** the menu of selected words has "More Actions": a question in the learner's AI app, a new task, and all of the
+  shortcut's actions. Each sends the words, the source and the link, as the note does. "Choose Notes App" in the
+  settings will be named for all three apps.
+- **Hidden on purpose:** iTorah 3.0 answers these actions with an error. They appear only when `releasedShortcut` in
+  iTorahShortcutsKit is raised to 3.1 and its new revision is pinned here. In a debug build or a simulator,
+  `-maayanot.shortcutActions.preview YES` shows them.
+- **Original files touched:** `iOSIbarotTextView.swift` (one block after the note's, and the icon of "Ask Navon") and
+  `SettingsView.swift` (the row's title now comes from `MaayanotShortcutNote`). The menu of selected words is built there,
+  so the rows cannot be added from outside. After an upstream merge, check that the menu still shows the note and the
+  assistant. Everything else is in our own files.
+- **Why:** David asked for the menus planned in Asana, after the note button.
+- **Do not break:** the AI app gets the words by copying and the learner pastes them, so no text may say "sent". Which app
+  opens is chosen in the shortcut only.
+- **Guarded by** `MaayanotShortcutNoteTests`.
+
+## One icon for "Ask Navon", taken from Navon's app icon (2026-12-27)
+
+- **Before:** "Ask Navon" had a sparkle in the reader's "…" menu and chat bubbles in the menu of selected words.
+- **Now:** `MaayanotIcon.assistant` is the shape of Navon's own app icon, in every place that shows it: both menus, the
+  toolbar, the settings row and the share screen. It follows the text's colour.
+- **Why:** David asked for one icon that is derived from Navon's, kept in one variable, so that a new Navon icon
+  reaches every place by itself.
+- **How:** `NavonAppIcon` cuts the shape out of HanlinSDK's `applogo` while the app runs. A new icon arrives with a new
+  HanlinSDK revision, with no change here.
+- **Do not break:** do not draw a copy of the icon in our own assets. An icon without a transparent background gives no
+  shape, so Apple's sparkle is shown and `MaayanotIconTests` fails. The floating button is HanlinSDK's own view and
+  still has the SDK's sparkle.
+
 ## A private kit in the public project (2026-12-27)
 
 - **Before:** the source hygiene check forbade iTorahShortcutsKit in the project file. The note button needs that kit, so the check failed on every new pull request.

@@ -520,7 +520,7 @@ extension SettingsView {
             #if os(iOS)
             if NotesSync.shared.isAvailable { NotesSyncSettingsRow() }
             Button { MaayanotShortcutNote.chooseNotesApp(in: noteWindow.scene) } label: {
-                Label(StudyWorkspaceText(locale: .current)("Choose Notes App", "בחירת אפליקציית ההערות"), icon: .noteElsewhere)
+                Label(MaayanotShortcutNote.chooseTitle(), icon: .noteElsewhere)
             }
             .accessibilityIdentifier("settings-notes-app")
             .background { MaayanotShortcutNoteAnchor(window: noteWindow).accessibilityHidden(true) }
