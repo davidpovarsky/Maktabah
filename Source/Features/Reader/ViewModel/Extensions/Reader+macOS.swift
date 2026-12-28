@@ -31,6 +31,8 @@ struct ContentRenderPayload: Equatable, Sendable {
 struct MacReaderContentLoad: Sendable {
     let invocation: ReaderInitialContentRequest
     let version: LibraryTextVersionSelection?
+    var coordinateOwner: Int?
+    var unownedCoordinateGroup: TextLocator?
 
     @MainActor
     func isCurrent(in reader: ReaderViewModel) -> Bool {
@@ -85,8 +87,9 @@ struct MacReaderContentPublication: Sendable {
               reader.loadedBackendContentToken == token,
               reader.currentDestination == destination,
               reader.contentLoadCoordinator.canApplyContent(token: token, currentBookLocator: book.backendLocator),
-              reader.backendSection?.locator == token.sectionLocator,
-              content.backendLocator == token.sectionLocator,
+              let section = reader.backendSection, content.backendLocator == section.locator,
+              section.locator == token.sectionLocator ||
+                  ReaderDestinationResolver.verifiedFallback(section, requested: token.sectionLocator, destination: destination),
               content.nash.utf8.elementsEqual(reader.contentText.utf8) else { return false }
         return !requiresCompletedContent
             || (reader.hasCurrentBackendContent && reader.currentContentId == content.id)
@@ -119,8 +122,11 @@ extension ReaderViewModel {
         guard let work = book.backendLocator,
               state.currentLocator.map({ $0.backend == work.backend && $0.workKey == work.workKey }) ?? true else { return nil }
         restoreTOCStructureSelection(state.selectedTOCStructure, for: book)
-        return beginMacBackendContent(book: book, locator: state.currentLocator,
+        var load = beginMacBackendContent(book: book, locator: state.currentLocator,
             initialContentID: state.currentID, versionIntent: .init(selection: state.selectedTextVersion))
+        load?.coordinateOwner = state.coordinateOwner
+        load?.unownedCoordinateGroup = state.unownedCoordinateGroup
+        return load
     }
 
     @MainActor
@@ -146,6 +152,10 @@ extension ReaderViewModel {
               let publication = MacReaderContentPublication(reader: self, token: issuedToken,
                   version: load.version, content: content),
               publication.isCurrent(in: self) else { return nil }
+        // The controller captured the old offsets before loading. Never
+        // authorize that pending selection/scroll against different content.
+        if let owner = load.coordinateOwner, content.id != owner { return nil }
+        if backendSection?.replacesSavedGroup(load.unownedCoordinateGroup) == true { return nil }
         return publication
     }
 

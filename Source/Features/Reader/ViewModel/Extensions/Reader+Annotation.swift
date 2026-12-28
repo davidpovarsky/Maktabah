@@ -147,6 +147,7 @@ extension ReaderViewModel {
             contentID: currentContentId,
             text: contentText,
             locator: annotationLocator(for: book),
+            renderModel: backendRenderModel,
             repository: annotationStore.repository
         )
 
@@ -262,8 +263,17 @@ extension ReaderViewModel {
             return
         }
         #endif
-        try validateAnnotationTarget(annotation)
-        try annotationStore.updateAnnotation(annotation)
+        if let model = backendRenderModel, let unit = backendSection?.locator,
+           model.commentaryPage == unit || model.cachedGroup == unit {
+            guard let id = annotation.id, let original = try annotationStore.repository.loadAnnotationById(id),
+                  original.bkId == currentBook?.id,
+                  let edit = CrossBackendAnnotationResolver.commentaryEdit(annotation, original: original)
+            else { throw LibraryBackendError.staleRequest }
+            try annotationStore.updateAnnotation(edit)
+        } else {
+            try validateAnnotationTarget(annotation)
+            try annotationStore.updateAnnotation(annotation)
+        }
         loadAnnotations()
         ReaderAnnotationRefreshCoordinator.shared.notifyAnnotationMutated()
     }

@@ -323,10 +323,9 @@ struct MaayanotNativeSceneBindings {
         let focus = try content.focusLocator.map(ActionAppIdentityBridge.appLocator)
         let destination = LibraryReaderDestination(sectionLocator: section, focusLocator: focus)
         let original = ReaderDestinationResolver.resolve(locator: section)
-        // Never silently re-normalize the command granted by Core. Clients
-        // supply the original bounded section and explicit segment, if any.
+        // Validate the canonical pair before binding the authorized command.
         // A comment's section ("2a:7") is recognised by its own segment.
-        guard ReaderDestinationResolver.isResolved(destination)
+        guard ReaderDestinationResolver.isResolved(ReaderDestinationResolver.normalized(destination))
                 || (original.sectionLocator == section && (focus ?? original.focusLocator) == focus) else {
             throw ActionPortError.notSupported
         }
@@ -418,14 +417,17 @@ struct MaayanotNativeSceneBindings {
         guard manager.currentMode == .viewer, let id = manager.activeTabId,
               let tab = manager.openTabs.first(where: { $0.id == id }),
               let destination = tab.viewModel.currentDestination,
-              let section = tab.viewModel.backendSection?.locator,
-              section == destination.sectionLocator,
-              section.backend == BackendCoordinator.shared.activeBackendID,
-              tab.book.backendLocator?.backend == section.backend,
-              tab.book.backendLocator?.workKey == section.workKey,
+              let publication = tab.viewModel.backendSection,
+              publication.locator == destination.sectionLocator ||
+                  (tab.viewModel.hasCurrentBackendContent && ReaderDestinationResolver.verifiedFallback(publication,
+                      requested: destination.sectionLocator, destination: destination)),
+              publication.locator.backend == BackendCoordinator.shared.activeBackendID,
+              tab.book.backendLocator?.backend == publication.locator.backend,
+              tab.book.backendLocator?.workKey == publication.locator.workKey,
               !tab.viewModel.contentText.isEmpty,
               case .loaded = tab.viewModel.state else { return nil }
         let reader = tab.viewModel
+        let section = publication.locator
         if let selected = reader.selectedSegmentLocator,
            selected.backend != section.backend || selected.workKey != section.workKey { return nil }
         if let anchor = reader.otzariaSelectedLineAnchor,
