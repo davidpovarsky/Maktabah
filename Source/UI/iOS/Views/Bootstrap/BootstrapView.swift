@@ -144,6 +144,14 @@ struct iOSBootstrapView: View {
     }
 }
 
+/// The text of the first-run source screens. A bordered button writes its label in the tint, and `.secondary` in a paler
+/// tint, which on the pale fill read at 2.6:1 and 1.7:1. The icons keep the tint.
+enum BootstrapSourceText {
+    static let title = UIColor.label
+    /// `.secondaryLabel` is too pale on paper; the same quiet text the notes list uses.
+    static let detail = UIColor.label.withAlphaComponent(0.7)
+}
+
 private struct BootstrapSefariaConfirmationView: View {
     let onContinue: () -> Void
     let onBack: () -> Void
@@ -160,7 +168,7 @@ private struct BootstrapSefariaConfirmationView: View {
                 .font(.headline)
             Text(String(format: String(localized: "bootstrap.source.sefaria.confirmation"), MaayanotName.sefaria.text))
                 .font(.callout)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color(uiColor: BootstrapSourceText.detail))
             Button(String(format: String(localized: "bootstrap.source.sefaria.continue"), MaayanotName.sefaria.text), systemImage: "checkmark.circle", action: onContinue)
                 .buttonStyle(.borderedProminent)
                 .frame(maxWidth: .infinity, alignment: .trailing)
@@ -204,14 +212,14 @@ private struct BootstrapSourceSelectionView: View {
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
                         .background(Capsule().fill(Color.secondary.opacity(0.15)))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color(uiColor: BootstrapSourceText.detail))
                 }
                 Spacer(minLength: 0)
             }
 
             Text(String(localized: "bootstrap.source.message"))
                 .font(.callout)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color(uiColor: BootstrapSourceText.detail))
 
             VStack(spacing: 10) {
                 sourceButton(
@@ -250,10 +258,12 @@ private struct BootstrapSourceSelectionView: View {
                 Image(systemName: systemImage)
                     .frame(width: 24)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.headline)
+                    Text(title)
+                        .font(.headline)
+                        .foregroundStyle(Color(uiColor: BootstrapSourceText.title))
                     Text(detail)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color(uiColor: BootstrapSourceText.detail))
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.forward")
